@@ -1,6 +1,8 @@
 # .Net Client for SumUp payment provider
 
-
+[![pipeline status](https://git.lytvyn.org/payments/api/sumup/badges/main/pipeline.svg)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
+[![coverage report](https://git.lytvyn.org/payments/api/sumup/badges/main/coverage.svg)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
+[![latest release](https://git.lytvyn.org/payments/api/sumup/-/badges/release.svg?value_width=90)](https://git.lytvyn.org/payments/api/sumup/-/releases)
 
 ## How to use it
 
