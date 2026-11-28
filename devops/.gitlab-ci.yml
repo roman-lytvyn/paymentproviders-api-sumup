@@ -10,7 +10,7 @@ variables:
   PROJECT: PaymentProviders.Api.SumUp/PaymentProviders.Api.SumUp.csproj
 
 default:
-  image: mcr.microsoft.com/dotnet/sdk:8.0
+  image: mcr.microsoft.com/dotnet/sdk:10.0
   # The shared runner pool also has a Windows shell-executor runner that
   # ignores `image:`; pin to the Linux/Docker runners so jobs actually get
   # the container they ask for.
