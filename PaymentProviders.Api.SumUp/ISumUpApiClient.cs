@@ -5,6 +5,7 @@ namespace PaymentProviders.Api.SumUp
 	using System.IO;
 	using System.Threading.Tasks;
 	using Dto;
+	using Newtonsoft.Json.Linq;
 	using Refit;
 
 	public interface ISumUpApiClient
@@ -144,6 +145,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Get the list of available payment methods for checkout
 		/// </summary>
 		/// <param name="id">Checkout id</param>
+		[Obsolete("Not part of the current SumUp API description. Use GetAvailablePaymentMethodsAsync instead.")]
 		Task<SumUpApiResponse<CheckoutPaymentMethods>> GetCheckoutPaymentMethodsAsync([Required] string id);
 		
 		/// <summary>
@@ -182,6 +184,7 @@ namespace PaymentProviders.Api.SumUp
 		/// </summary>
 		/// <param name="customerId">Customer id</param>
 		/// <param name="paymentInstrument"></param>
+		[Obsolete("Not part of the current SumUp API description. Payment instruments are created by processing a checkout.")]
 		Task<SumUpApiResponse<PaymentInstrument>> CreatePaymentInstrumentAsync(string customerId, PaymentInstrumentToCreate paymentInstrument);
 
 		/// <summary>
@@ -199,6 +202,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="format">Possible values: [json, csv]</param>
 		/// <param name="limit"></param>
 		/// <param name="order">Possible values: [desc, asc]</param>
+		[Obsolete("The /v0.1/me/financials/payouts endpoint is replaced by a merchant-scoped one. Use ListMerchantPayoutsAsync instead.")]
 		Task<SumUpApiResponse<Payout[]>> ListPayoutsAsync([Required] DateTime startDate, [Required] DateTime endDate,
 			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
 		
@@ -208,6 +212,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">SumUp unique transaction ID or transaction code, e.g. TS7HDYLSKD.</param>
 		/// <param name="mid">Merchant code.</param>
 		/// <param name="transactionEventId">The ID of the transaction event (refund).</param>
+		[Obsolete("The /v0.1/receipts endpoint is replaced by /v1.1/receipts. Use GetReceiptAsync instead.")]
 		Task<SumUpApiResponse<Receipt>> RetrieveReceiptDetailsAsync([Required]string id, [Required]string mid, long? transactionEventId);
 		
 		/// <summary>
@@ -218,6 +223,7 @@ namespace PaymentProviders.Api.SumUp
 		///     Amount to be refunded. Eligible amount can't exceed the amount of the transaction and varies based on country and currency.
 		///     If you do not specify a value, the system performs a full refund of the transaction.
 		/// </param>
+		[Obsolete("The /v0.1/me/refund endpoint is replaced by a merchant-scoped one. Use RefundPaymentAsync instead.")]
 		Task<SumUpApiResponse> RefundTransactionAsync(string transactionId, double amount);
 
 		/// <summary>
@@ -228,6 +234,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="format">Possible values: [json, csv]</param>
 		/// <param name="limit"></param>
 		/// <param name="order">Possible values: [desc, asc]</param>
+		[Obsolete("Not part of the current SumUp API description. Use ListTransactionsHistoryAsync instead.")]
 		Task<SumUpApiResponse<FinancialTransaction[]>> ListFinancialTransactionsAsync([Required] DateTime startDate,
 			[Required] DateTime endDate, ExportFormat? format = null, int? limit = null, SortOrder? order = null);
 
@@ -241,6 +248,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="transactionCode">Retrieves the transaction resource with the specified transaction code.</param>
 		/// <param name="foreignTransactionId"></param>
 		/// <param name="clientTransactionId"></param>
+		[Obsolete("The /v0.1/me/transactions endpoint is replaced by a merchant-scoped one. Use GetTransactionAsync instead.")]
 		Task<SumUpApiResponse<Transaction>> RetrieveTransactionAsync(string? id = null, string? internalId = null,
 			string? transactionCode = null, string? foreignTransactionId = null, string? clientTransactionId = null);
 
@@ -272,6 +280,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="newestRef">Filters the results by the reference ID of transaciton events and returns only transactions with events whose IDs are smaller than the specified value. This parameters supersedes the newest_time parameter (if both are provided in the request).</param>
 		/// <param name="oldestTime">Filters the results by the creation time of resources and returns only transactions that are created at or after the specified timestamp (in ISO8601 format).</param>
 		/// <param name="oldestRef">Filters the results by the reference ID of transaciton events and returns only transactions with events whose IDs are greater than the specified value. This parameters supersedes the oldest_time parameter (if both are provided in the request).</param>
+		[Obsolete("The /v0.1/me/transactions/history endpoint is replaced by a merchant-scoped one. Use ListTransactionsHistoryAsync instead.")]
 		Task<SumUpApiResponse<TransactionsHistory>> ListTransactionsAsync(SortOrder order = SortOrder.Asc,
 			int? limit = null, string[]? users = null, string[]? statuses = null, string[]? types = null,
 			string? transactionCode = null, string[]? paymentTypes = null, DateTime? changesSince = null,
@@ -286,6 +295,7 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		/// <param name="offset"></param>
 		/// <param name="limit"></param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse<ApiKeys>> ListApiKeysAsync([Required]string merchantCode, int offset, int limit);
 
 		/// <summary>
@@ -295,6 +305,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: MC0X0ABC
 		/// </param>
 		/// <param name="apiKey"></param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse<ApiKey>> CreateApiKeysAsync([Required]string merchantCode, ApiKeyToCreate apiKey);
 
 		/// <summary>
@@ -306,6 +317,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="keyId">
 		/// Example: sup_pk_1tpmgSzNUHMkxZD1Kz2hdQorZAav6AcZ9
 		/// </param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse<ApiKey>> RetrieveApiKeysAsync([Required]string merchantCode, [Required]string keyId);
 
 		/// <summary>
@@ -318,6 +330,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: sup_pk_1tpmgSzNUHMkxZD1Kz2hdQorZAav6AcZ9
 		/// </param>
 		/// <param name="apiKey"></param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse> UpdateApiKeysAsync([Required]string merchantCode, [Required]string keyId, ApiKey apiKey);
 
 		/// <summary>
@@ -329,6 +342,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="keyId">
 		/// Example: sup_pk_1tpmgSzNUHMkxZD1Kz2hdQorZAav6AcZ9
 		/// </param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse> RevokeApiKeysAsync([Required]string merchantCode, [Required]string keyId);
 		
 		/// <summary>
@@ -337,6 +351,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="merchantCode">
 		/// Example: MC0X0ABC
 		/// </param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse<dynamic>> ListCollectionsAsync([Required]string merchantCode);
 
 		/// <summary>
@@ -349,6 +364,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: 123e4567-e89b-12d3-a456-426614174000
 		/// </param>
 		/// <param name="collection"></param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse> UpdateCollectionAsync([Required]string merchantCode, [Required]string id, Collection collection);
 		
 		/// <summary>
@@ -360,6 +376,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="file"></param>
 		/// <param name="fileName"></param>
 		/// <param name="contentType"></param>
+		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse> UploadFileAsync(string merchantCode, Stream file, string fileName,
 			string? contentType = null);
 		
@@ -506,5 +523,140 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: rdr_3MSAFM23CK82VSTT4BN6RWSQ65
 		/// </param>
 		Task<SumUpApiResponse> CreateReaderTerminateActionAsync([Required] string merchantCode, [Required]string id);
+		
+		/// <summary>
+		/// Updates the amount, currency, description, reference, expiration or customer of an existing checkout. Only the supplied fields are changed.
+		/// This request does not charge a payment instrument: process the checkout separately to attempt a payment.
+		/// </summary>
+		/// <param name="id">Checkout id</param>
+		/// <param name="checkout">The fields to change.</param>
+		Task<SumUpApiResponse<Checkout>> UpdateCheckoutAsync(string id, CheckoutUpdate checkout);
+
+		/// <summary>
+		/// Creates an Apple Pay merchant session for a checkout.
+		/// Call it after the customer selects Apple Pay and before completing merchant validation in the browser.
+		/// </summary>
+		/// <param name="id">Checkout id</param>
+		/// <param name="request">The registered domain and the Apple Pay validation URL.</param>
+		/// <returns>The Apple Pay session object to pass to Apple's JavaScript API.</returns>
+		Task<SumUpApiResponse<JObject>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request);
+
+		/// <summary>
+		/// Refunds a transaction identified by its SumUp transaction ID, in full or partially.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="transactionId">Unique identifier of the transaction.</param>
+		/// <param name="request">Optional amount for a partial refund. Pass null for a full refund.</param>
+		Task<SumUpApiResponse> RefundPaymentAsync([Required] string merchantCode, [Required] string transactionId, RefundRequest? request = null);
+
+		/// <summary>
+		/// Retrieves the full details of an identified transaction.
+		/// One of id, transactionCode, foreignTransactionId or clientTransactionId is required.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The transaction ID.</param>
+		/// <param name="transactionCode">The transaction code.</param>
+		/// <param name="foreignTransactionId">External transaction identifier supplied by the client.</param>
+		/// <param name="clientTransactionId">Client-supplied identifier of the transaction.</param>
+		Task<SumUpApiResponse<Transaction>> GetTransactionAsync([Required] string merchantCode,
+			string? id = null,
+			 string? transactionCode = null,
+			 string? foreignTransactionId = null,
+			 string? clientTransactionId = null);
+
+		/// <summary>
+		/// Lists the transaction history of the merchant, with optional filters.
+		/// Use the query string of a returned pagination link (the Links property) to request another page.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="order">Sort direction. Default: ascending.</param>
+		/// <param name="limit">Maximum number of transactions per page. Default: 10.</param>
+		/// <param name="users">Filters by user email.</param>
+		/// <param name="statuses">Filters by final status, for example SUCCESSFUL or REFUNDED.</param>
+		/// <param name="types">Filters by transaction type: PAYMENT, REFUND, CHARGE_BACK.</param>
+		/// <param name="paymentTypes">Filters by payment type, for example ECOM or POS.</param>
+		/// <param name="entryModes">Filters by entry mode.</param>
+		/// <param name="transactionCode">Retrieves the transaction with the specified transaction code.</param>
+		/// <param name="changesSince">Returns only transactions modified at or after the timestamp.</param>
+		/// <param name="newestTime">Returns only transactions created before the timestamp.</param>
+		/// <param name="newestRef">Pagination reference: returns results before it. Use the value from a pagination link.</param>
+		/// <param name="oldestTime">Returns only transactions created at or after the timestamp.</param>
+		/// <param name="oldestRef">Pagination reference: returns results after it. Use the value from a pagination link.</param>
+		Task<SumUpApiResponse<TransactionsHistory>> ListTransactionsHistoryAsync([Required] string merchantCode,
+			HistoryOrder? order = null,
+			int? limit = null,
+			 string[]? users = null,
+			 string[]? statuses = null,
+			 string[]? types = null,
+			 string[]? paymentTypes = null,
+			 string[]? entryModes = null,
+			 string? transactionCode = null,
+			 DateTime? changesSince = null,
+			 DateTime? newestTime = null,
+			 string? newestRef = null,
+			 DateTime? oldestTime = null,
+			 string? oldestRef = null);
+
+		/// <summary>
+		/// Lists payout and payout-deduction records of the merchant within a date range.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="startDate">Start date, inclusive.</param>
+		/// <param name="endDate">End date, inclusive. Must be greater than or equal to the start date.</param>
+		/// <param name="format">Possible values: [json, csv]</param>
+		/// <param name="limit">Maximum number of payout records to return.</param>
+		/// <param name="order">Possible values: [desc, asc]</param>
+		Task<SumUpApiResponse<Payout[]>> ListMerchantPayoutsAsync([Required] string merchantCode,
+			 DateTime startDate,
+			 DateTime endDate,
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+
+		/// <summary>
+		/// Retrieves structured receipt data for a transaction.
+		/// </summary>
+		/// <param name="transactionId">SumUp unique transaction ID or transaction code, e.g. TS7HDYLSKD.</param>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="transactionEventId">Includes a specific transaction event, such as a refund, on the receipt.</param>
+		Task<SumUpApiResponse<Receipt>> GetReceiptAsync([Required] string transactionId,
+			[Required] string merchantCode,
+			 long? transactionEventId = null);
+
+		/// <summary>
+		/// Initiates a payment on a SumUp Go terminal. The client transaction ID in the request is an idempotency key.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		/// <param name="request">Amount, client transaction ID and optional tip and affiliate data.</param>
+		Task<SumUpApiResponse<ReaderGoCheckoutResponse>> CreateReaderGoCheckoutAsync([Required] string merchantCode, string id, ReaderGoCheckoutRequest request);
+
+		/// <summary>
+		/// Provides the last known status of a reader: its screen state, battery, connectivity and firmware.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		Task<SumUpApiResponse<ReaderStatusResponse>> GetReaderStatusAsync([Required] string merchantCode, string id);
+
+		/// <summary>
+		/// Returns the menu lock settings of a Solo reader. For an offline reader, the last saved settings are returned.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		Task<SumUpApiResponse<ReaderSettingsResponse>> GetReaderSettingsAsync([Required] string merchantCode, string id);
+
+		/// <summary>
+		/// Updates the menu lock settings of a Solo reader. The reader must be online.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		/// <param name="settings">Include at least one of the menu lock fields.</param>
+		Task<SumUpApiResponse<ReaderSettingsUpdateResponse>> UpdateReaderSettingsAsync([Required] string merchantCode, string id, ReaderSettingsToUpdate settings);
+
+		/// <summary>
+		/// Retrieves a checkout started on a reader.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		/// <param name="checkoutId">The checkout ID.</param>
+		Task<SumUpApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync([Required] string merchantCode, string id, string checkoutId);
 	}
 }

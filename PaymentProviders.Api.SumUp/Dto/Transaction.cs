@@ -229,5 +229,42 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// </summary>
 		[JsonProperty("verification_method")]
 		public string? VerificationMethod { get; set; }
+
+		/// <summary>
+		/// External transaction identifier supplied by the client.
+		/// </summary>
+		[JsonProperty("foreign_transaction_id")]
+		public string? ForeignTransactionId { get; set; }
+
+		/// <summary>
+		/// Client-supplied identifier of the transaction.
+		/// </summary>
+		[JsonProperty("client_transaction_id")]
+		public string? ClientTransactionId { get; set; }
+
+		/// <summary>
+		/// Total SumUp transaction fee in major units of the transaction's currency.
+		/// </summary>
+		[JsonProperty("fee_amount")]
+		public double? FeeAmount { get; set; }
+
+		/// <summary>
+		/// Internal SumUp identifier of the merchant.
+		/// </summary>
+		[JsonProperty("merchant_id")]
+		public long? MerchantId { get; set; }
+
+		/// <summary>
+		/// Whether the transaction was processed as credit or debit.
+		/// Possible values: [CREDIT, DEBIT]
+		/// </summary>
+		[JsonProperty("process_as")]
+		public string? ProcessAs { get; set; }
+
+		/// <summary>
+		/// The date of the payout.
+		/// </summary>
+		[JsonProperty("payout_date")]
+		public DateTime? PayoutDate { get; set; }
 	}
 }

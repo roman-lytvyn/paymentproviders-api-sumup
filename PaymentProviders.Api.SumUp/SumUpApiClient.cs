@@ -6,15 +6,16 @@
 	using System.Threading.Tasks;
 	using Core;
 	using Dto;
+	using Newtonsoft.Json.Linq;
 	using Refit;
 
 	public class SumUpApiClient: ISumUpApiClient
 	{
 		private readonly ISumUpApi _api;
 
-		public SumUpApiClient(SumUpApiSettings settings, IApiLogger? logger = null)
+		public SumUpApiClient(SumUpApiSettings settings, IApiLogger? logger = null, HttpMessageHandler? innerHandler = null)
 		{
-			var logHandler = logger != null ? new HttpLoggingHandler(logger) : null;
+			var logHandler = logger != null ? new HttpLoggingHandler(logger, innerHandler) : innerHandler;
 			var authHandler = new BearerAuthHeaderHandler(settings.ApiToken, logHandler);
 			
 			var httpClient = new HttpClient(authHandler)
@@ -106,6 +107,7 @@
 			=> await ToSumUpResponseAsync(await _api.ProcessCheckoutAsync(id, checkout));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description. Use GetAvailablePaymentMethodsAsync instead.")]
 		public async Task<SumUpApiResponse<CheckoutPaymentMethods>> GetCheckoutPaymentMethodsAsync(string id)
 			=> await ToSumUpResponseAsync(await _api.GetCheckoutPaymentMethodsAsync(id));
 
@@ -130,6 +132,7 @@
 			=> await ToSumUpResponseAsync(await _api.ListPaymentInstrumentsAsync(customerId));
 
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description. Payment instruments are created by processing a checkout.")]
 		public async Task<SumUpApiResponse<PaymentInstrument>> CreatePaymentInstrumentAsync(string customerId, PaymentInstrumentToCreate paymentInstrument)
 			=> await ToSumUpResponseAsync(await _api.CreatePaymentInstrumentAsync(customerId, paymentInstrument));
 
@@ -138,24 +141,29 @@
 			=> await ToSumUpResponseAsync(await _api.DeactivatePaymentInstrumentAsync(customerId, token));
 
 		/// <inheritdoc />
+		[Obsolete("The /v0.1/me/financials/payouts endpoint is replaced by a merchant-scoped one. Use ListMerchantPayoutsAsync instead.")]
 		public async Task<SumUpApiResponse<Payout[]>> ListPayoutsAsync(DateTime startDate, DateTime endDate, ExportFormat? format = null, int? limit = null, SortOrder? order = null)
 			=> await ToSumUpResponseAsync(await _api.ListPayoutsAsync(startDate, endDate, format, limit, order));
 
 		/// <inheritdoc />
+		[Obsolete("The /v0.1/receipts endpoint is replaced by /v1.1/receipts. Use GetReceiptAsync instead.")]
 		public async Task<SumUpApiResponse<Receipt>> RetrieveReceiptDetailsAsync(string id, string mid, long? transactionEventId)
 			=> await ToSumUpResponseAsync(await _api.RetrieveReceiptDetailsAsync(id, mid, transactionEventId));
 
 		/// <inheritdoc />
+		[Obsolete("The /v0.1/me/refund endpoint is replaced by a merchant-scoped one. Use RefundPaymentAsync instead.")]
 		public async Task<SumUpApiResponse> RefundTransactionAsync(string transactionId, double amount)
 			=> await ToSumUpResponseAsync(await _api.RefundTransactionAsync(transactionId, amount));
 
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description. Use ListTransactionsHistoryAsync instead.")]
 		public async Task<SumUpApiResponse<FinancialTransaction[]>> ListFinancialTransactionsAsync(DateTime startDate,
 			DateTime endDate, ExportFormat? format = null, int? limit = null, SortOrder? order = null)
 			=> await ToSumUpResponseAsync(
 				await _api.ListFinancialTransactionsAsync(startDate, endDate, format, limit, order));
 
 		/// <inheritdoc />
+		[Obsolete("The /v0.1/me/transactions endpoint is replaced by a merchant-scoped one. Use GetTransactionAsync instead.")]
 		public async Task<SumUpApiResponse<Transaction>> RetrieveTransactionAsync(string? id = null,
 			string? internalId = null, string? transactionCode = null, string? foreignTransactionId = null,
 			string? clientTransactionId = null)
@@ -163,6 +171,7 @@
 				foreignTransactionId, clientTransactionId));
 
 		/// <inheritdoc />
+		[Obsolete("The /v0.1/me/transactions/history endpoint is replaced by a merchant-scoped one. Use ListTransactionsHistoryAsync instead.")]
 		public async Task<SumUpApiResponse<TransactionsHistory>> ListTransactionsAsync(SortOrder order = SortOrder.Asc,
 			int? limit = null, string[]? users = null, string[]? statuses = null, string[]? types = null,
 			string? transactionCode = null, string[]? paymentTypes = null, DateTime? changesSince = null,
@@ -172,34 +181,42 @@
 				transactionCode, paymentTypes, changesSince, newestTime, newestRef, oldestTime, oldestRef));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse<ApiKeys>> ListApiKeysAsync(string merchantCode, int offset, int limit)
 			=> await ToSumUpResponseAsync(await _api.ListApiKeysAsync(merchantCode, offset, limit));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse<ApiKey>> CreateApiKeysAsync(string merchantCode, ApiKeyToCreate apiKey)
 			=> await ToSumUpResponseAsync(await _api.CreateApiKeysAsync(merchantCode, apiKey));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse<ApiKey>> RetrieveApiKeysAsync(string merchantCode,  string keyId)
 			=> await ToSumUpResponseAsync(await _api.RetrieveApiKeysAsync(merchantCode, keyId));
 
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse> UpdateApiKeysAsync(string merchantCode, string keyId, ApiKey apiKey)
 			=> await ToSumUpResponseAsync(await _api.UpdateApiKeysAsync(merchantCode, keyId, apiKey));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse> RevokeApiKeysAsync(string merchantCode, string keyId)
 			=> await ToSumUpResponseAsync(await _api.RevokeApiKeysAsync(merchantCode, keyId));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse<dynamic>> ListCollectionsAsync(string merchantCode)
 			=> await ToSumUpResponseAsync(await _api.ListCollectionsAsync(merchantCode));
 
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse> UpdateCollectionAsync(string merchantCode, string id, Collection collection)
 			=> await ToSumUpResponseAsync(await _api.UpdateCollectionAsync(merchantCode, id, collection));
 		
 		/// <inheritdoc />
+		[Obsolete("Not part of the current SumUp API description.")]
 		public async Task<SumUpApiResponse> UploadFileAsync(string merchantCode, Stream file, string fileName, string? contentType = null)
 			=> await ToSumUpResponseAsync(await _api.UploadFileAsync(merchantCode, new StreamPart(file, fileName, contentType)));
 		
@@ -251,6 +268,63 @@
 		public async Task<SumUpApiResponse> CreateReaderTerminateActionAsync(string merchantCode, string id)
 			=> await ToSumUpResponseAsync(await _api.CreateReaderTerminateActionAsync(merchantCode, id));
 
+		
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Checkout>> UpdateCheckoutAsync(string id, CheckoutUpdate checkout)
+			=> await ToSumUpResponseAsync(await _api.UpdateCheckoutAsync(id, checkout));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<JObject>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request)
+			=> await ToSumUpResponseAsync(await _api.CreateApplePaySessionAsync(id, request));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse> RefundPaymentAsync(string merchantCode, string transactionId, RefundRequest? request = null)
+			=> await ToSumUpResponseAsync(await _api.RefundPaymentAsync(merchantCode, transactionId, request));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Transaction>> GetTransactionAsync(string merchantCode, string? id = null,
+			string? transactionCode = null, string? foreignTransactionId = null, string? clientTransactionId = null)
+			=> await ToSumUpResponseAsync(await _api.GetTransactionAsync(merchantCode, id, transactionCode,
+				foreignTransactionId, clientTransactionId));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<TransactionsHistory>> ListTransactionsHistoryAsync(string merchantCode,
+			HistoryOrder? order = null, int? limit = null, string[]? users = null, string[]? statuses = null,
+			string[]? types = null, string[]? paymentTypes = null, string[]? entryModes = null,
+			string? transactionCode = null, DateTime? changesSince = null, DateTime? newestTime = null,
+			string? newestRef = null, DateTime? oldestTime = null, string? oldestRef = null)
+			=> await ToSumUpResponseAsync(await _api.ListTransactionsHistoryAsync(merchantCode, order, limit, users,
+				statuses, types, paymentTypes, entryModes, transactionCode, changesSince, newestTime, newestRef,
+				oldestTime, oldestRef));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Payout[]>> ListMerchantPayoutsAsync(string merchantCode, DateTime startDate,
+			DateTime endDate, ExportFormat? format = null, int? limit = null, SortOrder? order = null)
+			=> await ToSumUpResponseAsync(await _api.ListMerchantPayoutsAsync(merchantCode, startDate, endDate, format, limit, order));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Receipt>> GetReceiptAsync(string transactionId, string merchantCode, long? transactionEventId = null)
+			=> await ToSumUpResponseAsync(await _api.GetReceiptAsync(transactionId, merchantCode, transactionEventId));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<ReaderGoCheckoutResponse>> CreateReaderGoCheckoutAsync(string merchantCode, string id, ReaderGoCheckoutRequest request)
+			=> await ToSumUpResponseAsync(await _api.CreateReaderGoCheckoutAsync(merchantCode, id, request));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<ReaderStatusResponse>> GetReaderStatusAsync(string merchantCode, string id)
+			=> await ToSumUpResponseAsync(await _api.GetReaderStatusAsync(merchantCode, id));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<ReaderSettingsResponse>> GetReaderSettingsAsync(string merchantCode, string id)
+			=> await ToSumUpResponseAsync(await _api.GetReaderSettingsAsync(merchantCode, id));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<ReaderSettingsUpdateResponse>> UpdateReaderSettingsAsync(string merchantCode, string id, ReaderSettingsToUpdate settings)
+			=> await ToSumUpResponseAsync(await _api.UpdateReaderSettingsAsync(merchantCode, id, settings));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync(string merchantCode, string id, string checkoutId)
+			=> await ToSumUpResponseAsync(await _api.GetReaderCheckoutAsync(merchantCode, id, checkoutId));
 		private async Task<SumUpApiResponse> ToSumUpResponseAsync(IApiResponse response)
 		{
 			SumUpApiError[]? errors = null;
