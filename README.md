@@ -12,7 +12,7 @@
 
 ```csharp
 
-    using RL.PaymentProviders.Api.SumUp;
+    using PaymentProviders.Api.SumUp;
 	
     [Test]
     public async Task When_getting_transaction_by_transaction_code_Then_return_ok_response_with_transaction_data()
@@ -55,11 +55,11 @@ public class SumUpApiResponse
 
 ## How to log api calls
 
- - [ ] Implement your own logger based on [IApiLogger](https://git.lytvyn.org/payments/api/core/-/blob/main/RL.PaymentProviders.Api.Core/IApiLogger.cs)
+ - [ ] Implement your own logger based on [IApiLogger](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
  - [ ] Create SumUp api client using your api token and logger created previously
 
 ```csharp
-using RL.PaymentProviders.Api.Core;
+using PaymentProviders.Api.Core;
 
 class MyCustomLogger : IApiLogger
 {
