@@ -8,7 +8,7 @@ variables:
   DOTNET_CLI_TELEMETRY_OPTOUT: "true"
   NUGET_PACKAGES: $CI_PROJECT_DIR/.nuget/packages
   GIT_DEPTH: 1
-  PROJECT: RL.PaymentProviders.Api.SumUp/RL.PaymentProviders.Api.SumUp.csproj
+  PROJECT: PaymentProviders.Api.SumUp/PaymentProviders.Api.SumUp.csproj
 
 default:
   image: mcr.microsoft.com/dotnet/sdk:8.0
@@ -134,7 +134,7 @@ publish:
     GIT_DEPTH: 0
   environment:
     name: nuget.org
-    url: https://www.nuget.org/packages/RL.PaymentProviders.Api.SumUp
+    url: https://www.nuget.org/packages/PaymentProviders.Api.SumUp
   script:
     - |
       if [ -z "$VERSION" ]; then

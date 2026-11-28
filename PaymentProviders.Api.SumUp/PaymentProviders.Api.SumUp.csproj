@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <LangVersion>latestmajor</LangVersion>
+        <Title>.Net Client for SumUp Payment Provider</Title>
+        <Authors>Roman Lytvyn</Authors>
+        <Copyright>Roman Lytvyn @ 2023</Copyright>
+        <PackageProjectUrl>https://git.lytvyn.org/payments/api/sumup</PackageProjectUrl>
+        <RepositoryUrl>https://git.lytvyn.org/payments/api/sumup</RepositoryUrl>
+        <RepositoryType>GitLab</RepositoryType>
+        <PackageTags>.Net C# SumUp Payment Provider Api</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>sumup.png</PackageIcon>
+        <TargetFrameworks>net6.0;net7.0;netstandard2.0;netstandard2.1;net462;net8.0</TargetFrameworks>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Refit" Version="8.0.0" />
+      <PackageReference Include="Refit.HttpClientFactory" Version="8.0.0" />
+      <PackageReference Include="Refit.Newtonsoft.Json" Version="8.0.0" />
+      <PackageReference Include="PaymentProviders.Api.Core" Version="1.0.0" />
+      <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="..\README.md" Pack="true" PackagePath="\" />
+        <None Include="sumup.png" Pack="true" PackagePath="\" />
+    </ItemGroup>
+</Project>

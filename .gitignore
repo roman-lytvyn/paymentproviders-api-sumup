@@ -478,4 +478,4 @@ $RECYCLE.BIN/
 
 # JetBrains Rider
 .idea
-/RL.PaymentProviders.Api.SumUp.Tests/key.txt
+/PaymentProviders.Api.SumUp.Tests/key.txt
