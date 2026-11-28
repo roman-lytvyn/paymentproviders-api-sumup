@@ -4,6 +4,7 @@
 	using System.ComponentModel.DataAnnotations;
 	using System.Threading.Tasks;
 	using Dto;
+	using Newtonsoft.Json.Linq;
 	using Refit;
 
 	[Headers("Authorization: Bearer")]
@@ -589,5 +590,152 @@
 		/// </param>
 		[Post("/v0.1/merchants/{merchantCode}/readers/{id}/terminate")]
 		Task<IApiResponse> CreateReaderTerminateActionAsync([Required] string merchantCode, string id);
+		
+		/// <summary>
+		/// Updates the amount, currency, description, reference, expiration or customer of an existing checkout. Only the supplied fields are changed.
+		/// This request does not charge a payment instrument: process the checkout separately to attempt a payment.
+		/// </summary>
+		/// <param name="id">Checkout id</param>
+		/// <param name="checkout">The fields to change.</param>
+		[Patch("/v0.1/checkouts/{id}")]
+		Task<IApiResponse<Checkout>> UpdateCheckoutAsync(string id, CheckoutUpdate checkout);
+
+		/// <summary>
+		/// Creates an Apple Pay merchant session for a checkout.
+		/// Call it after the customer selects Apple Pay and before completing merchant validation in the browser.
+		/// </summary>
+		/// <param name="id">Checkout id</param>
+		/// <param name="request">The registered domain and the Apple Pay validation URL.</param>
+		/// <returns>The Apple Pay session object to pass to Apple's JavaScript API.</returns>
+		[Put("/v0.2/checkouts/{id}/apple-pay-session")]
+		Task<IApiResponse<JObject>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request);
+
+		/// <summary>
+		/// Refunds a transaction identified by its SumUp transaction ID, in full or partially.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="transactionId">Unique identifier of the transaction.</param>
+		/// <param name="request">Optional amount for a partial refund. Pass null for a full refund.</param>
+		[Post("/v1.0/merchants/{merchantCode}/payments/{transactionId}/refunds")]
+		Task<IApiResponse> RefundPaymentAsync([Required] string merchantCode, [Required] string transactionId, [Body] RefundRequest? request = null);
+
+		/// <summary>
+		/// Retrieves the full details of an identified transaction.
+		/// One of id, transactionCode, foreignTransactionId or clientTransactionId is required.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The transaction ID.</param>
+		/// <param name="transactionCode">The transaction code.</param>
+		/// <param name="foreignTransactionId">External transaction identifier supplied by the client.</param>
+		/// <param name="clientTransactionId">Client-supplied identifier of the transaction.</param>
+		[Get("/v2.1/merchants/{merchantCode}/transactions")]
+		Task<IApiResponse<Transaction>> GetTransactionAsync([Required] string merchantCode,
+			string? id = null,
+			[AliasAs("transaction_code")] string? transactionCode = null,
+			[AliasAs("foreign_transaction_id")] string? foreignTransactionId = null,
+			[AliasAs("client_transaction_id")] string? clientTransactionId = null);
+
+		/// <summary>
+		/// Lists the transaction history of the merchant, with optional filters.
+		/// Use the query string of a returned pagination link (the Links property) to request another page.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="order">Sort direction. Default: ascending.</param>
+		/// <param name="limit">Maximum number of transactions per page. Default: 10.</param>
+		/// <param name="users">Filters by user email.</param>
+		/// <param name="statuses">Filters by final status, for example SUCCESSFUL or REFUNDED.</param>
+		/// <param name="types">Filters by transaction type: PAYMENT, REFUND, CHARGE_BACK.</param>
+		/// <param name="paymentTypes">Filters by payment type, for example ECOM or POS.</param>
+		/// <param name="entryModes">Filters by entry mode.</param>
+		/// <param name="transactionCode">Retrieves the transaction with the specified transaction code.</param>
+		/// <param name="changesSince">Returns only transactions modified at or after the timestamp.</param>
+		/// <param name="newestTime">Returns only transactions created before the timestamp.</param>
+		/// <param name="newestRef">Pagination reference: returns results before it. Use the value from a pagination link.</param>
+		/// <param name="oldestTime">Returns only transactions created at or after the timestamp.</param>
+		/// <param name="oldestRef">Pagination reference: returns results after it. Use the value from a pagination link.</param>
+		[Get("/v2.1/merchants/{merchantCode}/transactions/history")]
+		Task<IApiResponse<TransactionsHistory>> ListTransactionsHistoryAsync([Required] string merchantCode,
+			HistoryOrder? order = null,
+			int? limit = null,
+			[AliasAs("users[]")][Query(CollectionFormat.Multi)] string[]? users = null,
+			[AliasAs("statuses[]")][Query(CollectionFormat.Multi)] string[]? statuses = null,
+			[AliasAs("types[]")][Query(CollectionFormat.Multi)] string[]? types = null,
+			[AliasAs("payment_types[]")][Query(CollectionFormat.Multi)] string[]? paymentTypes = null,
+			[AliasAs("entry_modes[]")][Query(CollectionFormat.Multi)] string[]? entryModes = null,
+			[AliasAs("transaction_code")] string? transactionCode = null,
+			[AliasAs("changes_since")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? changesSince = null,
+			[AliasAs("newest_time")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? newestTime = null,
+			[AliasAs("newest_ref")] string? newestRef = null,
+			[AliasAs("oldest_time")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? oldestTime = null,
+			[AliasAs("oldest_ref")] string? oldestRef = null);
+
+		/// <summary>
+		/// Lists payout and payout-deduction records of the merchant within a date range.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="startDate">Start date, inclusive.</param>
+		/// <param name="endDate">End date, inclusive. Must be greater than or equal to the start date.</param>
+		/// <param name="format">Possible values: [json, csv]</param>
+		/// <param name="limit">Maximum number of payout records to return.</param>
+		/// <param name="order">Possible values: [desc, asc]</param>
+		[Get("/v1.0/merchants/{merchantCode}/payouts")]
+		Task<IApiResponse<Payout[]>> ListMerchantPayoutsAsync([Required] string merchantCode,
+			[AliasAs("start_date")][Query(Format = "yyyy-MM-dd")] DateTime startDate,
+			[AliasAs("end_date")][Query(Format = "yyyy-MM-dd")] DateTime endDate,
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+
+		/// <summary>
+		/// Retrieves structured receipt data for a transaction.
+		/// </summary>
+		/// <param name="transactionId">SumUp unique transaction ID or transaction code, e.g. TS7HDYLSKD.</param>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="transactionEventId">Includes a specific transaction event, such as a refund, on the receipt.</param>
+		[Get("/v1.1/receipts/{transactionId}")]
+		Task<IApiResponse<Receipt>> GetReceiptAsync([Required] string transactionId,
+			[Required][AliasAs("mid")][Query] string merchantCode,
+			[AliasAs("tx_event_id")][Query] long? transactionEventId = null);
+
+		/// <summary>
+		/// Initiates a payment on a SumUp Go terminal. The client transaction ID in the request is an idempotency key.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		/// <param name="request">Amount, client transaction ID and optional tip and affiliate data.</param>
+		[Post("/v0/merchants/{merchantCode}/readers/{id}/go-checkout")]
+		Task<IApiResponse<ReaderGoCheckoutResponse>> CreateReaderGoCheckoutAsync([Required] string merchantCode, string id, ReaderGoCheckoutRequest request);
+
+		/// <summary>
+		/// Provides the last known status of a reader: its screen state, battery, connectivity and firmware.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/status")]
+		Task<IApiResponse<ReaderStatusResponse>> GetReaderStatusAsync([Required] string merchantCode, string id);
+
+		/// <summary>
+		/// Returns the menu lock settings of a Solo reader. For an offline reader, the last saved settings are returned.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/settings")]
+		Task<IApiResponse<ReaderSettingsResponse>> GetReaderSettingsAsync([Required] string merchantCode, string id);
+
+		/// <summary>
+		/// Updates the menu lock settings of a Solo reader. The reader must be online.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		/// <param name="settings">Include at least one of the menu lock fields.</param>
+		[Patch("/v0.1/merchants/{merchantCode}/readers/{id}/settings")]
+		Task<IApiResponse<ReaderSettingsUpdateResponse>> UpdateReaderSettingsAsync([Required] string merchantCode, string id, ReaderSettingsToUpdate settings);
+
+		/// <summary>
+		/// Retrieves a checkout started on a reader.
+		/// </summary>
+		/// <param name="merchantCode">The SumUp merchant code.</param>
+		/// <param name="id">The reader ID.</param>
+		/// <param name="checkoutId">The checkout ID.</param>
+		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/checkout/{checkoutId}")]
+		Task<IApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync([Required] string merchantCode, string id, string checkoutId);
 	}
 }
