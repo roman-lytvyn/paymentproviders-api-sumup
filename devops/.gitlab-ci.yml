@@ -8,6 +8,7 @@ variables:
   NUGET_PACKAGES: $CI_PROJECT_DIR/.nuget/packages
   GIT_DEPTH: 1
   PROJECT: PaymentProviders.Api.SumUp/PaymentProviders.Api.SumUp.csproj
+  TEST_PROJECT: PaymentProviders.Api.SumUp.Tests/PaymentProviders.Api.SumUp.Tests.csproj
 
 default:
   image: mcr.microsoft.com/dotnet/sdk:10.0
@@ -57,6 +58,32 @@ build:
   artifacts:
     paths:
       - nupkgs/*.nupkg
+
+# Runs the offline tests (those that need no SumUp token) and reports code
+# coverage, which GitLab shows on merge requests and in the coverage badge.
+
+test:
+  stage: build
+  rules:
+    - if: $RELEASE_DEPLOY
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+  <<: *dotnet-cache
+  script:
+    - dotnet restore "$TEST_PROJECT"
+    - dotnet test "$TEST_PROJECT" --configuration Release --no-restore --filter "TestCategory=Offline" --collect:"XPlat Code Coverage" --results-directory TestResults
+    - dotnet tool install --global dotnet-reportgenerator-globaltool
+    - export PATH="$PATH:$HOME/.dotnet/tools"
+    - reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetdir:coverage -reporttypes:"TextSummary;Cobertura"
+    - cat coverage/Summary.txt
+  coverage: '/Line coverage: \d+(?:\.\d+)?%/'
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/Cobertura.xml
 
 # ── Publish ──────────────────────────────────────────────────────────────────
 # Creating a GitLab release publishes a version: a release webhook starts this
