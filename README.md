@@ -1,5 +1,8 @@
 # .Net Client for SumUp payment provider
 
+[![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
+
 ## How to use it
 
  - [ ] First of all we need a token to work with SumUp Web Api. This token we can get on [SumUp API keys](https://developer.sumup.com/protected/api-keys) page
