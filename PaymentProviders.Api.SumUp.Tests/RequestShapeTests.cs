@@ -7,6 +7,7 @@ using PaymentProviders.Api.SumUp.Dto;
 /// <summary>
 /// Offline tests: they check the HTTP requests the client sends and how it reads responses, without calling SumUp.
 /// </summary>
+[Category("Offline")]
 public class RequestShapeTests
 {
 	private sealed class StubHandler : HttpMessageHandler
