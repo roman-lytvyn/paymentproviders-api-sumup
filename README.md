@@ -1,8 +1,8 @@
 # .Net Client for SumUp payment provider
 
-[![pipeline status](https://git.lytvyn.org/payments/api/sumup/badges/main/pipeline.svg)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
-[![coverage report](https://git.lytvyn.org/payments/api/sumup/badges/main/coverage.svg)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
-[![latest release](https://git.lytvyn.org/payments/api/sumup/-/badges/release.svg?value_width=90)](https://git.lytvyn.org/payments/api/sumup/-/releases)
+[![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fsumup?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
+[![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
 
 ## How to use it
 
@@ -19,7 +19,7 @@
     {
 	var api = SumUpApiClient.Create(ApiKey);
 	
-	var transaction = await api.RetrieveTransactionAsync(transactionCode: "TDZQ9KGV96");
+	var transaction = await api.GetTransactionAsync("MERCHANT_CODE", transactionCode: "TDZQ9KGV96");
 	
 	Assert.That(transaction.IsSuccessStatusCode, Is.True);
 	Assert.That(transaction.Content, Is.Not.Null);
