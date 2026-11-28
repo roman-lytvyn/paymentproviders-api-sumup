@@ -1,9 +1,5 @@
 # .Net Client for SumUp payment provider
 
-[![pipeline status](https://git.lytvyn.org/payments/api/sumup/badges/main/pipeline.svg)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
-[![coverage report](https://git.lytvyn.org/payments/api/sumup/badges/main/coverage.svg)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
-[![latest release](https://git.lytvyn.org/payments/api/sumup/-/badges/release.svg?value_width=90)](https://git.lytvyn.org/payments/api/sumup/-/releases)
-
 ## How to use it
 
  - [ ] First of all we need a token to work with SumUp Web Api. This token we can get on [SumUp API keys](https://developer.sumup.com/protected/api-keys) page
@@ -19,7 +15,7 @@
     {
 	var api = SumUpApiClient.Create(ApiKey);
 	
-	var transaction = await api.RetrieveTransactionAsync(transactionCode: "TDZQ9KGV96");
+	var transaction = await api.GetTransactionAsync("MERCHANT_CODE", transactionCode: "TDZQ9KGV96");
 	
 	Assert.That(transaction.IsSuccessStatusCode, Is.True);
 	Assert.That(transaction.Content, Is.Not.Null);
