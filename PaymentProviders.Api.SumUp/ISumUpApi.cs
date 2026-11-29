@@ -1,4 +1,4 @@
-﻿namespace PaymentProviders.Api.SumUp
+namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
@@ -737,5 +737,85 @@
 		/// <param name="checkoutId">The checkout ID.</param>
 		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/checkout/{checkoutId}")]
 		Task<IApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync([Required] string merchantCode, string id, string checkoutId);
+
+		// ── Merchants, memberships, roles, tokens and sales ──
+
+		/// <summary>
+		/// Retrieves a merchant (v1).
+		/// </summary>
+		[Get("/v1/merchants/{merchantCode}")]
+		Task<IApiResponse<MerchantDetails>> GetMerchantAsync(string merchantCode);
+
+		/// <summary>
+		/// Lists persons associated with a merchant.
+		/// </summary>
+		[Get("/v1/merchants/{merchantCode}/persons")]
+		Task<IApiResponse<MerchantPersons>> ListMerchantPersonsAsync(string merchantCode);
+
+		/// <summary>
+		/// Retrieves a person associated with a merchant.
+		/// </summary>
+		[Get("/v1/merchants/{merchantCode}/persons/{personId}")]
+		Task<IApiResponse<MerchantPerson>> GetMerchantPersonAsync(string merchantCode, string personId);
+
+		/// <summary>
+		/// Lists memberships of the authenticated user.
+		/// </summary>
+		[Get("/v0.1/memberships")]
+		Task<IApiResponse<Memberships>> ListMembershipsAsync(int? offset = null, int? limit = null, string? kind = null, string? status = null, [AliasAs("resource.type")] string? resourceType = null, [AliasAs("resource.attributes.sandbox")] string? resourceSandbox = null, [AliasAs("resource.name")] string? resourceName = null, [AliasAs("resource.id")] string? resourceId = null, [AliasAs("resource.parent.id")] string? resourceParentId = null, [AliasAs("resource.parent.type")] string? resourceParentType = null, [Query(CollectionFormat.Multi)] string[]? roles = null);
+
+		/// <summary>
+		/// Lists roles of a merchant.
+		/// </summary>
+		[Get("/v0.1/merchants/{merchantCode}/roles")]
+		Task<IApiResponse<Roles>> ListRolesAsync(string merchantCode);
+
+		/// <summary>
+		/// Creates a custom role.
+		/// </summary>
+		[Post("/v0.1/merchants/{merchantCode}/roles")]
+		Task<IApiResponse<Role>> CreateRoleAsync(string merchantCode, RoleToCreate role);
+
+		/// <summary>
+		/// Retrieves a role.
+		/// </summary>
+		[Get("/v0.1/merchants/{merchantCode}/roles/{roleId}")]
+		Task<IApiResponse<Role>> GetRoleAsync(string merchantCode, string roleId);
+
+		/// <summary>
+		/// Updates a custom role.
+		/// </summary>
+		[Patch("/v0.1/merchants/{merchantCode}/roles/{roleId}")]
+		Task<IApiResponse<Role>> UpdateRoleAsync(string merchantCode, string roleId, RoleToUpdate role);
+
+		/// <summary>
+		/// Deletes a custom role.
+		/// </summary>
+		[Delete("/v0.1/merchants/{merchantCode}/roles/{roleId}")]
+		Task<IApiResponse> DeleteRoleAsync(string merchantCode, string roleId);
+
+		/// <summary>
+		/// Creates a short-lived merchant token for the given actions.
+		/// </summary>
+		[Post("/v0.1/merchants/{merchantCode}/tokens")]
+		Task<IApiResponse<Token>> CreateMerchantTokenAsync(string merchantCode, MerchantTokenRequest request);
+
+		/// <summary>
+		/// Lists sales of a merchant, one page at a time.
+		/// </summary>
+		[Get("/v1.0/merchants/{merchantCode}/sales")]
+		Task<IApiResponse<SalePage>> ListSalesAsync(string merchantCode, [AliasAs("pagination_token")] string? paginationToken = null, [AliasAs("pagination_limit")] int? paginationLimit = null);
+
+		/// <summary>
+		/// Retrieves a sale.
+		/// </summary>
+		[Get("/v1.0/merchants/{merchantCode}/sales/{saleId}")]
+		Task<IApiResponse<Sale>> GetSaleAsync(string merchantCode, string saleId);
+
+		/// <summary>
+		/// Searches sales by date, status and channel.
+		/// </summary>
+		[Post("/v1.0/merchants/{merchantCode}/sales/search")]
+		Task<IApiResponse<SaleSearchResponse>> SearchSalesAsync(string merchantCode, SaleSearchRequest request);
 	}
 }

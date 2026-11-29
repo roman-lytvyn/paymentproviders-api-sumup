@@ -1,4 +1,4 @@
-﻿namespace PaymentProviders.Api.SumUp
+namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.IO;
@@ -321,6 +321,60 @@
 		/// <inheritdoc />
 		public async Task<SumUpApiResponse<ReaderSettingsUpdateResponse>> UpdateReaderSettingsAsync(string merchantCode, string id, ReaderSettingsToUpdate settings)
 			=> await ToSumUpResponseAsync(await _api.UpdateReaderSettingsAsync(merchantCode, id, settings));
+
+		// ── Merchants, memberships, roles, tokens and sales ──
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<MerchantDetails>> GetMerchantAsync(string merchantCode)
+			=> await ToSumUpResponseAsync(await _api.GetMerchantAsync(merchantCode));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<MerchantPersons>> ListMerchantPersonsAsync(string merchantCode)
+			=> await ToSumUpResponseAsync(await _api.ListMerchantPersonsAsync(merchantCode));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<MerchantPerson>> GetMerchantPersonAsync(string merchantCode, string personId)
+			=> await ToSumUpResponseAsync(await _api.GetMerchantPersonAsync(merchantCode, personId));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Memberships>> ListMembershipsAsync(int? offset = null, int? limit = null, string? kind = null, string? status = null, string? resourceType = null, bool? resourceSandbox = null, string? resourceName = null, string? resourceId = null, string? resourceParentId = null, string? resourceParentType = null, string[]? roles = null)
+			=> await ToSumUpResponseAsync(await _api.ListMembershipsAsync(offset, limit, kind, status, resourceType, resourceSandbox?.ToString().ToLowerInvariant(), resourceName, resourceId, resourceParentId, resourceParentType, roles));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Roles>> ListRolesAsync(string merchantCode)
+			=> await ToSumUpResponseAsync(await _api.ListRolesAsync(merchantCode));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Role>> CreateRoleAsync(string merchantCode, RoleToCreate role)
+			=> await ToSumUpResponseAsync(await _api.CreateRoleAsync(merchantCode, role));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Role>> GetRoleAsync(string merchantCode, string roleId)
+			=> await ToSumUpResponseAsync(await _api.GetRoleAsync(merchantCode, roleId));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Role>> UpdateRoleAsync(string merchantCode, string roleId, RoleToUpdate role)
+			=> await ToSumUpResponseAsync(await _api.UpdateRoleAsync(merchantCode, roleId, role));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse> DeleteRoleAsync(string merchantCode, string roleId)
+			=> await ToSumUpResponseAsync(await _api.DeleteRoleAsync(merchantCode, roleId));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Token>> CreateMerchantTokenAsync(string merchantCode, MerchantTokenRequest request)
+			=> await ToSumUpResponseAsync(await _api.CreateMerchantTokenAsync(merchantCode, request));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<SalePage>> ListSalesAsync(string merchantCode, string? paginationToken = null, int? paginationLimit = null)
+			=> await ToSumUpResponseAsync(await _api.ListSalesAsync(merchantCode, paginationToken, paginationLimit));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<Sale>> GetSaleAsync(string merchantCode, string saleId)
+			=> await ToSumUpResponseAsync(await _api.GetSaleAsync(merchantCode, saleId));
+
+		/// <inheritdoc />
+		public async Task<SumUpApiResponse<SaleSearchResponse>> SearchSalesAsync(string merchantCode, SaleSearchRequest request)
+			=> await ToSumUpResponseAsync(await _api.SearchSalesAsync(merchantCode, request));
 
 		/// <inheritdoc />
 		public async Task<SumUpApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync(string merchantCode, string id, string checkoutId)
