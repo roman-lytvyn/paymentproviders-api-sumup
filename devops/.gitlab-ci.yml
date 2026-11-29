@@ -65,8 +65,7 @@ build:
 test:
   stage: build
   rules:
-    - if: $RELEASE_DEPLOY
-      when: never
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $RELEASE_DEPLOY == "true"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
   <<: *dotnet-cache
@@ -125,6 +124,7 @@ publish:
     - if: $CI_PIPELINE_SOURCE == "trigger" && $RELEASE_DEPLOY == "true"
   needs:
     - release-version
+    - test
   variables:
     GIT_DEPTH: 0
   environment:
