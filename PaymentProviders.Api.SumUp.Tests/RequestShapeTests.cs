@@ -194,4 +194,117 @@ public class RequestShapeTests
 		Assert.That(result.Content.Data.TotalAmount!.Value, Is.EqualTo(10000));
 		Assert.That(result.Content.Data.ValidUntil, Is.Null);
 	}
+
+	[Test]
+	public async Task GetMerchant_ReadsNestedProfile()
+	{
+		var handler = new StubHandler("{\"merchant_code\":\"MC1\",\"classic\":{\"id\":7},\"company\":{\"name\":\"Acme\",\"address\":{\"country\":\"DE\",\"street_address\":[\"a\",\"b\"]}},\"business_profile\":{\"branding\":{\"primary_color\":\"#fff\"}}}");
+		var result = await Create(handler).GetMerchantAsync("MC1");
+
+		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1/merchants/MC1"));
+		Assert.That(result.Content!.Classic!.Id, Is.EqualTo(7));
+		Assert.That(result.Content.Company!.Address!.StreetAddress, Is.EqualTo(new[] { "a", "b" }));
+		Assert.That(result.Content.BusinessProfile!.Branding!.PrimaryColor, Is.EqualTo("#fff"));
+	}
+
+	[Test]
+	public async Task ListMerchantPersons_ReadsItems()
+	{
+		var handler = new StubHandler("{\"items\":[{\"id\":\"p1\",\"given_name\":\"Jane\",\"ownership\":{\"share\":50},\"relationships\":[\"owner\"]}]}");
+		var result = await Create(handler).ListMerchantPersonsAsync("MC1");
+
+		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1/merchants/MC1/persons"));
+		Assert.That(result.Content!.Items![0].Ownership!.Share, Is.EqualTo(50));
+	}
+
+	[Test]
+	public async Task ListMemberships_SendsDottedFiltersAndRepeatedRoles()
+	{
+		var handler = new StubHandler("{\"items\":[{\"id\":\"m1\",\"status\":\"accepted\",\"resource\":{\"id\":\"r1\",\"name\":\"Shop\"}}],\"total_count\":1}");
+		var result = await Create(handler).ListMembershipsAsync(limit: 5, resourceType: "merchant", resourceSandbox: false, roles: new[] { "a", "b" });
+
+		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/memberships"));
+		var query = Uri.UnescapeDataString(handler.Request.RequestUri.Query);
+		Assert.That(query, Does.Contain("limit=5"));
+		Assert.That(query, Does.Contain("resource.type=merchant"));
+		Assert.That(query, Does.Contain("resource.attributes.sandbox=false"));
+		Assert.That(query, Does.Contain("roles=a"));
+		Assert.That(query, Does.Contain("roles=b"));
+		Assert.That(result.Content!.Items![0].Resource!.Name, Is.EqualTo("Shop"));
+		Assert.That(result.Content.TotalCount, Is.EqualTo(1));
+	}
+
+	[Test]
+	public async Task Roles_CreateUpdateDelete()
+	{
+		var create = new StubHandler("{\"id\":\"role_1\",\"is_predefined\":false}", HttpStatusCode.Created);
+		var created = await Create(create).CreateRoleAsync("MC1", new RoleToCreate { Name = "Cashier", Permissions = new() { "a.read" } });
+		Assert.That(create.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/roles"));
+		Assert.That(create.Body, Is.EqualTo("{\"name\":\"Cashier\",\"permissions\":[\"a.read\"]}"));
+		Assert.That(created.Content!.Id, Is.EqualTo("role_1"));
+
+		var update = new StubHandler("{\"id\":\"role_1\"}");
+		await Create(update).UpdateRoleAsync("MC1", "role_1", new RoleToUpdate { Description = "d" });
+		Assert.That(update.Request!.Method, Is.EqualTo(new HttpMethod("PATCH")));
+		Assert.That(update.Request.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/roles/role_1"));
+		Assert.That(update.Body, Is.EqualTo("{\"description\":\"d\"}"));
+
+		var delete = new StubHandler("{}", HttpStatusCode.NoContent);
+		await Create(delete).DeleteRoleAsync("MC1", "role_1");
+		Assert.That(delete.Request!.Method, Is.EqualTo(HttpMethod.Delete));
+	}
+
+	[Test]
+	public async Task CreateMerchantToken_SendsActions()
+	{
+		var handler = new StubHandler("{\"access_token\":\"t\",\"token_type\":\"Bearer\",\"expires_in\":600}");
+		var result = await Create(handler).CreateMerchantTokenAsync("MC1", new MerchantTokenRequest { Actions = new() { "checkout" } });
+
+		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/tokens"));
+		Assert.That(handler.Body, Is.EqualTo("{\"actions\":[\"checkout\"]}"));
+		Assert.That(result.Content!.AccessToken, Is.EqualTo("t"));
+		Assert.That(result.Content.ExpiresIn, Is.EqualTo(600));
+	}
+
+	[Test]
+	public async Task ListSales_UsesPaginationQuery()
+	{
+		var handler = new StubHandler("{\"items\":[],\"pagination_token\":\"next\"}");
+		var result = await Create(handler).ListSalesAsync("MC1", paginationLimit: 20);
+
+		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/sales"));
+		Assert.That(handler.Request.RequestUri.Query, Is.EqualTo("?pagination_limit=20"));
+		Assert.That(result.Content!.PaginationToken, Is.EqualTo("next"));
+	}
+
+	[Test]
+	public async Task GetSale_ReadsItemsTaxesAndPayments()
+	{
+		var handler = new StubHandler("{\"id\":\"s1\",\"currency\":{\"code\":\"EUR\",\"scale\":2},\"price\":{\"gross_amount\":1190,\"taxes\":[{\"percentage\":19,\"tax_amount\":190}]},\"items\":[{\"name\":\"Tea\",\"quantity\":1.5,\"references\":{\"catalog_source\":\"SUMUP\"}}],\"payments\":[{\"amount\":1190,\"status\":\"SUCCESSFUL\",\"card\":{\"last_4_digits\":\"4242\"}}],\"state\":\"CLOSED\"}");
+		var result = await Create(handler).GetSaleAsync("MC1", "s1");
+
+		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/sales/s1"));
+		var sale = result.Content!;
+		Assert.That(sale.Currency!.Scale, Is.EqualTo(2));
+		Assert.That(sale.Price!.Taxes![0].TaxAmount, Is.EqualTo(190));
+		Assert.That(sale.Items![0].Quantity, Is.EqualTo(1.5));
+		Assert.That(sale.Payments![0].Card!.Last4Digits, Is.EqualTo("4242"));
+	}
+
+	[Test]
+	public async Task SearchSales_SendsOnlySuppliedFilters()
+	{
+		var handler = new StubHandler("{\"items\":[{\"id\":\"s1\",\"total_amount\":500}],\"pagination_token\":null}");
+		var result = await Create(handler).SearchSalesAsync("MC1", new SaleSearchRequest
+		{
+			PaymentStatuses = new() { "PAID" },
+			SalesChannels = new() { "POS" },
+			PaginationLimit = 10
+		});
+
+		Assert.That(handler.Request!.Method, Is.EqualTo(HttpMethod.Post));
+		Assert.That(handler.Request.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/sales/search"));
+		Assert.That(handler.Body, Is.EqualTo("{\"payment_statuses\":[\"PAID\"],\"sales_channels\":[\"POS\"],\"pagination_limit\":10}"));
+		Assert.That(result.Content!.Items![0].TotalAmount, Is.EqualTo(500));
+	}
 }

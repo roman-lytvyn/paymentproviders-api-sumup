@@ -64,6 +64,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <summary>
 		/// Retrieves merchant profile data.
 		/// </summary>
+		[Obsolete("The /v0.1/me/merchant-profile endpoint is replaced by /v1/merchants/{merchant_code}. Use GetMerchantAsync instead.")]
 		Task<SumUpApiResponse<MerchantProfile>> RetrieveMerchantProfileAsync();
 		
 		/// <summary>
@@ -85,6 +86,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <summary>
 		/// List subaccounts
 		/// </summary>
+		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use ListMembersAsync instead.")]
 		Task<SumUpApiResponse<SubAccount[]>> ListSubAccountsAsync();
 		
 		/// <summary>
@@ -92,12 +94,14 @@ namespace PaymentProviders.Api.SumUp
 		/// </summary>
 		/// <param name="username">Username of the new account. Must be a valid email address</param>
 		/// <param name="password">Password</param>
+		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use AddMemberToMerchantAsync instead.")]
 		Task<SumUpApiResponse<SubAccount>> CreateSubAccountAsync(string username, string password);
 		
 		/// <summary>
 		/// Deactivate a subaccount
 		/// </summary>
 		/// <param name="operatorCode">Operator code</param>
+		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use DeleteMerchantMemberAsync instead.")]
 		Task<SumUpApiResponse<SubAccount>> DeactivateSubAccountAsync([Required]string operatorCode);
 		
 		/// <summary>
@@ -106,6 +110,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="username">Username of the new account. Must be a valid email address</param>
 		/// <param name="password">Password</param>
 		/// <param name="operatorCode">Operator code</param>
+		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use UpdateMerchantMemberAsync instead.")]
 		Task<SumUpApiResponse<SubAccount>> UpdateSubAccountAsync([Required]string operatorCode, string username, string password);
 		/// <summary>
 		/// Lists created checkout resources according to the applied checkout_reference.
@@ -658,5 +663,72 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">The reader ID.</param>
 		/// <param name="checkoutId">The checkout ID.</param>
 		Task<SumUpApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync([Required] string merchantCode, string id, string checkoutId);
+
+		// ── Merchants, memberships, roles, tokens and sales ──
+
+		/// <summary>
+		/// Retrieves a merchant (v1).
+		/// </summary>
+		Task<SumUpApiResponse<MerchantDetails>> GetMerchantAsync([Required] string merchantCode);
+
+		/// <summary>
+		/// Lists persons associated with a merchant.
+		/// </summary>
+		Task<SumUpApiResponse<MerchantPersons>> ListMerchantPersonsAsync([Required] string merchantCode);
+
+		/// <summary>
+		/// Retrieves a person associated with a merchant.
+		/// </summary>
+		Task<SumUpApiResponse<MerchantPerson>> GetMerchantPersonAsync([Required] string merchantCode, string personId);
+
+		/// <summary>
+		/// Lists memberships of the authenticated user.
+		/// </summary>
+		Task<SumUpApiResponse<Memberships>> ListMembershipsAsync(int? offset = null, int? limit = null, string? kind = null, string? status = null, string? resourceType = null, bool? resourceSandbox = null, string? resourceName = null, string? resourceId = null, string? resourceParentId = null, string? resourceParentType = null, string[]? roles = null);
+
+		/// <summary>
+		/// Lists roles of a merchant.
+		/// </summary>
+		Task<SumUpApiResponse<Roles>> ListRolesAsync([Required] string merchantCode);
+
+		/// <summary>
+		/// Creates a custom role.
+		/// </summary>
+		Task<SumUpApiResponse<Role>> CreateRoleAsync([Required] string merchantCode, RoleToCreate role);
+
+		/// <summary>
+		/// Retrieves a role.
+		/// </summary>
+		Task<SumUpApiResponse<Role>> GetRoleAsync([Required] string merchantCode, string roleId);
+
+		/// <summary>
+		/// Updates a custom role.
+		/// </summary>
+		Task<SumUpApiResponse<Role>> UpdateRoleAsync([Required] string merchantCode, string roleId, RoleToUpdate role);
+
+		/// <summary>
+		/// Deletes a custom role.
+		/// </summary>
+		Task<SumUpApiResponse> DeleteRoleAsync([Required] string merchantCode, string roleId);
+
+		/// <summary>
+		/// Creates a short-lived merchant token for the given actions.
+		/// </summary>
+		Task<SumUpApiResponse<Token>> CreateMerchantTokenAsync([Required] string merchantCode, MerchantTokenRequest request);
+
+		/// <summary>
+		/// Lists sales of a merchant, one page at a time.
+		/// </summary>
+		Task<SumUpApiResponse<SalePage>> ListSalesAsync([Required] string merchantCode, string? paginationToken = null, int? paginationLimit = null);
+
+		/// <summary>
+		/// Retrieves a sale.
+		/// </summary>
+		Task<SumUpApiResponse<Sale>> GetSaleAsync([Required] string merchantCode, string saleId);
+
+		/// <summary>
+		/// Searches sales by date, status and channel.
+		/// </summary>
+		Task<SumUpApiResponse<SaleSearchResponse>> SearchSalesAsync([Required] string merchantCode, SaleSearchRequest request);
 	}
 }
