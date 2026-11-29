@@ -55,6 +55,27 @@ public class SumUpApiResponse
  ```
  So you just need to look into Content, and if it's null than it was an error and you can get it from *Errors*.
 
+## How to receive SumUp events
+
+SumUp notifies your server with a POST request. The event carries only the id and URL of the resource, so fetch the current state through the client.
+Check the signature on the raw request body first (the secret is the signing secret of your event endpoint):
+
+```csharp
+using PaymentProviders.Api.SumUp;
+using PaymentProviders.Api.SumUp.Dto;
+
+var result = SumUpEventSignature.Verify(rawBody, request.Headers[SumUpEventSignature.HeaderName], signingSecret);
+if (result != SumUpSignatureResult.Valid)
+    return Results.BadRequest();
+
+var sumUpEvent = JsonConvert.DeserializeObject<SumUpEvent>(Encoding.UTF8.GetString(rawBody));
+if (sumUpEvent?.Type == SumUpEventTypes.CheckoutPaid)
+{
+    // sumUpEvent.Object.Id is the checkout id; retrieve the checkout to read its status.
+}
+```
+
+The classic notification sent to a checkout's `return_url` has no signature and is modelled by `ClassicCheckoutNotification`; always retrieve the checkout to verify its status.
 ## How to log api calls
 
  - [ ] Implement your own logger based on [IApiLogger](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
