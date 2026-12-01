@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System;
+	using System.Collections.Generic;
 	using System.IO;
 	using System.Net.Http;
 	using System.Threading.Tasks;
@@ -40,7 +41,22 @@ namespace PaymentProviders.Api.SumUp
 		/// <inheritdoc />
 		public async Task<SumUpApiResponse<Token>> CreateTokenAsync(string clientId, string clientSecret,
 			string grantType, string code = null, string refreshToken = null)
-			=> await ToSumUpResponseAsync(await _api.CreateTokenAsync(clientId, clientSecret, grantType, code, refreshToken));
+			=> await ToSumUpResponseAsync(await _api.CreateTokenAsync(TokenForm(clientId, clientSecret, grantType, code, refreshToken)));
+
+		private static Dictionary<string, string> TokenForm(string clientId, string clientSecret, string grantType, string? code, string? refreshToken)
+		{
+			var form = new Dictionary<string, string>
+			{
+				["client_id"] = clientId,
+				["client_secret"] = clientSecret,
+				["grant_type"] = grantType
+			};
+			if (code != null)
+				form["code"] = code;
+			if (refreshToken != null)
+				form["refresh_token"] = refreshToken;
+			return form;
+		}
 
 		/// <inheritdoc />
 		public async Task<SumUpApiResponse<MyAccount>> RetrieveAccountAsync() 
@@ -74,7 +90,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <inheritdoc />
 		[Obsolete("Deprecated")]
 		public async Task<SumUpApiResponse<SubAccount>> CreateSubAccountAsync(string username, string password)
-			=> await ToSumUpResponseAsync(await _api.CreateSubAccountAsync(username, password));
+			=> await ToSumUpResponseAsync(await _api.CreateSubAccountAsync(new SubAccountCredentials { Username = username, Password = password }));
 
 		/// <inheritdoc />
 		[Obsolete("Deprecated")]
@@ -84,7 +100,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <inheritdoc />
 		[Obsolete("Deprecated")]
 		public async Task<SumUpApiResponse<SubAccount>> UpdateSubAccountAsync(string operatorCode, string username, string password)
-			=> await ToSumUpResponseAsync(await _api.UpdateSubAccountAsync(operatorCode, username, password));
+			=> await ToSumUpResponseAsync(await _api.UpdateSubAccountAsync(operatorCode, new SubAccountCredentials { Username = username, Password = password }));
 
 		/// <inheritdoc />
 		public async Task<SumUpApiResponse<Checkout[]>> ListCheckoutsAsync(string checkoutReference)
