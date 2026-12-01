@@ -14,7 +14,7 @@ public class CheckoutsTests : TestsBase
 			Amount = 1.89,
 			Currency = "GBP",
 			CheckoutReference = Guid.NewGuid().ToString(),
-			MerchantCode = "MPKK9E46"
+			MerchantCode = SandboxConfig.MerchantCode ?? "MXXXXXXX"
 		});
 		
 		Assert.That(checkout.IsSuccessStatusCode, Is.False);
@@ -144,7 +144,7 @@ public class CheckoutsTests : TestsBase
 			Amount = 1.89,
 			Currency = "GBP",
 			CheckoutReference = Guid.NewGuid().ToString(),
-			MerchantCode = "MPKK9E46"
+			MerchantCode = SandboxConfig.MerchantCode ?? "MXXXXXXX"
 		};
 		return checkout;
 	}
