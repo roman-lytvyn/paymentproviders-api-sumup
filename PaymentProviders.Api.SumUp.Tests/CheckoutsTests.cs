@@ -112,6 +112,7 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_process_checkout_Then_return_ok_response_with_updated_checkout_details()
 	{
+		RequireSandbox();
 		var api = SumUpApiClient.Create(ApiKey);
 		var checkout = CreateCheckout();
 		var checkoutResponse = await api.CreateCheckoutAsync(checkout);

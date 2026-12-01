@@ -1,0 +1,67 @@
+namespace PaymentProviders.Api.SumUp.Tests;
+
+using PaymentProviders.Api.SumUp.Dto;
+
+/// <summary>Integration tests for the checkout operations that are not covered by <see cref="CheckoutsTests"/>.</summary>
+public class CheckoutExtraTests : TestsBase
+{
+	private Checkout NewCheckout() => new()
+	{
+		Amount = 1.89,
+		Currency = "EUR",
+		CheckoutReference = Guid.NewGuid().ToString(),
+		MerchantCode = MerchantCode
+	};
+
+	[Test]
+	public async Task UpdateCheckout_ChangesTheDescription()
+	{
+		var created = await Api.CreateCheckoutAsync(NewCheckout());
+		Assert.That(created.IsSuccessStatusCode, Is.True);
+		var id = created.Content!.Id!;
+
+		var updated = await Api.UpdateCheckoutAsync(id, new CheckoutUpdate { Description = "Updated by the sandbox tests" });
+		Assert.That(updated.IsSuccessStatusCode, Is.True, string.Join(";", updated.Errors?.Select(e => e.Message) ?? []));
+
+		var read = await Api.RetrieveCheckoutAsync(id);
+		Assert.That(read.Content?.Description, Is.EqualTo("Updated by the sandbox tests"));
+	}
+
+	[Test]
+	public async Task GetCheckoutPaymentMethods_ReturnsTheMethods()
+	{
+		var created = await Api.CreateCheckoutAsync(NewCheckout());
+		Assert.That(created.IsSuccessStatusCode, Is.True);
+
+		var methods = await Api.GetCheckoutPaymentMethodsAsync(created.Content!.Id!);
+		Assert.That(methods.IsSuccessStatusCode, Is.True);
+		Assert.That(methods.Content, Is.Not.Null);
+	}
+
+	[Test]
+	public async Task GetAvailablePaymentMethods_ReturnsTheMethods()
+	{
+		var methods = await Api.GetAvailablePaymentMethodsAsync(MerchantCode, 10, "EUR");
+		Assert.That(methods.IsSuccessStatusCode, Is.True);
+		Assert.That(methods.Content, Is.Not.Null);
+	}
+
+	[Test]
+	public async Task CreateApplePaySession_ForAnOpenCheckout_ReturnsAnAnswerFromTheApi()
+	{
+		var created = await Api.CreateCheckoutAsync(NewCheckout());
+		Assert.That(created.IsSuccessStatusCode, Is.True);
+
+		var session = await Api.CreateApplePaySessionAsync(created.Content!.Id!, new ApplePaySessionRequest
+		{
+			Context = "example.com",
+			Target = "https://apple-pay-gateway.apple.com/paymentservices/startSession"
+		});
+
+		// The sandbox merchant normally has no Apple Pay domain, so a client error is a valid answer;
+		// the test proves the route and body are accepted by the API (no 404/405/5xx).
+		Assert.That((int)session.StatusCode, Is.LessThan(500));
+		Assert.That(session.StatusCode, Is.Not.EqualTo(System.Net.HttpStatusCode.NotFound));
+		Assert.That(session.StatusCode, Is.Not.EqualTo(System.Net.HttpStatusCode.MethodNotAllowed));
+	}
+}
