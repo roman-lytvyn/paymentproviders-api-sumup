@@ -13,7 +13,7 @@ public class ReaderTests : TestsBase
 
 	private async Task<string> FirstReaderIdAsync()
 	{
-		var readers = await Api.ListReadersAsync(MerchantCode);
+		var readers = await Api.Readers.ListAsync(MerchantCode);
 		Assert.That(readers.IsSuccessStatusCode, Is.True, string.Join(";", readers.Errors?.Select(e => e.Message) ?? []));
 		var id = readers.Content?.Items?.FirstOrDefault()?.Id;
 		if (id == null)
@@ -24,7 +24,7 @@ public class ReaderTests : TestsBase
 	[Test]
 	public async Task ListReaders_ReturnsTheReaders()
 	{
-		var result = await Api.ListReadersAsync(MerchantCode);
+		var result = await Api.Readers.ListAsync(MerchantCode);
 		Assert.That(result.IsSuccessStatusCode, Is.True, string.Join(";", result.Errors?.Select(e => e.Message) ?? []));
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -33,7 +33,7 @@ public class ReaderTests : TestsBase
 	public async Task RetrieveReader_ReturnsAListedReader()
 	{
 		var id = await FirstReaderIdAsync();
-		var result = await Api.RetrieveReaderAsync(MerchantCode, id);
+		var result = await Api.Readers.GetAsync(MerchantCode, id);
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content?.Id, Is.EqualTo(id));
 	}
@@ -42,7 +42,7 @@ public class ReaderTests : TestsBase
 	public async Task GetReaderStatus_ReturnsTheStatus()
 	{
 		var id = await FirstReaderIdAsync();
-		var result = await Api.GetReaderStatusAsync(MerchantCode, id);
+		var result = await Api.Readers.GetStatusAsync(MerchantCode, id);
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content?.Data, Is.Not.Null);
 	}
@@ -51,7 +51,7 @@ public class ReaderTests : TestsBase
 	public async Task GetReaderSettings_ReturnsTheSettings()
 	{
 		var id = await FirstReaderIdAsync();
-		var result = await Api.GetReaderSettingsAsync(MerchantCode, id);
+		var result = await Api.Readers.GetSettingsAsync(MerchantCode, id);
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -62,18 +62,18 @@ public class ReaderTests : TestsBase
 		if (string.IsNullOrEmpty(PairingCode))
 			Assert.Ignore("Set SUMUP_READER_PAIRING_CODE to the pairing code of a sandbox reader.");
 
-		var created = await Api.CreateReaderAsync(MerchantCode, new ReaderToCreate { Name = "sandbox-reader", PairingCode = PairingCode });
+		var created = await Api.Readers.CreateAsync(MerchantCode, new ReaderToCreate { Name = "sandbox-reader", PairingCode = PairingCode });
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
 		var id = created.Content!.Id;
 
 		try
 		{
-			var updated = await Api.UpdateReaderAsync(MerchantCode, id, new ReaderToUpdate { Name = "sandbox-reader-renamed" });
+			var updated = await Api.Readers.UpdateAsync(MerchantCode, id, new ReaderToUpdate { Name = "sandbox-reader-renamed" });
 			Assert.That(updated.IsSuccessStatusCode, Is.True);
 		}
 		finally
 		{
-			var deleted = await Api.DeleteReaderAsync(MerchantCode, id);
+			var deleted = await Api.Readers.DeleteAsync(MerchantCode, id);
 			Assert.That(deleted.IsSuccessStatusCode, Is.True);
 		}
 	}
@@ -82,7 +82,7 @@ public class ReaderTests : TestsBase
 	public async Task UpdateReaderSettings_SendsTheMenuLockToTheReader()
 	{
 		var id = await FirstReaderIdAsync();
-		var result = await Api.UpdateReaderSettingsAsync(MerchantCode, id, new ReaderSettingsToUpdate { MenuLock = new ReaderMenuLock { Enabled = false } });
+		var result = await Api.Readers.UpdateSettingsAsync(MerchantCode, id, new ReaderSettingsToUpdate { MenuLock = new ReaderMenuLock { Enabled = false } });
 		Assert.That((int)result.StatusCode, Is.LessThan(500));
 	}
 
@@ -91,11 +91,11 @@ public class ReaderTests : TestsBase
 	{
 		var id = await FirstReaderIdAsync();
 
-		var started = await Api.CreateReaderCheckoutAsync(MerchantCode, id,
+		var started = await Api.Readers.CreateCheckoutAsync(MerchantCode, id,
 			new ReaderCheckoutToCreate { TotalAmount = new TotalAmount { Currency = await MerchantCurrencyAsync(), MinorUnit = 2, Value = 100 } });
 		Assert.That(started.IsSuccessStatusCode, Is.True, string.Join(";", started.Errors?.Select(e => e.Message) ?? []));
 
-		var terminated = await Api.CreateReaderTerminateActionAsync(MerchantCode, id);
+		var terminated = await Api.Readers.TerminateCheckoutAsync(MerchantCode, id);
 		Assert.That((int)terminated.StatusCode, Is.LessThan(500));
 	}
 
@@ -103,7 +103,7 @@ public class ReaderTests : TestsBase
 	public async Task GetReaderCheckout_ForAnUnknownCheckout_ReturnsAClientError()
 	{
 		var id = await FirstReaderIdAsync();
-		var result = await Api.GetReaderCheckoutAsync(MerchantCode, id, Guid.NewGuid().ToString());
+		var result = await Api.Readers.GetCheckoutAsync(MerchantCode, id, Guid.NewGuid().ToString());
 		Assert.That((int)result.StatusCode, Is.InRange(400, 499));
 	}
 
@@ -111,7 +111,7 @@ public class ReaderTests : TestsBase
 	public async Task CreateReaderGoCheckout_StartsACheckoutOnTheReader()
 	{
 		var id = await FirstReaderIdAsync();
-		var result = await Api.CreateReaderGoCheckoutAsync(MerchantCode, id, new ReaderGoCheckoutRequest
+		var result = await Api.Readers.CreateGoCheckoutAsync(MerchantCode, id, new ReaderGoCheckoutRequest
 		{
 			ClientTransactionId = Guid.NewGuid().ToString(),
 			TotalAmount = new ReaderAmount { Currency = await MerchantCurrencyAsync(), Value = 100 }

@@ -16,24 +16,24 @@ public class CheckoutExtraTests : TestsBase
 	[Test]
 	public async Task UpdateCheckout_ChangesTheDescription()
 	{
-		var created = await Api.CreateCheckoutAsync(await NewCheckoutAsync());
+		var created = await Api.Checkouts.CreateAsync(await NewCheckoutAsync());
 		Assert.That(created.IsSuccessStatusCode, Is.True);
 		var id = created.Content!.Id!;
 
-		var updated = await Api.UpdateCheckoutAsync(id, new CheckoutUpdate { Description = "Updated by the sandbox tests" });
+		var updated = await Api.Checkouts.UpdateAsync(id, new CheckoutUpdate { Description = "Updated by the sandbox tests" });
 		Assert.That(updated.IsSuccessStatusCode, Is.True, string.Join(";", updated.Errors?.Select(e => e.Message) ?? []));
 
-		var read = await Api.RetrieveCheckoutAsync(id);
+		var read = await Api.Checkouts.GetAsync(id);
 		Assert.That(read.Content?.Description, Is.EqualTo("Updated by the sandbox tests"));
 	}
 
 	[Test]
 	public async Task GetCheckoutPaymentMethods_ReturnsTheMethods()
 	{
-		var created = await Api.CreateCheckoutAsync(await NewCheckoutAsync());
+		var created = await Api.Checkouts.CreateAsync(await NewCheckoutAsync());
 		Assert.That(created.IsSuccessStatusCode, Is.True);
 
-		var methods = await Api.GetCheckoutPaymentMethodsAsync(created.Content!.Id!);
+		var methods = await Api.Checkouts.GetPaymentMethodsAsync(created.Content!.Id!);
 		Assert.That(methods.IsSuccessStatusCode, Is.True);
 		Assert.That(methods.Content, Is.Not.Null);
 	}
@@ -41,7 +41,7 @@ public class CheckoutExtraTests : TestsBase
 	[Test]
 	public async Task GetAvailablePaymentMethods_ReturnsTheMethods()
 	{
-		var methods = await Api.GetAvailablePaymentMethodsAsync(MerchantCode, 10, await MerchantCurrencyAsync());
+		var methods = await Api.Checkouts.ListAvailablePaymentMethodsAsync(MerchantCode, 10, await MerchantCurrencyAsync());
 		Assert.That(methods.IsSuccessStatusCode, Is.True);
 		Assert.That(methods.Content, Is.Not.Null);
 	}
@@ -49,10 +49,10 @@ public class CheckoutExtraTests : TestsBase
 	[Test]
 	public async Task CreateApplePaySession_ForAnOpenCheckout_ReturnsAnAnswerFromTheApi()
 	{
-		var created = await Api.CreateCheckoutAsync(await NewCheckoutAsync());
+		var created = await Api.Checkouts.CreateAsync(await NewCheckoutAsync());
 		Assert.That(created.IsSuccessStatusCode, Is.True);
 
-		var session = await Api.CreateApplePaySessionAsync(created.Content!.Id!, new ApplePaySessionRequest
+		var session = await Api.Checkouts.CreateApplePaySessionAsync(created.Content!.Id!, new ApplePaySessionRequest
 		{
 			Context = "example.com",
 			Target = "https://apple-pay-gateway.apple.com/paymentservices/startSession"

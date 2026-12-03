@@ -28,7 +28,7 @@ public abstract class TestsBase
 	/// <summary>The currency of the sandbox merchant; SumUp rejects checkouts in any other one.</summary>
 	protected async Task<string> MerchantCurrencyAsync()
 	{
-		var merchant = await Api.GetMerchantAsync(MerchantCode);
+		var merchant = await Api.Merchants.GetAsync(MerchantCode);
 		Assert.That(merchant.IsSuccessStatusCode, Is.True, Describe(merchant));
 		return merchant.Content!.DefaultCurrency!;
 	}

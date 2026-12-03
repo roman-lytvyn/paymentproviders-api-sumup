@@ -8,7 +8,7 @@ public class PayoutsTests : TestsBase
 	public async Task When_getting_payout_list_and_api_key_is_invalid_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
 		var api = SumUpApiClient.Create("invalid api key");
-		var payouts = await api.ListPayoutsAsync(new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
+		var payouts = await api.Payouts.ListLegacyAsync(new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(payouts.IsSuccessStatusCode, Is.False);
 		Assert.That(payouts.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
@@ -22,7 +22,7 @@ public class PayoutsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create("");
 		
-		var payouts = await api.ListPayoutsAsync(
+		var payouts = await api.Payouts.ListLegacyAsync(
 			new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(payouts.IsSuccessStatusCode, Is.False);
@@ -37,7 +37,7 @@ public class PayoutsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		
-		var payouts = await api.ListPayoutsAsync(
+		var payouts = await api.Payouts.ListLegacyAsync(
 			new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(payouts.IsSuccessStatusCode, Is.True);

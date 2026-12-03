@@ -11,7 +11,7 @@ public class MerchantTransactionTests : TestsBase
 {
 	private async Task<TransactionHistory?> FirstTransactionAsync()
 	{
-		var history = await Api.ListTransactionsHistoryAsync(MerchantCode, HistoryOrder.Descending, 5);
+		var history = await Api.Transactions.ListAsync(MerchantCode, HistoryOrder.Descending, 5);
 		Assert.That(history.IsSuccessStatusCode, Is.True, string.Join(";", history.Errors?.Select(e => e.Message) ?? []));
 		// A pending transaction has no receipt yet.
 		return history.Content?.Items?.FirstOrDefault(t => t.Status != "PENDING");
@@ -20,7 +20,7 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task ListTransactionsHistory_ReturnsTheHistory()
 	{
-		var result = await Api.ListTransactionsHistoryAsync(MerchantCode, HistoryOrder.Ascending, 10);
+		var result = await Api.Transactions.ListAsync(MerchantCode, HistoryOrder.Ascending, 10);
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -32,11 +32,11 @@ public class MerchantTransactionTests : TestsBase
 		if (first == null)
 			Assert.Ignore("The sandbox merchant has no transactions.");
 
-		var byId = await Api.GetTransactionAsync(MerchantCode, id: first.Id);
+		var byId = await Api.Transactions.GetAsync(MerchantCode, id: first.Id);
 		Assert.That(byId.IsSuccessStatusCode, Is.True);
 		Assert.That(byId.Content?.Id, Is.EqualTo(first.Id));
 
-		var byCode = await Api.GetTransactionAsync(MerchantCode, transactionCode: first.TransactionCode);
+		var byCode = await Api.Transactions.GetAsync(MerchantCode, transactionCode: first.TransactionCode);
 		Assert.That(byCode.IsSuccessStatusCode, Is.True);
 	}
 
@@ -47,7 +47,7 @@ public class MerchantTransactionTests : TestsBase
 		if (first == null)
 			Assert.Ignore("The sandbox merchant has no transactions.");
 
-		var receipt = await Api.GetReceiptAsync(first.Id, MerchantCode);
+		var receipt = await Api.Receipts.GetAsync(first.Id, MerchantCode);
 		Assert.That(receipt.IsSuccessStatusCode, Is.True, string.Join(";", receipt.Errors?.Select(e => e.Message) ?? []));
 		Assert.That(receipt.Content, Is.Not.Null);
 	}
@@ -59,7 +59,7 @@ public class MerchantTransactionTests : TestsBase
 		if (first == null)
 			Assert.Ignore("The sandbox merchant has no transactions.");
 
-		var receipt = await Api.RetrieveReceiptDetailsAsync(first.Id, MerchantCode, null);
+		var receipt = await Api.Receipts.GetLegacyAsync(first.Id, MerchantCode, null);
 		SkipIfAccountDoesNotAllow(receipt, System.Net.HttpStatusCode.NotFound, "SumUp keeps no v0.1 receipt for the sandbox transactions.");
 		Assert.That(receipt.IsSuccessStatusCode, Is.True, Describe(receipt));
 	}
@@ -67,7 +67,7 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task ListMerchantPayouts_ReturnsThePayouts()
 	{
-		var result = await Api.ListMerchantPayoutsAsync(MerchantCode, DateTime.UtcNow.AddMonths(-3), DateTime.UtcNow);
+		var result = await Api.Payouts.ListAsync(MerchantCode, DateTime.UtcNow.AddMonths(-3), DateTime.UtcNow);
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -75,7 +75,7 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task ListSales_ReturnsTheSales()
 	{
-		var result = await Api.ListSalesAsync(MerchantCode, paginationLimit: 5);
+		var result = await Api.Sales.ListAsync(MerchantCode, paginationLimit: 5);
 		Assert.That(result.IsSuccessStatusCode, Is.True, string.Join(";", result.Errors?.Select(e => e.Message) ?? []));
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -83,13 +83,13 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task GetSale_ReturnsAListedSale()
 	{
-		var sales = await Api.ListSalesAsync(MerchantCode, paginationLimit: 5);
+		var sales = await Api.Sales.ListAsync(MerchantCode, paginationLimit: 5);
 		Assert.That(sales.IsSuccessStatusCode, Is.True);
 		var id = sales.Content?.Items?.FirstOrDefault()?.Id;
 		if (id == null)
 			Assert.Ignore("The sandbox merchant has no sales.");
 
-		var sale = await Api.GetSaleAsync(MerchantCode, id);
+		var sale = await Api.Sales.GetAsync(MerchantCode, id);
 		Assert.That(sale.IsSuccessStatusCode, Is.True);
 		Assert.That(sale.Content?.Id, Is.EqualTo(id));
 	}
@@ -97,7 +97,7 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task SearchSales_ReturnsTheMatchingSales()
 	{
-		var result = await Api.SearchSalesAsync(MerchantCode, new SaleSearchRequest
+		var result = await Api.Sales.SearchAsync(MerchantCode, new SaleSearchRequest
 		{
 			StartDate = DateTime.UtcNow.AddMonths(-3),
 			EndDate = DateTime.UtcNow,
@@ -110,10 +110,10 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task LegacyReads_ReturnAnswersFromTheApi()
 	{
-		var financial = await Api.ListFinancialTransactionsAsync(DateTime.UtcNow.AddMonths(-1), DateTime.UtcNow);
+		var financial = await Api.Transactions.ListFinancialAsync(DateTime.UtcNow.AddMonths(-1), DateTime.UtcNow);
 		Assert.That((int)financial.StatusCode, Is.LessThan(500));
 
-		var payouts = await Api.ListPayoutsAsync(DateTime.UtcNow.AddMonths(-1), DateTime.UtcNow);
+		var payouts = await Api.Payouts.ListLegacyAsync(DateTime.UtcNow.AddMonths(-1), DateTime.UtcNow);
 		Assert.That((int)payouts.StatusCode, Is.LessThan(500));
 	}
 
@@ -122,7 +122,7 @@ public class MerchantTransactionTests : TestsBase
 	{
 		var transactionId = await PayCheckoutAsync();
 
-		var refund = await Api.RefundPaymentAsync(MerchantCode, transactionId);
+		var refund = await Api.Transactions.RefundAsync(MerchantCode, transactionId);
 		Assert.That(refund.IsSuccessStatusCode, Is.True, string.Join(";", refund.Errors?.Select(e => e.Message) ?? []));
 	}
 
@@ -131,7 +131,7 @@ public class MerchantTransactionTests : TestsBase
 	{
 		var transactionId = await PayCheckoutAsync(amount: 3);
 
-		var refund = await Api.RefundPaymentAsync(MerchantCode, transactionId, new RefundRequest { Amount = 100 });
+		var refund = await Api.Transactions.RefundAsync(MerchantCode, transactionId, new RefundRequest { Amount = 100 });
 		Assert.That(refund.IsSuccessStatusCode, Is.True, string.Join(";", refund.Errors?.Select(e => e.Message) ?? []));
 	}
 
@@ -140,13 +140,13 @@ public class MerchantTransactionTests : TestsBase
 	{
 		var transactionId = await PayCheckoutAsync(amount: 2);
 
-		var refund = await Api.RefundTransactionAsync(transactionId, 1);
+		var refund = await Api.Transactions.RefundLegacyAsync(transactionId, 1);
 		Assert.That((int)refund.StatusCode, Is.LessThan(500));
 	}
 
 	private async Task<string> PayCheckoutAsync(double amount = 1.5)
 	{
-		var checkout = await Api.CreateCheckoutAsync(new Checkout
+		var checkout = await Api.Checkouts.CreateAsync(new Checkout
 		{
 			Amount = amount,
 			Currency = await MerchantCurrencyAsync(),
@@ -155,7 +155,7 @@ public class MerchantTransactionTests : TestsBase
 		});
 		Assert.That(checkout.IsSuccessStatusCode, Is.True);
 
-		var paid = await Api.ProcessCheckoutAsync(checkout.Content!.Id!, new CheckoutToProcess
+		var paid = await Api.Checkouts.ProcessAsync(checkout.Content!.Id!, new CheckoutToProcess
 		{
 			PaymentType = "card",
 			Installments = 1,
