@@ -21,13 +21,33 @@
     {
 	var api = SumUpApiClient.Create(ApiKey);
 	
-	var transaction = await api.GetTransactionAsync("MERCHANT_CODE", transactionCode: "TDZQ9KGV96");
+	var transaction = await api.Transactions.GetAsync("MERCHANT_CODE", transactionCode: "TDZQ9KGV96");
 	
 	Assert.That(transaction.IsSuccessStatusCode, Is.True);
 	Assert.That(transaction.Content, Is.Not.Null);
     }
 
 ```
+
+## Resources
+
+Every group of operations is a property of the client, with its own interface and service
+(`client.Checkouts` is an `ICheckoutsService`), so you can depend on or mock only the part you use.
+
+| Property | Operations |
+|---|---|
+| `Authorization` | authorization code, access and merchant tokens |
+| `Account`, `SubAccounts` | the current user (`/me`) and its sub-accounts |
+| `Merchants`, `Memberships` | merchant, merchant persons, memberships of the user |
+| `Members`, `Roles` | who works with a merchant and what they may do |
+| `Checkouts` | online payments, payment methods, Apple Pay session |
+| `Customers` | customers and their saved payment instruments |
+| `Transactions` | transactions, history and refunds |
+| `Payouts`, `Receipts`, `Sales` | payouts, receipts and sales |
+| `Readers` | card readers and payments on them |
+| `ApiKeys`, `Collections`, `Files` | no longer part of the SumUp API description |
+
+Operations that SumUp has replaced are marked obsolete and name their successor.
 
 ## How to handle api response
 

@@ -11,7 +11,7 @@ public class ClientBehaviourTests
 	{
 		var handler = new RecordingHandler();
 
-		await handler.Client().ListSalesAsync("M1");
+		await handler.Client().Sales.ListAsync("M1");
 
 		Assert.That(handler.Request!.Headers.UserAgent.ToString(), Does.StartWith("PaymentProviders.Api.SumUp/"));
 	}
@@ -21,7 +21,7 @@ public class ClientBehaviourTests
 	{
 		var handler = new RecordingHandler();
 
-		await handler.Client().AddMemberToMerchantAsync("M1", new MemberToCreate { Email = "jane.doe@example.com", Roles = ["role_employee"] });
+		await handler.Client().Members.AddAsync("M1", new MemberToCreate { Email = "jane.doe@example.com", Roles = ["role_employee"] });
 
 		Assert.That(handler.Body, Does.Not.Contain("null"));
 	}
@@ -31,7 +31,7 @@ public class ClientBehaviourTests
 	{
 		var handler = new RecordingHandler("<html>Sign in</html>", HttpStatusCode.BadRequest);
 
-		var response = await handler.Client().RetrieveAccountAsync();
+		var response = await handler.Client().Account.GetAsync();
 
 		Assert.That(response.IsSuccessStatusCode, Is.False);
 		Assert.That(response.Errors!.Single().Message, Is.EqualTo("<html>Sign in</html>"));

@@ -9,7 +9,7 @@ public class TransactionsTests : TestsBase
 	public async Task When_getting_financial_list_of_transactions_and_api_key_is_invalid_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
 		var api = SumUpApiClient.Create("invalid api key");
-		var transactions = await api.ListFinancialTransactionsAsync(new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
+		var transactions = await api.Transactions.ListFinancialAsync(new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(transactions.IsSuccessStatusCode, Is.False);
 		Assert.That(transactions.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
@@ -23,7 +23,7 @@ public class TransactionsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create("");
 		
-		var transactions = await api.ListFinancialTransactionsAsync(
+		var transactions = await api.Transactions.ListFinancialAsync(
 			new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(transactions.IsSuccessStatusCode, Is.False);
@@ -38,7 +38,7 @@ public class TransactionsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		
-		var transactions = await api.ListFinancialTransactionsAsync(
+		var transactions = await api.Transactions.ListFinancialAsync(
 			new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(transactions.IsSuccessStatusCode, Is.True);
@@ -51,7 +51,7 @@ public class TransactionsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		
-		var transaction = await api.RetrieveTransactionAsync(transactionCode: "TDZQ9KGV96");
+		var transaction = await api.Transactions.GetLegacyAsync(transactionCode: "TDZQ9KGV96");
 		
 		Assert.That(transaction.IsSuccessStatusCode, Is.True);
 		Assert.That(transaction.Content, Is.Not.Null);
@@ -62,7 +62,7 @@ public class TransactionsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		
-		var transaction = await api.RetrieveTransactionAsync(id: "1ee046ec-2021-6e99-9d1b-7e02bfdaf839");
+		var transaction = await api.Transactions.GetLegacyAsync(id: "1ee046ec-2021-6e99-9d1b-7e02bfdaf839");
 		
 		Assert.That(transaction.IsSuccessStatusCode, Is.True);
 		Assert.That(transaction.Content, Is.Not.Null);
@@ -73,7 +73,7 @@ public class TransactionsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		
-		var transactions = await api.ListTransactionsAsync(
+		var transactions = await api.Transactions.ListLegacyAsync(
 			changesSince: new DateTime(2023, 6, 6, 15, 59, 59), limit: 10);
 		
 		Assert.That(transactions.IsSuccessStatusCode, Is.True);

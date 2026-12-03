@@ -41,7 +41,7 @@ public class RequestShapeTests
 	public async Task UpdateCheckout_SendsPatchWithOnlySuppliedFields()
 	{
 		var handler = new StubHandler("{\"id\":\"c1\"}");
-		var result = await Create(handler).UpdateCheckoutAsync("c1", new CheckoutUpdate { Amount = 12.5, Description = "x" });
+		var result = await Create(handler).Checkouts.UpdateAsync("c1", new CheckoutUpdate { Amount = 12.5, Description = "x" });
 
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(handler.Request!.Method, Is.EqualTo(new HttpMethod("PATCH")));
@@ -54,7 +54,7 @@ public class RequestShapeTests
 	public async Task CreateApplePaySession_SendsPutAndReturnsRawObject()
 	{
 		var handler = new StubHandler("{\"epochTimestamp\":1}");
-		var result = await Create(handler).CreateApplePaySessionAsync("c1",
+		var result = await Create(handler).Checkouts.CreateApplePaySessionAsync("c1",
 			new ApplePaySessionRequest { Context = "example.com", Target = "https://apple.example/start" });
 
 		Assert.That(handler.Request!.Method, Is.EqualTo(HttpMethod.Put));
@@ -67,7 +67,7 @@ public class RequestShapeTests
 	public async Task RefundPayment_PartialRefundSendsAmountInMinorUnits()
 	{
 		var handler = new StubHandler("{}", HttpStatusCode.Created);
-		var result = await Create(handler).RefundPaymentAsync("MC1", "tx-1", new RefundRequest { Amount = 500 });
+		var result = await Create(handler).Transactions.RefundAsync("MC1", "tx-1", new RefundRequest { Amount = 500 });
 
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(handler.Request!.Method, Is.EqualTo(HttpMethod.Post));
@@ -79,7 +79,7 @@ public class RequestShapeTests
 	public async Task RefundPayment_FullRefundSendsNoBody()
 	{
 		var handler = new StubHandler("{}", HttpStatusCode.Created);
-		await Create(handler).RefundPaymentAsync("MC1", "tx-1");
+		await Create(handler).Transactions.RefundAsync("MC1", "tx-1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/payments/tx-1/refunds"));
 		Assert.That(string.IsNullOrEmpty(handler.Body) || handler.Body == "null", Is.True);
@@ -89,7 +89,7 @@ public class RequestShapeTests
 	public async Task GetTransaction_UsesMerchantScopedPathAndQuery()
 	{
 		var handler = new StubHandler("{\"id\":\"t1\",\"fee_amount\":0.5,\"client_transaction_id\":\"cti\"}");
-		var result = await Create(handler).GetTransactionAsync("MC1", transactionCode: "TEENSK4W2K");
+		var result = await Create(handler).Transactions.GetAsync("MC1", transactionCode: "TEENSK4W2K");
 
 		Assert.That(handler.Request!.Method, Is.EqualTo(HttpMethod.Get));
 		Assert.That(handler.Request.RequestUri!.AbsolutePath, Is.EqualTo("/v2.1/merchants/MC1/transactions"));
@@ -102,7 +102,7 @@ public class RequestShapeTests
 	public async Task ListTransactionsHistory_RepeatsArrayParametersWithBrackets()
 	{
 		var handler = new StubHandler("{\"items\":[],\"links\":[{\"rel\":\"next\",\"href\":\"limit=10&oldest_ref=r\"}]}");
-		var result = await Create(handler).ListTransactionsHistoryAsync("MC1",
+		var result = await Create(handler).Transactions.ListAsync("MC1",
 			order: HistoryOrder.Descending, limit: 5,
 			statuses: new[] { "SUCCESSFUL", "REFUNDED" },
 			paymentTypes: new[] { "ECOM" },
@@ -123,7 +123,7 @@ public class RequestShapeTests
 	public async Task ListMerchantPayouts_UsesMerchantScopedPathAndDateOnlyFormat()
 	{
 		var handler = new StubHandler("[]");
-		await Create(handler).ListMerchantPayoutsAsync("MC1", new DateTime(2024, 1, 1), new DateTime(2024, 1, 31));
+		await Create(handler).Payouts.ListAsync("MC1", new DateTime(2024, 1, 1), new DateTime(2024, 1, 31));
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/payouts"));
 		Assert.That(handler.Request.RequestUri.Query, Is.EqualTo("?start_date=2024-01-01&end_date=2024-01-31"));
@@ -133,7 +133,7 @@ public class RequestShapeTests
 	public async Task GetReceipt_SendsMerchantCodeAsMid()
 	{
 		var handler = new StubHandler("{}");
-		await Create(handler).GetReceiptAsync("TS7HDYLSKD", "MC1", 42);
+		await Create(handler).Receipts.GetAsync("TS7HDYLSKD", "MC1", 42);
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.1/receipts/TS7HDYLSKD"));
 		Assert.That(handler.Request.RequestUri.Query, Is.EqualTo("?mid=MC1&tx_event_id=42"));
@@ -143,7 +143,7 @@ public class RequestShapeTests
 	public async Task CreateReaderGoCheckout_SendsAmountAndIdempotencyKey()
 	{
 		var handler = new StubHandler("{\"data\":{\"client_transaction_id\":\"cti\",\"transaction_code\":\"TC\"}}");
-		var result = await Create(handler).CreateReaderGoCheckoutAsync("MC1", "rdr_1", new ReaderGoCheckoutRequest
+		var result = await Create(handler).Readers.CreateGoCheckoutAsync("MC1", "rdr_1", new ReaderGoCheckoutRequest
 		{
 			ClientTransactionId = "cti",
 			TotalAmount = new ReaderAmount { Currency = "EUR", Value = 1000 }
@@ -158,7 +158,7 @@ public class RequestShapeTests
 	public async Task GetReaderStatus_ReadsState()
 	{
 		var handler = new StubHandler("{\"data\":{\"status\":\"ONLINE\",\"state\":\"IDLE\",\"battery_level\":10.5,\"last_activity\":\"2025-09-25T15:20:00Z\"}}");
-		var result = await Create(handler).GetReaderStatusAsync("MC1", "rdr_1");
+		var result = await Create(handler).Readers.GetStatusAsync("MC1", "rdr_1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/readers/rdr_1/status"));
 		Assert.That(result.Content!.Data!.State, Is.EqualTo("IDLE"));
@@ -170,12 +170,12 @@ public class RequestShapeTests
 	public async Task ReaderSettings_GetAndUpdate()
 	{
 		var getHandler = new StubHandler("{\"data\":{\"menu_lock\":{\"enabled\":true,\"passcode\":\"1234\"}}}");
-		var settings = await Create(getHandler).GetReaderSettingsAsync("MC1", "rdr_1");
+		var settings = await Create(getHandler).Readers.GetSettingsAsync("MC1", "rdr_1");
 		Assert.That(getHandler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/readers/rdr_1/settings"));
 		Assert.That(settings.Content!.Data!.MenuLock!.Enabled, Is.True);
 
 		var patchHandler = new StubHandler("{\"data\":{\"status\":\"applied\",\"menu_lock\":{\"enabled\":false}}}");
-		var updated = await Create(patchHandler).UpdateReaderSettingsAsync("MC1", "rdr_1",
+		var updated = await Create(patchHandler).Readers.UpdateSettingsAsync("MC1", "rdr_1",
 			new ReaderSettingsToUpdate { MenuLock = new ReaderMenuLock { Enabled = false } });
 		Assert.That(patchHandler.Request!.Method, Is.EqualTo(new HttpMethod("PATCH")));
 		Assert.That(patchHandler.Body, Is.EqualTo("{\"menu_lock\":{\"enabled\":false}}"));
@@ -186,7 +186,7 @@ public class RequestShapeTests
 	public async Task GetReaderCheckout_ReadsCheckoutState()
 	{
 		var handler = new StubHandler("{\"data\":{\"checkout_id\":\"co1\",\"client_transaction_id\":\"cti\",\"status\":\"pending\",\"payment_status\":null,\"total_amount\":{\"currency\":\"EUR\",\"value\":10000},\"valid_until\":null}}");
-		var result = await Create(handler).GetReaderCheckoutAsync("MC1", "rdr_1", "co1");
+		var result = await Create(handler).Readers.GetCheckoutAsync("MC1", "rdr_1", "co1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/readers/rdr_1/checkout/co1"));
 		Assert.That(result.Content!.Data!.Status, Is.EqualTo("pending"));
@@ -198,7 +198,7 @@ public class RequestShapeTests
 	public async Task GetMerchant_ReadsNestedProfile()
 	{
 		var handler = new StubHandler("{\"merchant_code\":\"MC1\",\"classic\":{\"id\":7},\"company\":{\"name\":\"Acme\",\"address\":{\"country\":\"DE\",\"street_address\":[\"a\",\"b\"]}},\"business_profile\":{\"branding\":{\"primary_color\":\"#fff\"}}}");
-		var result = await Create(handler).GetMerchantAsync("MC1");
+		var result = await Create(handler).Merchants.GetAsync("MC1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1/merchants/MC1"));
 		Assert.That(result.Content!.Classic!.Id, Is.EqualTo(7));
@@ -210,7 +210,7 @@ public class RequestShapeTests
 	public async Task ListMerchantPersons_ReadsItems()
 	{
 		var handler = new StubHandler("{\"items\":[{\"id\":\"p1\",\"given_name\":\"Jane\",\"ownership\":{\"share\":50},\"relationships\":[\"owner\"]}]}");
-		var result = await Create(handler).ListMerchantPersonsAsync("MC1");
+		var result = await Create(handler).Merchants.ListPersonsAsync("MC1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1/merchants/MC1/persons"));
 		Assert.That(result.Content!.Items![0].Ownership!.Share, Is.EqualTo(50));
@@ -220,7 +220,7 @@ public class RequestShapeTests
 	public async Task ListMemberships_SendsDottedFiltersAndRepeatedRoles()
 	{
 		var handler = new StubHandler("{\"items\":[{\"id\":\"m1\",\"status\":\"accepted\",\"resource\":{\"id\":\"r1\",\"name\":\"Shop\"}}],\"total_count\":1}");
-		var result = await Create(handler).ListMembershipsAsync(limit: 5, resourceType: "merchant", resourceSandbox: false, roles: new[] { "a", "b" });
+		var result = await Create(handler).Memberships.ListAsync(limit: 5, resourceType: "merchant", resourceSandbox: false, roles: new[] { "a", "b" });
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/memberships"));
 		var query = Uri.UnescapeDataString(handler.Request.RequestUri.Query);
@@ -237,19 +237,19 @@ public class RequestShapeTests
 	public async Task Roles_CreateUpdateDelete()
 	{
 		var create = new StubHandler("{\"id\":\"role_1\",\"is_predefined\":false}", HttpStatusCode.Created);
-		var created = await Create(create).CreateRoleAsync("MC1", new RoleToCreate { Name = "Cashier", Permissions = new() { "a.read" } });
+		var created = await Create(create).Roles.CreateAsync("MC1", new RoleToCreate { Name = "Cashier", Permissions = new() { "a.read" } });
 		Assert.That(create.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/roles"));
 		Assert.That(create.Body, Is.EqualTo("{\"name\":\"Cashier\",\"permissions\":[\"a.read\"]}"));
 		Assert.That(created.Content!.Id, Is.EqualTo("role_1"));
 
 		var update = new StubHandler("{\"id\":\"role_1\"}");
-		await Create(update).UpdateRoleAsync("MC1", "role_1", new RoleToUpdate { Description = "d" });
+		await Create(update).Roles.UpdateAsync("MC1", "role_1", new RoleToUpdate { Description = "d" });
 		Assert.That(update.Request!.Method, Is.EqualTo(new HttpMethod("PATCH")));
 		Assert.That(update.Request.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/roles/role_1"));
 		Assert.That(update.Body, Is.EqualTo("{\"description\":\"d\"}"));
 
 		var delete = new StubHandler("{}", HttpStatusCode.NoContent);
-		await Create(delete).DeleteRoleAsync("MC1", "role_1");
+		await Create(delete).Roles.DeleteAsync("MC1", "role_1");
 		Assert.That(delete.Request!.Method, Is.EqualTo(HttpMethod.Delete));
 	}
 
@@ -257,7 +257,7 @@ public class RequestShapeTests
 	public async Task CreateMerchantToken_SendsActions()
 	{
 		var handler = new StubHandler("{\"access_token\":\"t\",\"token_type\":\"Bearer\",\"expires_in\":600}");
-		var result = await Create(handler).CreateMerchantTokenAsync("MC1", new MerchantTokenRequest { Actions = new() { "checkout" } });
+		var result = await Create(handler).Authorization.CreateMerchantTokenAsync("MC1", new MerchantTokenRequest { Actions = new() { "checkout" } });
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v0.1/merchants/MC1/tokens"));
 		Assert.That(handler.Body, Is.EqualTo("{\"actions\":[\"checkout\"]}"));
@@ -269,7 +269,7 @@ public class RequestShapeTests
 	public async Task ListSales_UsesPaginationQuery()
 	{
 		var handler = new StubHandler("{\"items\":[],\"pagination_token\":\"next\"}");
-		var result = await Create(handler).ListSalesAsync("MC1", paginationLimit: 20);
+		var result = await Create(handler).Sales.ListAsync("MC1", paginationLimit: 20);
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/sales"));
 		Assert.That(handler.Request.RequestUri.Query, Is.EqualTo("?pagination_limit=20"));
@@ -280,7 +280,7 @@ public class RequestShapeTests
 	public async Task GetSale_ReadsItemsTaxesAndPayments()
 	{
 		var handler = new StubHandler("{\"id\":\"s1\",\"currency\":{\"code\":\"EUR\",\"scale\":2},\"price\":{\"gross_amount\":1190,\"taxes\":[{\"percentage\":19,\"tax_amount\":190}]},\"items\":[{\"name\":\"Tea\",\"quantity\":1.5,\"references\":{\"catalog_source\":\"SUMUP\"}}],\"payments\":[{\"amount\":1190,\"status\":\"SUCCESSFUL\",\"card\":{\"last_4_digits\":\"4242\"}}],\"state\":\"CLOSED\"}");
-		var result = await Create(handler).GetSaleAsync("MC1", "s1");
+		var result = await Create(handler).Sales.GetAsync("MC1", "s1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/sales/s1"));
 		var sale = result.Content!;
@@ -294,7 +294,7 @@ public class RequestShapeTests
 	public async Task SearchSales_SendsOnlySuppliedFilters()
 	{
 		var handler = new StubHandler("{\"items\":[{\"id\":\"s1\",\"total_amount\":500}],\"pagination_token\":null}");
-		var result = await Create(handler).SearchSalesAsync("MC1", new SaleSearchRequest
+		var result = await Create(handler).Sales.SearchAsync("MC1", new SaleSearchRequest
 		{
 			PaymentStatuses = new() { "PAID" },
 			SalesChannels = new() { "POS" },

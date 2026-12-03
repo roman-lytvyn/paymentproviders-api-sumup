@@ -9,10 +9,10 @@ public class PaymentInstrumentTests : TestsBase
 	public async Task PaymentInstrument_CanBeCreatedListedAndDeactivated()
 	{
 		var customerId = $"sandbox-{Guid.NewGuid():N}";
-		var created = await Api.CreateCustomerAsync(new Customer { CustomerId = customerId });
+		var created = await Api.Customers.CreateAsync(new Customer { CustomerId = customerId });
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
 
-		var instrument = await Api.CreatePaymentInstrumentAsync(customerId, new PaymentInstrumentToCreate
+		var instrument = await Api.Customers.CreatePaymentInstrumentAsync(customerId, new PaymentInstrumentToCreate
 		{
 			Type = "card",
 			Card = new CheckoutCard
@@ -29,11 +29,11 @@ public class PaymentInstrumentTests : TestsBase
 		var token = instrument.Content?.Token;
 		Assert.That(token, Is.Not.Null);
 
-		var listed = await Api.ListPaymentInstrumentsAsync(customerId);
+		var listed = await Api.Customers.ListPaymentInstrumentsAsync(customerId);
 		Assert.That(listed.IsSuccessStatusCode, Is.True);
 		Assert.That(listed.Content!.Select(i => i.Token), Does.Contain(token));
 
-		var deactivated = await Api.DeactivatePaymentInstrumentAsync(customerId, token!);
+		var deactivated = await Api.Customers.DeactivatePaymentInstrumentAsync(customerId, token!);
 		Assert.That(deactivated.IsSuccessStatusCode, Is.True);
 	}
 }

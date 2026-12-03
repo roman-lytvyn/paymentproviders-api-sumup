@@ -43,7 +43,7 @@ public class CustomersTests: TestsBase
 	private async Task CreateOwnCustomerAsync()
 	{
 		_customer.CustomerId = Guid.NewGuid().ToString("N");
-		var created = await _api.CreateCustomerAsync(_customer);
+		var created = await _api.Customers.CreateAsync(_customer);
 		Assert.That(created.IsSuccessStatusCode, Is.True, Describe(created));
 	}
 
@@ -54,7 +54,7 @@ public class CustomersTests: TestsBase
 		_customer.CustomerId = Guid.NewGuid().ToString("N");
 		
 		// Act
-		var createdCustomerResponse = await _api.CreateCustomerAsync(_customer);
+		var createdCustomerResponse = await _api.Customers.CreateAsync(_customer);
 
 		// Assert
 		Assert.That(createdCustomerResponse.IsSuccessStatusCode, Is.True);
@@ -71,7 +71,7 @@ public class CustomersTests: TestsBase
 		await CreateOwnCustomerAsync();
 		
 		// Act
-		var createdCustomerResponse = await _api.CreateCustomerAsync(_customer);
+		var createdCustomerResponse = await _api.Customers.CreateAsync(_customer);
 
 		// Assert
 		Assert.That(createdCustomerResponse.IsSuccessStatusCode, Is.False);
@@ -89,7 +89,7 @@ public class CustomersTests: TestsBase
 		await CreateOwnCustomerAsync();
 		
 		// Act
-		var customerResponse = await _api.RetrieveCustomerAsync(_customer.CustomerId);
+		var customerResponse = await _api.Customers.GetAsync(_customer.CustomerId);
 	
 		// Assert
 		Assert.That(customerResponse.IsSuccessStatusCode, Is.True);
@@ -104,7 +104,7 @@ public class CustomersTests: TestsBase
 	{
 		// Arrange
 		_customer.CustomerId = Guid.NewGuid().ToString("N");
-		var customerToUpdate = (await _api.CreateCustomerAsync(_customer)).Content;
+		var customerToUpdate = (await _api.Customers.CreateAsync(_customer)).Content;
 		customerToUpdate.PersonalDetails = new PersonalDetails
 		{
 			FirstName = "Jam",
@@ -124,7 +124,7 @@ public class CustomersTests: TestsBase
 		};
 	
 		// Act
-		var updatedCustomerResponse = await _api.UpdateCustomerAsync(customerToUpdate);
+		var updatedCustomerResponse = await _api.Customers.UpdateAsync(customerToUpdate);
 	
 		// Assert
 		Assert.That(updatedCustomerResponse.IsSuccessStatusCode, Is.True);
@@ -141,7 +141,7 @@ public class CustomersTests: TestsBase
 		await CreateOwnCustomerAsync();
 		
 		// Act
-		var instrumentsResponse = await _api.ListPaymentInstrumentsAsync(_customer.CustomerId);
+		var instrumentsResponse = await _api.Customers.ListPaymentInstrumentsAsync(_customer.CustomerId);
 	
 		// Assert
 		Assert.That(instrumentsResponse.IsSuccessStatusCode, Is.True);
@@ -156,7 +156,7 @@ public class CustomersTests: TestsBase
 		await CreateOwnCustomerAsync();
 		
 		// Act
-		var instrumentResponse = await _api.DeactivatePaymentInstrumentAsync(_customer.CustomerId, "token");
+		var instrumentResponse = await _api.Customers.DeactivatePaymentInstrumentAsync(_customer.CustomerId, "token");
 	
 		// Assert
 		Assert.That(instrumentResponse.IsSuccessStatusCode, Is.False);

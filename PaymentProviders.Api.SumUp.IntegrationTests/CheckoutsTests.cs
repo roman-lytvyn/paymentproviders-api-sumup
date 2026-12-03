@@ -9,7 +9,7 @@ public class CheckoutsTests : TestsBase
 	public async Task When_create_checkout_and_api_key_is_invalid_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
 		var api = SumUpApiClient.Create("invalid api key");
-		var checkout = await api.CreateCheckoutAsync(new Checkout
+		var checkout = await api.Checkouts.CreateAsync(new Checkout
 		{
 			Amount = 1.89,
 			Currency = "GBP",
@@ -29,7 +29,7 @@ public class CheckoutsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create("");
 		
-		var checkout = await api.CreateCheckoutAsync(CreateCheckout());
+		var checkout = await api.Checkouts.CreateAsync(CreateCheckout());
 		
 		Assert.That(checkout.IsSuccessStatusCode, Is.False);
 		Assert.That(checkout.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
@@ -43,7 +43,7 @@ public class CheckoutsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		var checkout = CreateCheckout();
-		var checkoutResponse = await api.CreateCheckoutAsync(checkout);
+		var checkoutResponse = await api.Checkouts.CreateAsync(checkout);
 		
 		Assert.That(checkoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(checkoutResponse.Content, Is.Not.Null);
@@ -59,9 +59,9 @@ public class CheckoutsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		var checkout = CreateCheckout();
-		var created = await api.CreateCheckoutAsync(checkout);
+		var created = await api.Checkouts.CreateAsync(checkout);
 		Assert.That(created.IsSuccessStatusCode, Is.True, Describe(created));
-		var checkoutResponse = await api.RetrieveCheckoutAsync(created.Content!.Id!);
+		var checkoutResponse = await api.Checkouts.GetAsync(created.Content!.Id!);
 		
 		Assert.That(checkoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(checkoutResponse.Content, Is.Not.Null);
@@ -77,9 +77,9 @@ public class CheckoutsTests : TestsBase
 		var expectedCheckout = CreateCheckout();
 		
 		var api = SumUpApiClient.Create(ApiKey);
-		var created = await api.CreateCheckoutAsync(expectedCheckout);
+		var created = await api.Checkouts.CreateAsync(expectedCheckout);
 		Assert.That(created.IsSuccessStatusCode, Is.True, Describe(created));
-		var checkoutResponse = await api.ListCheckoutsAsync(expectedCheckout.CheckoutReference);
+		var checkoutResponse = await api.Checkouts.ListAsync(expectedCheckout.CheckoutReference);
 		
 		Assert.That(checkoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(checkoutResponse.Content, Is.Not.Null);
@@ -97,13 +97,13 @@ public class CheckoutsTests : TestsBase
 		var expectedCheckout = CreateCheckout();
 		
 		var api = SumUpApiClient.Create(ApiKey);
-		var checkoutResponse = await api.CreateCheckoutAsync(expectedCheckout);
+		var checkoutResponse = await api.Checkouts.CreateAsync(expectedCheckout);
 		
 		Assert.That(checkoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(checkoutResponse.Content, Is.Not.Null);
 		Assert.That(checkoutResponse.Errors, Is.Null);
 
-		var deactivatedCheckoutResponse = await api.DeactivateCheckoutAsync(checkoutResponse.Content.Id);
+		var deactivatedCheckoutResponse = await api.Checkouts.DeactivateAsync(checkoutResponse.Content.Id);
 		
 		Assert.That(deactivatedCheckoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(deactivatedCheckoutResponse.Content, Is.Not.Null);
@@ -117,8 +117,8 @@ public class CheckoutsTests : TestsBase
 	{
 		var api = SumUpApiClient.Create(ApiKey);
 		var checkout = CreateCheckout();
-		var checkoutResponse = await api.CreateCheckoutAsync(checkout);
-		var processed = await api.ProcessCheckoutAsync(checkoutResponse.Content.Id, new CheckoutToProcess
+		var checkoutResponse = await api.Checkouts.CreateAsync(checkout);
+		var processed = await api.Checkouts.ProcessAsync(checkoutResponse.Content.Id, new CheckoutToProcess
 		{
 			Installments = 1,
 			PaymentType = "card",
@@ -132,7 +132,7 @@ public class CheckoutsTests : TestsBase
 			}
 		});
 		SkipIfAttemptsExceeded(processed);
-		var processedCheckoutResponse = await api.RetrieveCheckoutAsync(checkoutResponse.Content.Id);
+		var processedCheckoutResponse = await api.Checkouts.GetAsync(checkoutResponse.Content.Id);
 		
 		Assert.That(processedCheckoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(processedCheckoutResponse.Content, Is.Not.Null);
