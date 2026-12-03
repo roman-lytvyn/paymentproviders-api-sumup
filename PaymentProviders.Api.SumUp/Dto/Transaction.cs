@@ -221,7 +221,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// List of VAT rates applicable to the transaction.
 		/// </summary>
 		[JsonProperty("vat_rates")]
-		public List<object>? VatRates { get; set; }
+		public List<TransactionVatRate>? VatRates { get; set; }
 
 		/// <summary>
 		/// Verification method used for the transaction.

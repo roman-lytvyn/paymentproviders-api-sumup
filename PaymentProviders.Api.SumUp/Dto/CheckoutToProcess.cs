@@ -2,7 +2,6 @@ namespace PaymentProviders.Api.SumUp.Dto
 {
 	using System.ComponentModel.DataAnnotations;
 	using Newtonsoft.Json;
-	using Newtonsoft.Json.Linq;
 
 	public class CheckoutToProcess
 	{
@@ -48,13 +47,13 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// Payment token received from Apple Pay, sent as it is.
 		/// </summary>
 		[JsonProperty("apple_pay")]
-		public JObject? ApplePay { get; set; }
+		public ApplePayPayment? ApplePay { get; set; }
 
 		/// <summary>
 		/// <c>PaymentData</c> object received from Google Pay, sent as it is.
 		/// </summary>
 		[JsonProperty("google_pay")]
-		public JObject? GooglePay { get; set; }
+		public GooglePayPaymentData? GooglePay { get; set; }
 
 		/// <summary>
 		/// Details of the payer, required by some payment methods.
