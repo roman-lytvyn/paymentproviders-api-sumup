@@ -95,7 +95,7 @@ public class ReaderTests : TestsBase
 		var id = await FirstReaderIdAsync();
 
 		var started = await Api.CreateReaderCheckoutAsync(MerchantCode, id,
-			new ReaderCheckoutToCreate { TotalAmount = new TotalAmount { Currency = "EUR", MinorUnit = 2, Value = 100 } });
+			new ReaderCheckoutToCreate { TotalAmount = new TotalAmount { Currency = await MerchantCurrencyAsync(), MinorUnit = 2, Value = 100 } });
 		Assert.That(started.IsSuccessStatusCode, Is.True, string.Join(";", started.Errors?.Select(e => e.Message) ?? []));
 
 		var terminated = await Api.CreateReaderTerminateActionAsync(MerchantCode, id);
@@ -118,7 +118,7 @@ public class ReaderTests : TestsBase
 		var result = await Api.CreateReaderGoCheckoutAsync(MerchantCode, id, new ReaderGoCheckoutRequest
 		{
 			ClientTransactionId = Guid.NewGuid().ToString(),
-			TotalAmount = new ReaderAmount { Currency = "EUR", Value = 100 }
+			TotalAmount = new ReaderAmount { Currency = await MerchantCurrencyAsync(), Value = 100 }
 		});
 		Assert.That((int)result.StatusCode, Is.LessThan(500));
 	}

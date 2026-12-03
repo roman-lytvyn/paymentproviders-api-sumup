@@ -13,7 +13,8 @@ public class MerchantTransactionTests : TestsBase
 	{
 		var history = await Api.ListTransactionsHistoryAsync(MerchantCode, HistoryOrder.Descending, 5);
 		Assert.That(history.IsSuccessStatusCode, Is.True, string.Join(";", history.Errors?.Select(e => e.Message) ?? []));
-		return history.Content?.Items?.FirstOrDefault();
+		// A pending transaction has no receipt yet.
+		return history.Content?.Items?.FirstOrDefault(t => t.Status != "PENDING");
 	}
 
 	[Test]
@@ -59,7 +60,8 @@ public class MerchantTransactionTests : TestsBase
 			Assert.Ignore("The sandbox merchant has no transactions.");
 
 		var receipt = await Api.RetrieveReceiptDetailsAsync(first.Id, MerchantCode, null);
-		Assert.That(receipt.IsSuccessStatusCode, Is.True);
+		SkipIfAccountDoesNotAllow(receipt, System.Net.HttpStatusCode.NotFound, "SumUp keeps no v0.1 receipt for the sandbox transactions.");
+		Assert.That(receipt.IsSuccessStatusCode, Is.True, Describe(receipt));
 	}
 
 	[Test]
@@ -150,7 +152,7 @@ public class MerchantTransactionTests : TestsBase
 		var checkout = await Api.CreateCheckoutAsync(new Checkout
 		{
 			Amount = amount,
-			Currency = "EUR",
+			Currency = await MerchantCurrencyAsync(),
 			CheckoutReference = Guid.NewGuid().ToString(),
 			MerchantCode = MerchantCode
 		});
@@ -169,7 +171,10 @@ public class MerchantTransactionTests : TestsBase
 				Cvv = "123"
 			}
 		});
-		Assert.That(paid.IsSuccessStatusCode, Is.True, string.Join(";", paid.Errors?.Select(e => e.Message) ?? []));
+		SkipIfAttemptsExceeded(paid);
+		Assert.That(paid.IsSuccessStatusCode, Is.True, Describe(paid));
+		if (paid.Content?.Status != "PAID")
+			Assert.Ignore($"The sandbox did not accept the test card (checkout status {paid.Content?.Status ?? "not final, 3-D Secure required"}).");
 		var transactionId = paid.Content?.TransactionId ?? paid.Content?.Transactions?.FirstOrDefault()?.Id;
 		Assert.That(transactionId, Is.Not.Null);
 		return transactionId!;

@@ -29,7 +29,8 @@ internal sealed class RecordingHandler : HttpMessageHandler
 		Body = request.Content == null ? null : await request.Content.ReadAsStringAsync();
 		return new HttpResponseMessage(_status)
 		{
-			Content = new StringContent(_responseJson, Encoding.UTF8, "application/json")
+			Content = new StringContent(_responseJson, Encoding.UTF8, "application/json"),
+			RequestMessage = request
 		};
 	}
 

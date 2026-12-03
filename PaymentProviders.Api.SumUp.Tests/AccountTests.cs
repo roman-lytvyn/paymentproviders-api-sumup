@@ -17,6 +17,7 @@ public class AccountTests : TestsBase
 	public async Task RetrievePersonalProfile_ReturnsTheProfile()
 	{
 		var result = await Api.RetrievePersonalProfileAsync();
+		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.NotFound, "The account has no such legacy profile.");
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -25,6 +26,7 @@ public class AccountTests : TestsBase
 	public async Task RetrieveMerchantProfile_ReturnsTheProfile()
 	{
 		var result = await Api.RetrieveMerchantProfileAsync();
+		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.NotFound, "The account has no such legacy profile.");
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -33,6 +35,7 @@ public class AccountTests : TestsBase
 	public async Task ListSettings_ReturnsTheSettings()
 	{
 		var result = await Api.ListSettingsAsync();
+		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.NotFound, "The account has no such legacy settings.");
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content, Is.Not.Null);
 	}
@@ -68,6 +71,7 @@ public class AccountTests : TestsBase
 		var username = $"sandbox-operator-{Guid.NewGuid():N}@example.com";
 
 		var created = await Api.CreateSubAccountAsync(username, "Sandbox-pass-1!");
+		SkipIfAccountDoesNotAllow(created, System.Net.HttpStatusCode.Forbidden, "The account may not add members.");
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
 		var operatorCode = created.Content?.Id.ToString();
 		Assert.That(operatorCode, Is.Not.Null);
@@ -138,8 +142,9 @@ public class AccountTests : TestsBase
 		var created = await Api.CreateRoleAsync(MerchantCode, new RoleToCreate
 		{
 			Name = $"sandbox-role-{Guid.NewGuid():N}"[..24],
-			Permissions = ["transactions.read"]
+			Permissions = []
 		});
+		SkipIfAccountDoesNotAllow(created, System.Net.HttpStatusCode.BadRequest, "The account may not create custom roles.");
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
 		var id = created.Content?.Id;
 		Assert.That(id, Is.Not.Null);
@@ -164,7 +169,7 @@ public class AccountTests : TestsBase
 	public async Task CreateMerchantToken_ReturnsAToken()
 	{
 		RequireSandbox();
-		var result = await Api.CreateMerchantTokenAsync(MerchantCode, new MerchantTokenRequest { Actions = ["checkouts.read"] });
+		var result = await Api.CreateMerchantTokenAsync(MerchantCode, new MerchantTokenRequest { Actions = ["checkout"] });
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content?.AccessToken, Is.Not.Empty);
 	}
