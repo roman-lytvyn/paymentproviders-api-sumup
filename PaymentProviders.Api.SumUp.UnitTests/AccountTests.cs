@@ -1,10 +1,9 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
 /// <summary>Offline tests: the requests the client sends for account, profile, access and token operations.</summary>
-[Category("Offline")]
-public class AccountOfflineTests
+public class AccountTests
 {
 	private static readonly HttpMethod Patch = new("PATCH");
 

@@ -1,10 +1,9 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
 /// <summary>Offline tests: the requests the client sends for customer and payment-instrument operations.</summary>
-[Category("Offline")]
-public class CustomerOfflineTests
+public class CustomerTests
 {
 	[Test]
 	public async Task CreateCustomer_PostsTheCustomer()

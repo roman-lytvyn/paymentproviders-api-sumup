@@ -1,4 +1,4 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
@@ -59,7 +59,6 @@ public class ReaderTests : TestsBase
 	[Test]
 	public async Task Reader_CanBePairedRenamedAndDeleted()
 	{
-		RequireSandbox();
 		if (string.IsNullOrEmpty(PairingCode))
 			Assert.Ignore("Set SUMUP_READER_PAIRING_CODE to the pairing code of a sandbox reader.");
 
@@ -82,7 +81,6 @@ public class ReaderTests : TestsBase
 	[Test]
 	public async Task UpdateReaderSettings_SendsTheMenuLockToTheReader()
 	{
-		RequireSandbox();
 		var id = await FirstReaderIdAsync();
 		var result = await Api.UpdateReaderSettingsAsync(MerchantCode, id, new ReaderSettingsToUpdate { MenuLock = new ReaderMenuLock { Enabled = false } });
 		Assert.That((int)result.StatusCode, Is.LessThan(500));
@@ -91,7 +89,6 @@ public class ReaderTests : TestsBase
 	[Test]
 	public async Task ReaderCheckout_CanBeStartedReadAndTerminated()
 	{
-		RequireSandbox();
 		var id = await FirstReaderIdAsync();
 
 		var started = await Api.CreateReaderCheckoutAsync(MerchantCode, id,
@@ -113,7 +110,6 @@ public class ReaderTests : TestsBase
 	[Test]
 	public async Task CreateReaderGoCheckout_StartsACheckoutOnTheReader()
 	{
-		RequireSandbox();
 		var id = await FirstReaderIdAsync();
 		var result = await Api.CreateReaderGoCheckoutAsync(MerchantCode, id, new ReaderGoCheckoutRequest
 		{

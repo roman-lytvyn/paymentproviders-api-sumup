@@ -1,10 +1,9 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
 /// <summary>Offline tests: the requests the client sends for card reader operations and how it reads a reader.</summary>
-[Category("Offline")]
-public class ReaderOfflineTests
+public class ReaderTests
 {
 	private static readonly HttpMethod Patch = new("PATCH");
 
