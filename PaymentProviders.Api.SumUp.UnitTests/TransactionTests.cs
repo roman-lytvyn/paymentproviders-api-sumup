@@ -63,16 +63,6 @@ public class TransactionTests
 	}
 
 	[Test]
-	public async Task RetrieveReceiptDetails_SendsTheMerchantAndEvent()
-	{
-		var h = new RecordingHandler();
-		await h.Client().Receipts.GetLegacyAsync("tx1", "MC1", 7);
-		Assert.That(h.Path, Is.EqualTo("/v0.1/receipts/tx1"));
-		Assert.That(h.Query, Does.Contain("mid=MC1"));
-		Assert.That(h.Query, Does.Contain("tx_event_id=7"));
-	}
-
-	[Test]
 	public async Task GetReceipt_SendsTheMerchantAndEvent()
 	{
 		var h = new RecordingHandler();

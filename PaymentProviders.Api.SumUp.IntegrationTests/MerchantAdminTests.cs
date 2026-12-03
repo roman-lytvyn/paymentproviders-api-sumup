@@ -41,25 +41,28 @@ public class MerchantAdminTests : TestsBase
 	}
 
 	[Test]
-	public async Task ListCollections_ReturnsAnAnswerFromTheApi()
+	public async Task ListCollections_ReturnsTheCollections()
 	{
 		var result = await Api.Collections.ListAsync(MerchantCode);
-		Assert.That((int)result.StatusCode, Is.LessThan(500));
+		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.Forbidden, "The API key lacks the scope this operation requires.");
+		Assert.That(result.IsSuccessStatusCode, Is.True, Describe(result));
 	}
 
 	[Test]
-	public async Task UpdateCollection_ReturnsAnAnswerFromTheApi()
+	public async Task UpdateCollection_ForAMissingCollection_ReturnsNotFound()
 	{
 		var result = await Api.Collections.UpdateAsync(MerchantCode, "does-not-exist", new Collection { Status = "active" });
-		Assert.That((int)result.StatusCode, Is.LessThan(500));
+		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.Forbidden, "The API key lacks the scope this operation requires.");
+		Assert.That(result.StatusCode, Is.EqualTo(System.Net.HttpStatusCode.NotFound), Describe(result));
 	}
 
 	[Test]
-	public async Task UploadFile_ReturnsAnAnswerFromTheApi()
+	public async Task UploadFile_AcceptsTheFile()
 	{
 		using var file = new MemoryStream(Encoding.UTF8.GetBytes("sandbox file"));
 		var result = await Api.Files.UploadAsync(MerchantCode, file, "sandbox.txt", "text/plain");
-		Assert.That((int)result.StatusCode, Is.LessThan(500));
+		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.Forbidden, "The API key lacks the scope this operation requires.");
+		Assert.That(result.IsSuccessStatusCode, Is.True, Describe(result));
 	}
 
 	[Test]

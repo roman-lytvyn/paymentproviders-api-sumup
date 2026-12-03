@@ -26,8 +26,7 @@ public class AccountTests : TestsBase
 	public async Task RetrieveMerchantProfile_ReturnsTheProfile()
 	{
 		var result = await Api.Account.GetMerchantProfileAsync();
-		SkipIfAccountDoesNotAllow(result, System.Net.HttpStatusCode.NotFound, "The account has no such legacy profile.");
-		Assert.That(result.IsSuccessStatusCode, Is.True);
+		Assert.That(result.IsSuccessStatusCode, Is.True, Describe(result));
 		Assert.That(result.Content, Is.Not.Null);
 	}
 

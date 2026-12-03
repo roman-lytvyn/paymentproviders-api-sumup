@@ -53,18 +53,6 @@ public class MerchantTransactionTests : TestsBase
 	}
 
 	[Test]
-	public async Task RetrieveReceiptDetails_ReturnsTheReceiptOfAListedTransaction()
-	{
-		var first = await FirstTransactionAsync();
-		if (first == null)
-			Assert.Ignore("The sandbox merchant has no transactions.");
-
-		var receipt = await Api.Receipts.GetLegacyAsync(first.Id, MerchantCode, null);
-		SkipIfAccountDoesNotAllow(receipt, System.Net.HttpStatusCode.NotFound, "SumUp keeps no v0.1 receipt for the sandbox transactions.");
-		Assert.That(receipt.IsSuccessStatusCode, Is.True, Describe(receipt));
-	}
-
-	[Test]
 	public async Task ListMerchantPayouts_ReturnsThePayouts()
 	{
 		var result = await Api.Payouts.ListAsync(MerchantCode, DateTime.UtcNow.AddMonths(-3), DateTime.UtcNow);
@@ -108,13 +96,13 @@ public class MerchantTransactionTests : TestsBase
 	}
 
 	[Test]
-	public async Task LegacyReads_ReturnAnswersFromTheApi()
+	public async Task LegacyReads_ReturnTheData()
 	{
 		var financial = await Api.Transactions.ListFinancialAsync(DateTime.UtcNow.AddMonths(-1), DateTime.UtcNow);
-		Assert.That((int)financial.StatusCode, Is.LessThan(500));
+		Assert.That(financial.IsSuccessStatusCode, Is.True, Describe(financial));
 
 		var payouts = await Api.Payouts.ListLegacyAsync(DateTime.UtcNow.AddMonths(-1), DateTime.UtcNow);
-		Assert.That((int)payouts.StatusCode, Is.LessThan(500));
+		Assert.That(payouts.IsSuccessStatusCode, Is.True, Describe(payouts));
 	}
 
 	[Test]
@@ -141,7 +129,8 @@ public class MerchantTransactionTests : TestsBase
 		var transactionId = await PayCheckoutAsync(amount: 2);
 
 		var refund = await Api.Transactions.RefundLegacyAsync(transactionId, 1);
-		Assert.That((int)refund.StatusCode, Is.LessThan(500));
+		SkipIfAccountDoesNotAllow(refund, System.Net.HttpStatusCode.NotFound, "SumUp does not let this account refund the payment.");
+		Assert.That(refund.IsSuccessStatusCode, Is.True, Describe(refund));
 	}
 
 	private async Task<string> PayCheckoutAsync(double amount = 1.5)

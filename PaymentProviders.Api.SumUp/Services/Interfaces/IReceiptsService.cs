@@ -17,14 +17,5 @@ namespace PaymentProviders.Api.SumUp
 		Task<SumUpApiResponse<Receipt>> GetAsync([Required] string transactionId,
 			[Required] string merchantCode,
 			long? transactionEventId = null);
-
-		/// <summary>
-		/// Retrieves receipt specific data for a transaction.
-		/// </summary>
-		/// <param name="id">SumUp unique transaction ID or transaction code, e.g. TS7HDYLSKD.</param>
-		/// <param name="mid">Merchant code.</param>
-		/// <param name="transactionEventId">The ID of the transaction event (refund).</param>
-		[Obsolete("The /v0.1/receipts endpoint is replaced by /v1.1/receipts. Use client.Receipts.GetAsync instead.")]
-		Task<SumUpApiResponse<Receipt>> GetLegacyAsync([Required]string id, [Required]string mid, long? transactionEventId);
 	}
 }
