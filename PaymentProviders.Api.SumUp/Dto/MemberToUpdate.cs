@@ -16,7 +16,7 @@ public class MemberToUpdate
 	/// Example: {"key": "value"}
 	/// </summary>
 	[JsonProperty("metadata")]
-	public Dictionary<string, object> Metadata { get; set; }
+	public Dictionary<string, dynamic> Metadata { get; set; }
 	
 	/// <summary>
 	/// List of roles to be assigned to the merchant member.

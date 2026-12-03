@@ -24,7 +24,7 @@ public class Role
 	public bool IsPredefined { get; set; }
 
 	[JsonProperty("metadata")]
-	public Dictionary<string, object>? Metadata { get; set; }
+	public Dictionary<string, dynamic>? Metadata { get; set; }
 
 	[JsonProperty("created_at")]
 	public DateTime? CreatedAt { get; set; }
@@ -50,7 +50,7 @@ public class RoleToCreate
 	public List<string>? Permissions { get; set; }
 
 	[JsonProperty("metadata", NullValueHandling = NullValueHandling.Ignore)]
-	public Dictionary<string, object>? Metadata { get; set; }
+	public Dictionary<string, dynamic>? Metadata { get; set; }
 
 	[JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
 	public string? Description { get; set; }

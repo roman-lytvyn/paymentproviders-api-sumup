@@ -36,10 +36,10 @@ public class Membership
 	public string? Status { get; set; }
 
 	[JsonProperty("metadata")]
-	public Dictionary<string, object>? Metadata { get; set; }
+	public Dictionary<string, dynamic>? Metadata { get; set; }
 
 	[JsonProperty("attributes")]
-	public Dictionary<string, object>? Attributes { get; set; }
+	public Dictionary<string, dynamic>? Attributes { get; set; }
 
 	[JsonProperty("resource")]
 	public MembershipResource? Resource { get; set; }
@@ -77,7 +77,7 @@ public class MembershipResource
 	public DateTime? UpdatedAt { get; set; }
 
 	[JsonProperty("attributes")]
-	public Dictionary<string, object>? Attributes { get; set; }
+	public Dictionary<string, dynamic>? Attributes { get; set; }
 }
 
 /// <summary>A page of memberships.</summary>

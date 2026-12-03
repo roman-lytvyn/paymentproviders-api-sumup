@@ -221,7 +221,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// List of VAT rates applicable to the transaction.
 		/// </summary>
 		[JsonProperty("vat_rates")]
-		public List<object>? VatRates { get; set; }
+		public List<TransactionVatRate>? VatRates { get; set; }
 
 		/// <summary>
 		/// Verification method used for the transaction.
@@ -266,5 +266,17 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// </summary>
 		[JsonProperty("payout_date")]
 		public DateTime? PayoutDate { get; set; }
+
+		/// <summary>
+		/// Device the transaction was made on.
+		/// </summary>
+		[JsonProperty("device_info")]
+		public TransactionDevice? DeviceInfo { get; set; }
+
+		/// <summary>
+		/// Card account of an ELV transaction.
+		/// </summary>
+		[JsonProperty("elv_account")]
+		public ElvAccount? ElvAccount { get; set; }
 	}
 }

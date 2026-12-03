@@ -32,7 +32,7 @@ public class ReaderCheckoutToCreate
 	/// For example, in Brazil, the maximum number of installments is 12.
 	/// </summary>
 	[JsonProperty("installments")]
-	public int Installments { get; set; }
+	public int? Installments { get; set; }
 
 	/// <summary>
 	/// Webhook URL to which the payment result will be sent. It must be a HTTPS url.
@@ -56,4 +56,22 @@ public class ReaderCheckoutToCreate
 	/// </summary>
 	[JsonProperty("total_amount")]
 	public TotalAmount TotalAmount { get; set; }
+
+	/// <summary>
+	/// Options: card pix
+	/// </summary>
+	[JsonProperty("payment_type")]
+	public string PaymentType { get; set; }
+
+	/// <summary>
+	/// Seconds the cardholder has to choose a tip.
+	/// </summary>
+	[JsonProperty("tip_timeout")]
+	public int? TipTimeout { get; set; }
+
+	/// <summary>
+	/// Fiscal data for the Greek tax authority (AADE).
+	/// </summary>
+	[JsonProperty("aade")]
+	public ReaderCheckoutAade Aade { get; set; }
 }

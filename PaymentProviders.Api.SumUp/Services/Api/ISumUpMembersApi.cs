@@ -18,9 +18,12 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="email"></param>
 		/// <param name="status"></param>
 		/// <param name="roles">Example: role_employee role_accountant</param>
+		/// <param name="userId">Only the membership of this user.</param>
+		/// <param name="scroll">Page through the list by scrolling.</param>
 		[Get("/v0.1/merchants/{merchantCode}/members")]
 		Task<IApiResponse<Members>> ListMembersAsync([Required] string merchantCode, int offset, int limit,
-			string? email, string? status, string[]? roles);
+			string? email, string? status, string[]? roles,
+			[AliasAs("user.id")] string? userId, bool? scroll);
 
 		/// <summary>
 		/// Add member to merchant.

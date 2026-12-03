@@ -159,5 +159,17 @@ namespace PaymentProviders.Api.SumUp.Dto
 		
 		[JsonProperty("next_step")]
 		public CheckoutNextStep? NextStep { get; set; }
+
+		/// <summary>
+		/// Set when creating a checkout to also get a payment page hosted by SumUp.
+		/// </summary>
+		[JsonProperty("hosted_checkout")]
+		public HostedCheckout? HostedCheckout { get; set; }
+
+		/// <summary>
+		/// Address of the SumUp payment page, returned when <see cref="HostedCheckout"/> is enabled.
+		/// </summary>
+		[JsonProperty("hosted_checkout_url")]
+		public string? HostedCheckoutUrl { get; set; }
 	}
 }

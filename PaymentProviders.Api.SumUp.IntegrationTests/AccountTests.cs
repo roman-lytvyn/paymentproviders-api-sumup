@@ -176,11 +176,4 @@ public class AccountTests : TestsBase
 		Assert.That(result.IsSuccessStatusCode, Is.False);
 		Assert.That((int)result.StatusCode, Is.InRange(400, 499));
 	}
-
-	[Test]
-	public async Task Authorize_WithInvalidClient_DoesNotReturnAServerError()
-	{
-		var result = await Api.Authorization.AuthorizeAsync("not-a-client", "https://example.com/callback", "payments", "state");
-		Assert.That((int)result.StatusCode, Is.LessThan(500));
-	}
 }

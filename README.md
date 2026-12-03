@@ -44,6 +44,22 @@ if (checkout.IsSuccessStatusCode)
 
 ## Common tasks
 
+### Let SumUp host the payment page
+
+```csharp
+var checkout = await sumUp.Checkouts.CreateAsync(new Checkout
+{
+    Amount = 12.50,
+    Currency = "EUR",
+    MerchantCode = merchantCode,
+    CheckoutReference = Guid.NewGuid().ToString(),
+    HostedCheckout = new HostedCheckout { Enabled = true }
+});
+
+if (checkout.IsSuccessStatusCode)
+    Console.WriteLine($"Send the customer to {checkout.Content!.HostedCheckoutUrl}");
+```
+
 ### Check whether a checkout is paid
 
 ```csharp
@@ -111,6 +127,27 @@ Depend on, or mock, only the part you use: `sumUp.Checkouts` is an `ICheckoutsSe
 | `ApiKeys`, `Collections`, `Files` | obsolete: no longer in the SumUp API description |
 
 Operations that SumUp has replaced are marked `[Obsolete]` and name their successor.
+
+## Sign in with SumUp
+
+To act for other SumUp users, register an application and use OAuth. Send the user's browser to this address:
+
+```csharp
+var url = sumUp.Authorization.BuildAuthorizationUrl(clientId, redirectUri, "payments transactions.history", state);
+```
+
+SumUp redirects back with a `code`. Check that `state` is the one you sent, then exchange the code for a token and
+create a client that acts for that user:
+
+```csharp
+var token = await sumUp.Authorization.CreateTokenAsync(clientId, clientSecret, "authorization_code",
+    code: code, redirectUri: redirectUri);
+
+if (token.IsSuccessStatusCode)
+{
+    var forUser = SumUpApiClient.Create(token.Content!.AccessToken!);
+}
+```
 
 ## Webhooks
 

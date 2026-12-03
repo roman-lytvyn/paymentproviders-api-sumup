@@ -171,11 +171,35 @@ public class AccountTests
 	}
 
 	[Test]
-	public async Task Authorize_GetsTheAuthorizePath()
+	public void BuildAuthorizationUrl_AsksForACodeAndSendsNothing()
 	{
-		var h = new RecordingHandler("\"https://api.sumup.com/continue\"");
-		await h.Client().Authorization.AuthorizeAsync("client", "https://example.com/cb", "payments", "state1");
-		Assert.That(h.Path, Is.EqualTo("/authorize"));
-		Assert.That(h.Query, Does.Contain("state=state1"));
+		var h = new RecordingHandler();
+
+		var url = h.Client().Authorization.BuildAuthorizationUrl("client", "https://example.com/cb", "payments transactions.history", "state1");
+
+		Assert.That(url, Is.EqualTo("https://api.sumup.com/authorize?response_type=code&client_id=client" +
+			"&redirect_uri=https%3A%2F%2Fexample.com%2Fcb&scope=payments%20transactions.history&state=state1"));
+		Assert.That(h.Request, Is.Null);
+	}
+
+	[Test]
+	public void BuildAuthorizationUrl_WithACodeChallenge_UsesPkce()
+	{
+		var url = new RecordingHandler().Client().Authorization.BuildAuthorizationUrl("client", "https://example.com/cb", "payments", "s", "challenge1");
+
+		Assert.That(url, Does.EndWith("&code_challenge=challenge1&code_challenge_method=S256"));
+	}
+
+	[Test]
+	public async Task CreateToken_FromACode_SendsRedirectAddressAndVerifier()
+	{
+		var h = new RecordingHandler();
+
+		await h.Client().Authorization.CreateTokenAsync("client", "secret", "authorization_code", code: "c1",
+			redirectUri: "https://example.com/cb", codeVerifier: "v1");
+
+		Assert.That(h.Body, Does.Contain("code=c1"));
+		Assert.That(h.Body, Does.Contain("redirect_uri=https%3A%2F%2Fexample.com%2Fcb"));
+		Assert.That(h.Body, Does.Contain("code_verifier=v1"));
 	}
 }

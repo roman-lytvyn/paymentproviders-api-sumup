@@ -32,8 +32,8 @@ public class Reader
 	/// Set of user-defined key-value pairs attached to the object.
 	/// Example: {}
 	/// </summary>
-	[JsonProperty("meta")]
-	public Dictionary<string,string> Meta { get; set; }
+	[JsonProperty("metadata")]
+	public Dictionary<string, dynamic> Metadata { get; set; }
 
 	/// <summary>
 	/// Custom human-readable, user-defined name for easier identification of the reader.
@@ -60,4 +60,10 @@ public class Reader
 	/// </summary>
 	[JsonProperty("updated_at")]
 	public DateTime UpdatedAt { get; set; }
+
+	/// <summary>
+	/// Service account SumUp manages for a paired reader.
+	/// </summary>
+	[JsonProperty("service_account_id")]
+	public string ServiceAccountId { get; set; }
 }

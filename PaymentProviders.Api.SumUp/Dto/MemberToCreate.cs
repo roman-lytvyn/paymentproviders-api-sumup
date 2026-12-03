@@ -29,7 +29,7 @@ public class MemberToCreate
 	/// Example: {"key": "value"}
 	/// </summary>
 	[JsonProperty("metadata")]
-	public Dictionary<string, object> Metadata { get; set; }
+	public Dictionary<string, dynamic> Metadata { get; set; }
 	
 	/// <summary>
 	/// Nickname of the member to add. Only used if is_managed_user is true. Used for display purposes only.

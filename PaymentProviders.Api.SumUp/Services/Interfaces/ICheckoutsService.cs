@@ -4,7 +4,6 @@ namespace PaymentProviders.Api.SumUp
 	using System.ComponentModel.DataAnnotations;
 	using System.Threading.Tasks;
 	using Dto;
-	using Newtonsoft.Json.Linq;
 
 	/// <summary>Operations on the SumUp checkouts.</summary>
 	public interface ICheckoutsService
@@ -73,6 +72,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">Checkout id</param>
 		/// <param name="request">The registered domain and the Apple Pay validation URL.</param>
 		/// <returns>The Apple Pay session object to pass to Apple's JavaScript API.</returns>
-		Task<SumUpApiResponse<JObject>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request);
+		Task<SumUpApiResponse<ApplePaySession>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request);
 	}
 }

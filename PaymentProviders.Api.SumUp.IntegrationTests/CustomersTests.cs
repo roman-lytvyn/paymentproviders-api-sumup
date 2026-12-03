@@ -61,7 +61,7 @@ public class CustomersTests: TestsBase
 		Assert.That(createdCustomerResponse.Content, Is.Not.Null);
 		Assert.That(createdCustomerResponse.Content.PersonalDetails, Is.Not.Null);
 		
-		_customer.WithDeepEqual(createdCustomerResponse.Content).IgnoreProperty(x => x.Name == "Birthdate").Assert();
+		_customer.WithDeepEqual(createdCustomerResponse.Content).Assert();
 	}
 	
 	[Test]
@@ -96,7 +96,7 @@ public class CustomersTests: TestsBase
 		Assert.That(customerResponse.Content, Is.Not.Null);
 		Assert.That(customerResponse.Content.PersonalDetails, Is.Not.Null);
 		
-		_customer.WithDeepEqual(customerResponse.Content).IgnoreProperty(x => x.Name == "Birthdate").Assert();
+		_customer.WithDeepEqual(customerResponse.Content).Assert();
 	}
 	
 	[Test]
@@ -131,7 +131,7 @@ public class CustomersTests: TestsBase
 		Assert.That(updatedCustomerResponse.Content, Is.Not.Null);
 		Assert.That(updatedCustomerResponse.Content.PersonalDetails, Is.Not.Null);
 		
-		customerToUpdate.WithDeepEqual(updatedCustomerResponse.Content).IgnoreProperty(x => x.Name == "Birthdate").Assert();
+		customerToUpdate.WithDeepEqual(updatedCustomerResponse.Content).Assert();
 	}
 	
 	[Test]

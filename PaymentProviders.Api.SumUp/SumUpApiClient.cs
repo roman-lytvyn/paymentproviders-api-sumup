@@ -32,7 +32,7 @@ namespace PaymentProviders.Api.SumUp
 				ContentSerializer = new NewtonsoftJsonContentSerializer(jsonSettings)
 			};
 
-			InitializeServices(new SumUpTransport(RestService.For<ISumUpApi>(httpClient, refitSettings)));
+			InitializeServices(new SumUpTransport(RestService.For<ISumUpApi>(httpClient, refitSettings), httpClient.BaseAddress));
 		}
 
 		public static SumUpApiClient Create(string apiToken) => new(new SumUpApiSettings { ApiToken = apiToken });

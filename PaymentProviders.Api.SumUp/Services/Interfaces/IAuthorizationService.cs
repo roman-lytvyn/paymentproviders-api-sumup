@@ -8,44 +8,31 @@ namespace PaymentProviders.Api.SumUp
 	public interface IAuthorizationService
 	{
 		/// <summary>
-		/// Authorize the user and obtain an authorization code.
-		/// This method initiates the user authorization process.
+		/// Builds the address of the SumUp page where a user allows your application to act for them. Send the user's
+		/// browser there; SumUp then redirects it to <paramref name="redirectUri"/> with a <c>code</c> and the same
+		/// <c>state</c>. No request is sent.
 		/// </summary>
-		/// <param name="clientId">The client ID of your application.</param>
-		/// <param name="redirectUri">The redirect URI where the user will be sent after authorization.</param>
-		/// <param name="scope">The scope of permissions that you request from the user.</param>
-		/// <param name="state">An optional parameter to protect against CSRF attacks.</param>
-		/// <returns>The URL to redirect the user to for authorization.</returns>
-		Task<SumUpApiResponse<string>> AuthorizeAsync(string clientId, string redirectUri, string scope,
-			string state = null);
+		/// <param name="clientId">Client ID of your application.</param>
+		/// <param name="redirectUri">Redirect address registered for your application.</param>
+		/// <param name="scope">Permissions you ask for, separated by spaces.</param>
+		/// <param name="state">Random value you check on the way back, against request forgery.</param>
+		/// <param name="codeChallenge">PKCE challenge: the base64url-encoded SHA-256 of your code verifier.</param>
+		string BuildAuthorizationUrl([Required] string clientId, [Required] string redirectUri, [Required] string scope,
+			[Required] string state, string? codeChallenge = null);
 
 		/// <summary>
-		/// Generate a token or a refresh token
+		/// Exchanges an authorization code or a refresh token for an access token.
 		/// </summary>
-		/// <param name="clientId">
-		/// The client ID of your application that was generated when you registered it.
-		/// Example: "fOcmczrYtYMJ7Li5GjMLLcUeC9dN"
-		/// </param>
-		/// <param name="clientSecret">
-		/// The client secret of your application that was generated when you registered it.
-		/// Example: "717bd571b54297494cd7a79b491e8f2c1da6189c4cc2d3481380e8366eef539c"
-		/// </param>
-		/// <param name="grantType">
-		/// The authorization code that you received from requesting an authorization code.
-		/// Example: "be366ce9fccd0c337d1da29b31d06dd1135ab95401562883"
-		/// </param>
-		/// <param name="code">
-		/// Options:
-		/// authorization_code refresh_token
-		/// The grant type used for obtaining an access token.
-		/// Example: "refresh_token"
-		/// </param>
-		/// <param name="refreshToken">
-		/// A required parameter when generating a refresh token.
-		/// Example: "d180031bfe9bac36c336e5746637810272546865e9c9586012f462a56f3fe9af"
-		/// </param>
+		/// <param name="clientId">Client ID of your application.</param>
+		/// <param name="clientSecret">Client secret of your application.</param>
+		/// <param name="grantType">Options: authorization_code refresh_token client_credentials</param>
+		/// <param name="code">Code received on the redirect address, for <c>authorization_code</c>.</param>
+		/// <param name="refreshToken">Refresh token, for <c>refresh_token</c>.</param>
+		/// <param name="redirectUri">The redirect address the code was sent to.</param>
+		/// <param name="codeVerifier">PKCE code verifier matching the challenge of the authorization address.</param>
 		Task<SumUpApiResponse<Token>> CreateTokenAsync([Required] string clientId, [Required] string clientSecret,
-			[Required] string grantType, string code = null, string refreshToken = null);
+			[Required] string grantType, string? code = null, string? refreshToken = null, string? redirectUri = null,
+			string? codeVerifier = null);
 
 		/// <summary>
 		/// Creates a short-lived merchant token for the given actions.
