@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using Dto;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 /// <summary>Offline tests of the request and response fields of checkouts, readers, transactions, members and customers.</summary>
@@ -29,8 +30,8 @@ public class GapTests
 		await h.Client().Checkouts.ProcessAsync("c1", new CheckoutToProcess
 		{
 			PaymentType = "google_pay",
-			GooglePay = JObject.Parse("{\"apiVersion\":2}"),
-			ApplePay = JObject.Parse("{\"token\":{}}"),
+			GooglePay = new GooglePayPaymentData { ApiVersion = 2 },
+			ApplePay = new ApplePayPayment { Token = new ApplePayToken { TransactionIdentifier = "T1" } },
 			PersonalDetails = new PersonalDetails { Birthdate = "1990-01-31", TaxId = "123" }
 		});
 
@@ -40,6 +41,24 @@ public class GapTests
 		Assert.That(body["personal_details"]!["birth_date"]!.Value<string>(), Is.EqualTo("1990-01-31"));
 		Assert.That(body["personal_details"]!["tax_id"]!.Value<string>(), Is.EqualTo("123"));
 		Assert.That(body["installments"], Is.Null);
+	}
+
+	[Test]
+	public async Task ProcessCheckout_SendsTheWalletTokensAsTheyWereReceived()
+	{
+		const string applePay = "{\"token\":{\"paymentData\":{\"data\":\"d\",\"signature\":\"s\",\"header\":{\"publicKeyHash\":\"h\",\"ephemeralPublicKey\":\"k\",\"transactionId\":\"t\"},\"version\":\"EC_v1\"},\"paymentMethod\":{\"displayName\":\"MasterCard 8837\",\"network\":\"MasterCard\",\"type\":\"debit\"},\"transactionIdentifier\":\"T1\"}}";
+		const string googlePay = "{\"apiVersion\":2,\"apiVersionMinor\":0,\"paymentMethodData\":{\"type\":\"CARD\",\"description\":\"Visa 1111\",\"info\":{\"cardNetwork\":\"VISA\",\"cardDetails\":\"1111\"},\"tokenizationData\":{\"type\":\"PAYMENT_GATEWAY\",\"token\":\"token-data\"}}}";
+		var h = new RecordingHandler();
+
+		await h.Client().Checkouts.ProcessAsync("c1", new CheckoutToProcess
+		{
+			ApplePay = JsonConvert.DeserializeObject<ApplePayPayment>(applePay),
+			GooglePay = JsonConvert.DeserializeObject<GooglePayPaymentData>(googlePay)
+		});
+
+		var body = JObject.Parse(h.Body!);
+		Assert.That(JToken.DeepEquals(body["apple_pay"], JObject.Parse(applePay)), Is.True, h.Body);
+		Assert.That(JToken.DeepEquals(body["google_pay"], JObject.Parse(googlePay)), Is.True, h.Body);
 	}
 
 	[Test]
@@ -69,7 +88,8 @@ public class GapTests
 
 		var result = await h.Client().Readers.GetAsync("MC1", "r1");
 
-		Assert.That(result.Content!.Metadata["till"], Is.EqualTo(3));
+		long till = result.Content!.Metadata["till"];
+		Assert.That(till, Is.EqualTo(3));
 		Assert.That(result.Content.ServiceAccountId, Is.EqualTo("s1"));
 	}
 

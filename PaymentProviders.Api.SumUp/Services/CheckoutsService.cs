@@ -4,7 +4,6 @@ namespace PaymentProviders.Api.SumUp
 	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
-	using Newtonsoft.Json.Linq;
 
 	/// <inheritdoc />
 	public sealed class CheckoutsService : ICheckoutsService
@@ -47,7 +46,7 @@ namespace PaymentProviders.Api.SumUp
 			=> _transport.SendAsync(_transport.Api.GetCheckoutPaymentMethodsAsync(id, cancellationToken));
 
 		/// <inheritdoc />
-		public Task<SumUpApiResponse<JObject>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request, CancellationToken cancellationToken = default)
+		public Task<SumUpApiResponse<ApplePaySession>> CreateApplePaySessionAsync(string id, ApplePaySessionRequest request, CancellationToken cancellationToken = default)
 			=> _transport.SendAsync(_transport.Api.CreateApplePaySessionAsync(id, request, cancellationToken));
 	}
 }

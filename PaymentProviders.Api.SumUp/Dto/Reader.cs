@@ -33,7 +33,7 @@ public class Reader
 	/// Example: {}
 	/// </summary>
 	[JsonProperty("metadata")]
-	public Dictionary<string,object> Metadata { get; set; }
+	public Dictionary<string, dynamic> Metadata { get; set; }
 
 	/// <summary>
 	/// Custom human-readable, user-defined name for easier identification of the reader.

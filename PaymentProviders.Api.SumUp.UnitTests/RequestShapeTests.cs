@@ -51,16 +51,18 @@ public class RequestShapeTests
 	}
 
 	[Test]
-	public async Task CreateApplePaySession_SendsPutAndReturnsRawObject()
+	public async Task CreateApplePaySession_SendsPutAndReturnsTheSession()
 	{
-		var handler = new StubHandler("{\"epochTimestamp\":1}");
+		var handler = new StubHandler("{\"epochTimestamp\":1775323532665,\"nonce\":\"n1\",\"addedLater\":true}");
 		var result = await Create(handler).Checkouts.CreateApplePaySessionAsync("c1",
 			new ApplePaySessionRequest { Context = "example.com", Target = "https://apple.example/start" });
 
 		Assert.That(handler.Request!.Method, Is.EqualTo(HttpMethod.Put));
 		Assert.That(handler.Request.RequestUri!.AbsolutePath, Is.EqualTo("/v0.2/checkouts/c1/apple-pay-session"));
 		Assert.That(handler.Body, Is.EqualTo("{\"context\":\"example.com\",\"target\":\"https://apple.example/start\"}"));
-		Assert.That((long?)result.Content!["epochTimestamp"], Is.EqualTo(1));
+		Assert.That(result.Content!.EpochTimestamp, Is.EqualTo(1775323532665));
+		Assert.That(result.Content.Nonce, Is.EqualTo("n1"));
+		Assert.That(Newtonsoft.Json.JsonConvert.SerializeObject(result.Content), Does.Contain("\"addedLater\":true"));
 	}
 
 	[Test]

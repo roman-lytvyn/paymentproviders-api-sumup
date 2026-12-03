@@ -261,7 +261,7 @@ public class SaleDiscountLine
 	public string? Level { get; set; }
 
 	[JsonProperty("source")]
-	public Dictionary<string, object>? Source { get; set; }
+	public Dictionary<string, dynamic>? Source { get; set; }
 
 	[JsonProperty("value")]
 	public SaleDiscountValue? Value { get; set; }

@@ -55,7 +55,7 @@ public class MerchantDetails
 
 	/// <summary>Free-form metadata.</summary>
 	[JsonProperty("meta")]
-	public Dictionary<string, object>? Meta { get; set; }
+	public Dictionary<string, string>? Meta { get; set; }
 
 	/// <summary>Classic (legacy) merchant data.</summary>
 	[JsonProperty("classic")]
@@ -123,7 +123,7 @@ public class MerchantCompany
 
 	/// <summary>Additional attributes.</summary>
 	[JsonProperty("attributes")]
-	public Dictionary<string, object>? Attributes { get; set; }
+	public Dictionary<string, string>? Attributes { get; set; }
 }
 
 /// <summary>A reference/value pair identifying a company or person (for example a tax number).</summary>
