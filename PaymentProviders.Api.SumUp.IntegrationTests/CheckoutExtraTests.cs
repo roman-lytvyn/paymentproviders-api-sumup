@@ -14,6 +14,18 @@ public class CheckoutExtraTests : TestsBase
 	};
 
 	[Test]
+	public async Task CreateCheckout_WithAHostedPage_ReturnsItsAddress()
+	{
+		var checkout = await NewCheckoutAsync();
+		checkout.HostedCheckout = new HostedCheckout { Enabled = true };
+
+		var created = await Api.Checkouts.CreateAsync(checkout);
+
+		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
+		Assert.That(created.Content?.HostedCheckoutUrl, Does.StartWith("https://"));
+	}
+
+	[Test]
 	public async Task UpdateCheckout_ChangesTheDescription()
 	{
 		var created = await Api.Checkouts.CreateAsync(await NewCheckoutAsync());

@@ -9,8 +9,8 @@ public class ReaderToUpdate
 	/// Set of user-defined key-value pairs attached to the object.
 	/// Example: {}
 	/// </summary>
-	[JsonProperty("meta")]
-	public Dictionary<string,string> Meta { get; set; }
+	[JsonProperty("metadata")]
+	public Dictionary<string,object> Metadata { get; set; }
 	
 	/// <summary>
 	/// Custom human-readable, user-defined name for easier identification of the reader.

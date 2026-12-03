@@ -266,5 +266,17 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// </summary>
 		[JsonProperty("payout_date")]
 		public DateTime? PayoutDate { get; set; }
+
+		/// <summary>
+		/// Device the transaction was made on.
+		/// </summary>
+		[JsonProperty("device_info")]
+		public TransactionDevice? DeviceInfo { get; set; }
+
+		/// <summary>
+		/// Card account of an ELV transaction.
+		/// </summary>
+		[JsonProperty("elv_account")]
+		public ElvAccount? ElvAccount { get; set; }
 	}
 }

@@ -15,9 +15,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 		public CustomerAddress? Address { get; set; }
 
 		/// <summary>
-		/// Date of birth of the customer.
+		/// Date of birth of the customer, as <c>yyyy-MM-dd</c>.
 		/// </summary>
-		[JsonProperty("birthdate")]
+		[JsonProperty("birth_date")]
 		public string? Birthdate { get; set; }
 
 		/// <summary>
@@ -43,5 +43,11 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// </summary>
 		[JsonProperty("phone")]
 		public string? Phone { get; set; }
+
+		/// <summary>
+		/// Tax identification number, for example a CPF in Brazil.
+		/// </summary>
+		[JsonProperty("tax_id")]
+		public string? TaxId { get; set; }
 	}
 }

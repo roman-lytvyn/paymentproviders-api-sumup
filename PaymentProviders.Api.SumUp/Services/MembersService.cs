@@ -11,8 +11,8 @@ namespace PaymentProviders.Api.SumUp
 		internal MembersService(SumUpTransport transport) => _transport = transport;
 
 		/// <inheritdoc />
-		public Task<SumUpApiResponse<Members>> ListAsync(string merchantCode, int offset, int limit, string? email, string? status, string[]? roles)
-			=> _transport.SendAsync(_transport.Api.ListMembersAsync(merchantCode, offset, limit, email, status, roles));
+		public Task<SumUpApiResponse<Members>> ListAsync(string merchantCode, int offset, int limit, string? email, string? status, string[]? roles, string? userId = null, bool? scroll = null)
+			=> _transport.SendAsync(_transport.Api.ListMembersAsync(merchantCode, offset, limit, email, status, roles, userId, scroll));
 
 		/// <inheritdoc />
 		public Task<SumUpApiResponse<Member>> AddAsync(string merchantCode, MemberToCreate member)

@@ -1,5 +1,6 @@
 namespace PaymentProviders.Api.SumUp
 {
+	using System;
 	using System.Threading.Tasks;
 	using Dto;
 	using Newtonsoft.Json;
@@ -8,9 +9,15 @@ namespace PaymentProviders.Api.SumUp
 	/// <summary>Sends the calls of the services and turns the answers into <see cref="SumUpApiResponse"/>.</summary>
 	internal sealed class SumUpTransport
 	{
-		public SumUpTransport(ISumUpApi api) => Api = api;
+		public SumUpTransport(ISumUpApi api, Uri baseAddress)
+		{
+			Api = api;
+			BaseAddress = baseAddress;
+		}
 
 		public ISumUpApi Api { get; }
+
+		public Uri BaseAddress { get; }
 
 		public async Task<SumUpApiResponse> SendAsync(Task<IApiResponse> call)
 		{
