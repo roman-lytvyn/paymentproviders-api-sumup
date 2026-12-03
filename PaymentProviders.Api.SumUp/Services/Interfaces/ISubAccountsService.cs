@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -12,7 +13,7 @@ namespace PaymentProviders.Api.SumUp
 		/// List subaccounts
 		/// </summary>
 		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use client.Members.ListAsync instead.")]
-		Task<SumUpApiResponse<SubAccount[]>> ListAsync();
+		Task<SumUpApiResponse<SubAccount[]>> ListAsync(CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Create a subaccount
@@ -20,7 +21,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="username">Username of the new account. Must be a valid email address</param>
 		/// <param name="password">Password</param>
 		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use client.Members.AddAsync instead.")]
-		Task<SumUpApiResponse<SubAccount>> CreateAsync(string username, string password);
+		Task<SumUpApiResponse<SubAccount>> CreateAsync(string username, string password, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Update a subaccount
@@ -29,13 +30,13 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="password">Password</param>
 		/// <param name="operatorCode">Operator code</param>
 		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use client.Members.UpdateAsync instead.")]
-		Task<SumUpApiResponse<SubAccount>> UpdateAsync([Required]string operatorCode, string username, string password);
+		Task<SumUpApiResponse<SubAccount>> UpdateAsync([Required]string operatorCode, string username, string password, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Deactivate a subaccount
 		/// </summary>
 		/// <param name="operatorCode">Operator code</param>
 		[Obsolete("The /v0.1/me/accounts endpoints are replaced by merchant members. Use client.Members.DeleteAsync instead.")]
-		Task<SumUpApiResponse<SubAccount>> DeactivateAsync([Required]string operatorCode);
+		Task<SumUpApiResponse<SubAccount>> DeactivateAsync([Required]string operatorCode, CancellationToken cancellationToken = default);
 	}
 }

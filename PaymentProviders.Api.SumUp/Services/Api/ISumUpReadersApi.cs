@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -14,7 +15,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: MC0X0ABC
 		/// </param>
 		[Get("/v0.1/merchants/{merchantCode}/readers")]
-		Task<IApiResponse<Readers>> ListReadersAsync([Required] string merchantCode);
+		Task<IApiResponse<Readers>> ListReadersAsync([Required] string merchantCode, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Create a new reader linked to the merchant account.
@@ -24,7 +25,7 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		/// <param name="reader"></param>
 		[Post("/v0.1/merchants/{merchantCode}/readers")]
-		Task<IApiResponse<Reader>> CreateReaderAsync([Required] string merchantCode, ReaderToCreate reader);
+		Task<IApiResponse<Reader>> CreateReaderAsync([Required] string merchantCode, ReaderToCreate reader, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Gets a Reader.
@@ -36,7 +37,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: rdr_3MSAFM23CK82VSTT4BN6RWSQ65
 		/// </param>
 		[Get("/v0.1/merchants/{merchantCode}/readers/{id}")]
-		Task<IApiResponse<Reader>> RetrieveReaderAsync([Required] string merchantCode, string id);
+		Task<IApiResponse<Reader>> RetrieveReaderAsync([Required] string merchantCode, string id, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Updates a Reader.
@@ -50,7 +51,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="reader"></param>
 		/// <returns></returns>
 		[Patch("/v0.1/merchants/{merchantCode}/readers/{id}")]
-		Task<IApiResponse<Reader>> UpdateReaderAsync([Required] string merchantCode, string id, ReaderToUpdate reader);
+		Task<IApiResponse<Reader>> UpdateReaderAsync([Required] string merchantCode, string id, ReaderToUpdate reader, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Deletes a Reader.
@@ -62,7 +63,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: rdr_3MSAFM23CK82VSTT4BN6RWSQ65
 		/// </param>
 		[Delete("/v0.1/merchants/{merchantCode}/readers/{id}")]
-		Task<IApiResponse> DeleteReaderAsync([Required] string merchantCode, string id);
+		Task<IApiResponse> DeleteReaderAsync([Required] string merchantCode, string id, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Provides the last known status of a reader: its screen state, battery, connectivity and firmware.
@@ -70,7 +71,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="merchantCode">The SumUp merchant code.</param>
 		/// <param name="id">The reader ID.</param>
 		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/status")]
-		Task<IApiResponse<ReaderStatusResponse>> GetReaderStatusAsync([Required] string merchantCode, string id);
+		Task<IApiResponse<ReaderStatusResponse>> GetReaderStatusAsync([Required] string merchantCode, string id, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Returns the menu lock settings of a Solo reader. For an offline reader, the last saved settings are returned.
@@ -78,7 +79,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="merchantCode">The SumUp merchant code.</param>
 		/// <param name="id">The reader ID.</param>
 		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/settings")]
-		Task<IApiResponse<ReaderSettingsResponse>> GetReaderSettingsAsync([Required] string merchantCode, string id);
+		Task<IApiResponse<ReaderSettingsResponse>> GetReaderSettingsAsync([Required] string merchantCode, string id, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Updates the menu lock settings of a Solo reader. The reader must be online.
@@ -87,7 +88,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">The reader ID.</param>
 		/// <param name="settings">Include at least one of the menu lock fields.</param>
 		[Patch("/v0.1/merchants/{merchantCode}/readers/{id}/settings")]
-		Task<IApiResponse<ReaderSettingsUpdateResponse>> UpdateReaderSettingsAsync([Required] string merchantCode, string id, ReaderSettingsToUpdate settings);
+		Task<IApiResponse<ReaderSettingsUpdateResponse>> UpdateReaderSettingsAsync([Required] string merchantCode, string id, ReaderSettingsToUpdate settings, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Create a Checkout for a Reader.
@@ -106,7 +107,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="readerCheckout"></param>
 		/// <returns></returns>
 		[Post("/v0.1/merchants/{merchantCode}/readers/{id}/checkout")]
-		Task<IApiResponse<ReaderCheckout>> CreateReaderCheckoutAsync([Required] string merchantCode, string id, ReaderCheckoutToCreate readerCheckout);
+		Task<IApiResponse<ReaderCheckout>> CreateReaderCheckoutAsync([Required] string merchantCode, string id, ReaderCheckoutToCreate readerCheckout, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Retrieves a checkout started on a reader.
@@ -115,7 +116,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">The reader ID.</param>
 		/// <param name="checkoutId">The checkout ID.</param>
 		[Get("/v0.1/merchants/{merchantCode}/readers/{id}/checkout/{checkoutId}")]
-		Task<IApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync([Required] string merchantCode, string id, string checkoutId);
+		Task<IApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync([Required] string merchantCode, string id, string checkoutId, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Initiates a payment on a SumUp Go terminal. The client transaction ID in the request is an idempotency key.
@@ -124,7 +125,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">The reader ID.</param>
 		/// <param name="request">Amount, client transaction ID and optional tip and affiliate data.</param>
 		[Post("/v0/merchants/{merchantCode}/readers/{id}/go-checkout")]
-		Task<IApiResponse<ReaderGoCheckoutResponse>> CreateReaderGoCheckoutAsync([Required] string merchantCode, string id, ReaderGoCheckoutRequest request);
+		Task<IApiResponse<ReaderGoCheckoutResponse>> CreateReaderGoCheckoutAsync([Required] string merchantCode, string id, ReaderGoCheckoutRequest request, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Create a Terminate action for a Reader.
@@ -144,6 +145,6 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: rdr_3MSAFM23CK82VSTT4BN6RWSQ65
 		/// </param>
 		[Post("/v0.1/merchants/{merchantCode}/readers/{id}/terminate")]
-		Task<IApiResponse> CreateReaderTerminateActionAsync([Required] string merchantCode, string id);
+		Task<IApiResponse> CreateReaderTerminateActionAsync([Required] string merchantCode, string id, CancellationToken cancellationToken = default);
 	}
 }

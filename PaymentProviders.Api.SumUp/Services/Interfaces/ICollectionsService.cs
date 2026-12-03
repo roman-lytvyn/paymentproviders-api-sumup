@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -15,7 +16,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: MC0X0ABC
 		/// </param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse<dynamic>> ListAsync([Required]string merchantCode);
+		Task<SumUpApiResponse<dynamic>> ListAsync([Required]string merchantCode, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Updates a Collection.
@@ -28,6 +29,6 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		/// <param name="collection"></param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse> UpdateAsync([Required]string merchantCode, [Required]string id, Collection collection);
+		Task<SumUpApiResponse> UpdateAsync([Required]string merchantCode, [Required]string id, Collection collection, CancellationToken cancellationToken = default);
 	}
 }

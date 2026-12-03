@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Refit;
 
@@ -16,6 +17,6 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		[Multipart]
 		[Post("/v0.1/merchants/{merchantCode}/files")]
-		Task<IApiResponse> UploadFileAsync([Required] string merchantCode, [AliasAs("file")] StreamPart file);
+		Task<IApiResponse> UploadFileAsync([Required] string merchantCode, [AliasAs("file")] StreamPart file, CancellationToken cancellationToken = default);
 	}
 }

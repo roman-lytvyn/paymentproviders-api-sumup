@@ -1,5 +1,6 @@
 namespace PaymentProviders.Api.SumUp
 {
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -10,18 +11,18 @@ namespace PaymentProviders.Api.SumUp
 		/// Retrieves a merchant (v1).
 		/// </summary>
 		[Get("/v1/merchants/{merchantCode}")]
-		Task<IApiResponse<MerchantDetails>> GetMerchantAsync(string merchantCode);
+		Task<IApiResponse<MerchantDetails>> GetMerchantAsync(string merchantCode, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists persons associated with a merchant.
 		/// </summary>
 		[Get("/v1/merchants/{merchantCode}/persons")]
-		Task<IApiResponse<MerchantPersons>> ListMerchantPersonsAsync(string merchantCode);
+		Task<IApiResponse<MerchantPersons>> ListMerchantPersonsAsync(string merchantCode, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Retrieves a person associated with a merchant.
 		/// </summary>
 		[Get("/v1/merchants/{merchantCode}/persons/{personId}")]
-		Task<IApiResponse<MerchantPerson>> GetMerchantPersonAsync(string merchantCode, string personId);
+		Task<IApiResponse<MerchantPerson>> GetMerchantPersonAsync(string merchantCode, string personId, CancellationToken cancellationToken = default);
 	}
 }

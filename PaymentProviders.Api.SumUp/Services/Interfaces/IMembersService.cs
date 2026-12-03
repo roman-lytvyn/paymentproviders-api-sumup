@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -21,7 +22,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="userId">Only the membership of this user.</param>
 		/// <param name="scroll">Page through the list by scrolling.</param>
 		Task<SumUpApiResponse<Members>> ListAsync([Required] string merchantCode, int offset, int limit,
-			string? email, string? status, string[]? roles, string? userId = null, bool? scroll = null);
+			string? email, string? status, string[]? roles, string? userId = null, bool? scroll = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Add member to merchant.
@@ -30,7 +31,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: MC0X0ABC
 		/// </param>
 		/// <param name="member"></param>
-		Task<SumUpApiResponse<Member>> AddAsync([Required] string merchantCode, MemberToCreate member);
+		Task<SumUpApiResponse<Member>> AddAsync([Required] string merchantCode, MemberToCreate member, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Returns merchant member details.
@@ -41,7 +42,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">
 		/// Example: mem_WZsm7QTPhVrompscmPhoGTXXcrd58fr9MOhP
 		/// </param>
-		Task<SumUpApiResponse<Member>> GetAsync([Required] string merchantCode, [Required]string id);
+		Task<SumUpApiResponse<Member>> GetAsync([Required] string merchantCode, [Required]string id, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Update assigned roles of the member.
@@ -53,7 +54,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: mem_WZsm7QTPhVrompscmPhoGTXXcrd58fr9MOhP
 		/// </param>
 		/// <param name="member"></param>
-		Task<SumUpApiResponse<Member>> UpdateAsync([Required] string merchantCode, [Required]string id, MemberToUpdate member);
+		Task<SumUpApiResponse<Member>> UpdateAsync([Required] string merchantCode, [Required]string id, MemberToUpdate member, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Deletes member by ID.
@@ -64,6 +65,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="id">
 		/// Example: mem_WZsm7QTPhVrompscmPhoGTXXcrd58fr9MOhP
 		/// </param>
-		Task<SumUpApiResponse> DeleteAsync([Required] string merchantCode, [Required]string id);
+		Task<SumUpApiResponse> DeleteAsync([Required] string merchantCode, [Required]string id, CancellationToken cancellationToken = default);
 	}
 }
