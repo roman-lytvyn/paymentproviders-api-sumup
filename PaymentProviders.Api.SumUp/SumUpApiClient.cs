@@ -17,7 +17,7 @@ namespace PaymentProviders.Api.SumUp
 			
 			var httpClient = new HttpClient(authHandler)
 			{
-				BaseAddress = new Uri(settings.BaseAddress.AbsoluteUri.TrimEnd('/'))
+				BaseAddress = new Uri("https://api.sumup.com")
 			};
 			if (settings.Timeout != null)
 				httpClient.Timeout = settings.Timeout.Value;

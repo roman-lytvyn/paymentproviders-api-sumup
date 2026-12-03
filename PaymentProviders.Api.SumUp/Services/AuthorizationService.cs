@@ -31,7 +31,7 @@ namespace PaymentProviders.Api.SumUp
 				query.Add(("code_challenge_method", "S256"));
 			}
 
-			return _transport.BaseAddress.AbsoluteUri.TrimEnd('/') + "/authorize?" +
+			return new Uri(_transport.BaseAddress, "authorize?") +
 				string.Join("&", query.Select(p => $"{p.Name}={Uri.EscapeDataString(p.Value)}"));
 		}
 

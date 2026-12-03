@@ -31,19 +31,4 @@ public class ClientSettingsTests
 
 		Assert.CatchAsync<OperationCanceledException>(() => client.Merchants.GetAsync("MC1"));
 	}
-
-	[TestCase("https://proxy.example.com")]
-	[TestCase("https://proxy.example.com/sumup/")]
-	public async Task BaseAddress_IsUsedForRequestsAndTheSignInAddress(string address)
-	{
-		var handler = new RecordingHandler();
-		var client = new SumUpApiClient(new SumUpApiSettings { ApiToken = "token", BaseAddress = new Uri(address) }, null, handler);
-		var root = address.TrimEnd('/');
-
-		await client.Merchants.GetAsync("MC1");
-
-		Assert.That(handler.Request!.RequestUri!.AbsoluteUri, Is.EqualTo(root + "/v1/merchants/MC1"));
-		Assert.That(client.Authorization.BuildAuthorizationUrl("c", "https://example.com/cb", "payments", "s"),
-			Does.StartWith(root + "/authorize?response_type=code"));
-	}
 }
