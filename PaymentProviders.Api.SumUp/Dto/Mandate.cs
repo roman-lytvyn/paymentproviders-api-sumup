@@ -3,6 +3,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.Diagnostics;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Details of the mandate linked to the saved payment instrument.
+	/// </summary>
 	[DebuggerDisplay("{Type} {Status}")]
 	public class Mandate
 	{

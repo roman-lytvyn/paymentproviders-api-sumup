@@ -19,8 +19,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <summary>
 		/// Create a subaccount
 		/// </summary>
-		/// <param name="username">Username of the new account. Must be a valid email address</param>
-		/// <param name="password">Password</param>
 		[Post("/v0.1/me/accounts")]
 		[Obsolete("Deprecated")]
 		Task<IApiResponse<SubAccount>> CreateSubAccountAsync([Body] SubAccountCredentials credentials, CancellationToken cancellationToken = default);
@@ -28,8 +26,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <summary>
 		/// Update a subaccount
 		/// </summary>
-		/// <param name="username">Username of the new account. Must be a valid email address</param>
-		/// <param name="password">Password</param>
 		/// <param name="operatorCode">Operator code</param>
 		[Obsolete("Deprecated")]
 		[Put("/v0.1/me/accounts/{operatorCode}")]

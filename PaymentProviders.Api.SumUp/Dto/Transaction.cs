@@ -5,6 +5,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.Diagnostics;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Full transaction resource with checkout, payout, and event details.
+	/// </summary>
 	[DebuggerDisplay("{ProductSummary} {Amount}{Currency} {Status}")]
 	public class Transaction
 	{

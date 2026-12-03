@@ -4,6 +4,9 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
+/// <summary>
+/// A member is user within specific resource identified by resource id, resource type, and associated roles.
+/// </summary>
 public class Member
 {
     /// <summary>

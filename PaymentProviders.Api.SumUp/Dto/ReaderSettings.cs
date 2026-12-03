@@ -26,6 +26,9 @@ public class ReaderSettingsResponse
 	public ReaderSettings? Data { get; set; }
 }
 
+/// <summary>
+/// Menu lock settings to update for a Solo reader.
+/// </summary>
 public class ReaderSettings
 {
 	[JsonProperty("menu_lock")]

@@ -153,45 +153,87 @@ public class MerchantAddress
 	[JsonProperty("country")]
 	public string? Country { get; set; }
 
+	/// <summary>
+	/// The city of the address.
+	/// </summary>
 	[JsonProperty("city")]
 	public string? City { get; set; }
 
+	/// <summary>
+	/// The province where the address is located. This may not be relevant in some countries.
+	/// </summary>
 	[JsonProperty("province")]
 	public string? Province { get; set; }
 
+	/// <summary>
+	/// The region where the address is located. This may not be relevant in some countries.
+	/// </summary>
 	[JsonProperty("region")]
 	public string? Region { get; set; }
 
+	/// <summary>
+	/// A county is a geographic region of a country used for administrative or other purposes in some nations. Used in countries such as Ireland, Romania, etc.
+	/// </summary>
 	[JsonProperty("county")]
 	public string? County { get; set; }
 
+	/// <summary>
+	/// In Spain, an autonomous community is the first sub-national level of political and administrative division.
+	/// </summary>
 	[JsonProperty("autonomous_community")]
 	public string? AutonomousCommunity { get; set; }
 
+	/// <summary>
+	/// A post town is a required part of all postal addresses in the United Kingdom and Ireland, and a basic unit of the postal delivery system.
+	/// </summary>
 	[JsonProperty("post_town")]
 	public string? PostTown { get; set; }
 
+	/// <summary>
+	/// Most often, a country has a single state, with various administrative divisions. The term "state" is sometimes used to refer to the federated polities that make up the federation. Used in countries such as the United States and Brazil.
+	/// </summary>
 	[JsonProperty("state")]
 	public string? State { get; set; }
 
+	/// <summary>
+	/// Locality level of the address. Used in countries such as Brazil or Chile.
+	/// </summary>
 	[JsonProperty("neighborhood")]
 	public string? Neighborhood { get; set; }
 
+	/// <summary>
+	/// In many countries, terms cognate with "commune" are used, referring to the community living in the area and the common interest. Used in countries such as Chile.
+	/// </summary>
 	[JsonProperty("commune")]
 	public string? Commune { get; set; }
 
+	/// <summary>
+	/// A department (French: département, Spanish: departamento) is an administrative or political division in several countries. Used in countries such as Colombia.
+	/// </summary>
 	[JsonProperty("department")]
 	public string? Department { get; set; }
 
+	/// <summary>
+	/// A municipality is usually a single administrative division having corporate status and powers of self-government or jurisdiction as granted by national and regional laws to which it is subordinate. Used in countries such as Colombia.
+	/// </summary>
 	[JsonProperty("municipality")]
 	public string? Municipality { get; set; }
 
+	/// <summary>
+	/// A district is a type of administrative division that in some countries is managed by the local government. Used in countries such as Portugal.
+	/// </summary>
 	[JsonProperty("district")]
 	public string? District { get; set; }
 
+	/// <summary>
+	/// A US system of postal codes used by the United States Postal Service (USPS).
+	/// </summary>
 	[JsonProperty("zip_code")]
 	public string? ZipCode { get; set; }
 
+	/// <summary>
+	/// A postal address in Ireland.
+	/// </summary>
 	[JsonProperty("eircode")]
 	public string? Eircode { get; set; }
 }
@@ -199,6 +241,9 @@ public class MerchantAddress
 /// <summary>Customer-facing business profile of a merchant.</summary>
 public class MerchantBusinessProfile
 {
+	/// <summary>
+	/// The customer-facing business name.
+	/// </summary>
 	[JsonProperty("name")]
 	public string? Name { get; set; }
 
@@ -206,18 +251,34 @@ public class MerchantBusinessProfile
 	[JsonProperty("dynamic_descriptor")]
 	public string? DynamicDescriptor { get; set; }
 
+	/// <summary>
+	/// The business's publicly available website.
+	/// </summary>
 	[JsonProperty("website")]
 	public string? Website { get; set; }
 
+	/// <summary>
+	/// A publicly available email address.
+	/// </summary>
 	[JsonProperty("email")]
 	public string? Email { get; set; }
 
+	/// <summary>
+	/// A public phone number that customers can call.
+	/// </summary>
 	[JsonProperty("phone_number")]
 	public string? PhoneNumber { get; set; }
 
+	/// <summary>
+	/// An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, `city` is `post_town`. In the United States, the top-level administrative unit used in addresses is `state`, whereas in Chile it's `region`.
+	/// Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored.
+	/// </summary>
 	[JsonProperty("address")]
 	public MerchantAddress? Address { get; set; }
 
+	/// <summary>
+	/// Settings used to apply the Merchant's branding to email receipts, invoices, checkouts, and other products.
+	/// </summary>
 	[JsonProperty("branding")]
 	public MerchantBranding? Branding { get; set; }
 }
@@ -225,30 +286,57 @@ public class MerchantBusinessProfile
 /// <summary>Branding used on receipts and hosted pages.</summary>
 public class MerchantBranding
 {
+	/// <summary>
+	/// Footer text rendered on receipts and other customer-facing products.
+	/// </summary>
 	[JsonProperty("footer_text")]
 	public string? FooterText { get; set; }
 
+	/// <summary>
+	/// An icon for the merchant. Must be square.
+	/// </summary>
 	[JsonProperty("icon")]
 	public string? Icon { get; set; }
 
+	/// <summary>
+	/// A logo for the merchant that will be used in place of the icon and without the merchant's name next to it if there's sufficient space.
+	/// </summary>
 	[JsonProperty("logo")]
 	public string? Logo { get; set; }
 
+	/// <summary>
+	/// Data-URL encoded hero image for the merchant business.
+	/// </summary>
 	[JsonProperty("hero")]
 	public string? Hero { get; set; }
 
+	/// <summary>
+	/// A hex color value representing the primary branding color of this merchant (your brand color).
+	/// </summary>
 	[JsonProperty("primary_color")]
 	public string? PrimaryColor { get; set; }
 
+	/// <summary>
+	/// A hex color value representing the color of the text displayed on branding color of this merchant.
+	/// </summary>
 	[JsonProperty("primary_color_fg")]
 	public string? PrimaryColorFg { get; set; }
 
+	/// <summary>
+	/// A hex color value representing the secondary branding color of this merchant (accent color used for buttons).
+	/// </summary>
 	[JsonProperty("secondary_color")]
 	public string? SecondaryColor { get; set; }
 
+	/// <summary>
+	/// A hex color value representing the color of the text displayed on secondary branding color of this merchant.
+	/// </summary>
 	[JsonProperty("secondary_color_fg")]
 	public string? SecondaryColorFg { get; set; }
 
+	/// <summary>
+	/// A hex color value representing the preferred background color of this merchant.
+	/// </summary>
 	[JsonProperty("background_color")]
 	public string? BackgroundColor { get; set; }
 }

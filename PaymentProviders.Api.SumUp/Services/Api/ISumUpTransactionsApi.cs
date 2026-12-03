@@ -150,10 +150,6 @@ namespace PaymentProviders.Api.SumUp
 		/// Refunds an identified transaction either in full or partially.
 		/// </summary>
 		/// <param name="transactionId">Transaction id</param>
-		/// <param name="amount">
-		///     Amount to be refunded. Eligible amount can't exceed the amount of the transaction and varies based on country and currency.
-		///     If you do not specify a value, the system performs a full refund of the transaction.
-		/// </param>
 		[Post("/v0.1/me/refund/{transactionId}")]
 		Task<IApiResponse> RefundTransactionAsync(string transactionId, [Body] Dictionary<string, double> body, CancellationToken cancellationToken = default);
 	}

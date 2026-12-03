@@ -4,6 +4,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.Diagnostics;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// High-level transaction event details.
+	/// </summary>
 	[DebuggerDisplay("{Type} {Status} {Amount}")]
 	public class Event
 	{
@@ -19,6 +22,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 		[JsonProperty("deducted_amount")]
 		public double DeductedAmount { get; set; }
 
+		/// <summary>
+		/// Fee deducted from the merchant for the event, in major units.
+		/// </summary>
 		[JsonProperty("deducted_fee_amount")]
 		public double DeductedFeeAmount { get; set; }
 

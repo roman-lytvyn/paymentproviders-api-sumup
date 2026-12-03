@@ -4,6 +4,9 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
+/// <summary>
+/// A physical card reader device that can accept in-person payments.
+/// </summary>
 public class Reader
 {
 	/// <summary>

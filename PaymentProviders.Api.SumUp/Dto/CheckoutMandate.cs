@@ -3,6 +3,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.ComponentModel.DataAnnotations;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Mandate details used when a checkout should create a reusable card token for future recurring or merchant-initiated payments.
+	/// </summary>
 	public class CheckoutMandate
 	{
 		/// <summary>

@@ -5,6 +5,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.ComponentModel.DataAnnotations;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Core checkout resource returned by the Checkouts API. A checkout is created before payment processing and then updated as payment attempts, redirects, and resulting transactions are attached to it.
+	/// </summary>
 	public class Checkout
 	{
 		/// <summary>

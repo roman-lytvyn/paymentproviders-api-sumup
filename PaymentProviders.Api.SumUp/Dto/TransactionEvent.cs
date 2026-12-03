@@ -4,6 +4,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.Diagnostics;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// High-level transaction event details.
+	/// </summary>
 	[DebuggerDisplay("{EventType} {Status} {Amount}")]
 	public class TransactionEvent
 	{

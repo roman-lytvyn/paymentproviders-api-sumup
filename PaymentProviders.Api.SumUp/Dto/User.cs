@@ -3,6 +3,9 @@
 using System;
 using Newtonsoft.Json;
 
+/// <summary>
+/// Information about the user associated with the membership.
+/// </summary>
 public class User
 {
 	/// <summary>

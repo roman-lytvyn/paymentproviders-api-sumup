@@ -3,6 +3,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.ComponentModel.DataAnnotations;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Request body for attempting payment on an existing checkout. The required companion fields depend on the selected `payment_type`, for example card details, saved-card data, or payer information required by a specific payment method.
+	/// </summary>
 	public class CheckoutToProcess
 	{
 		/// <summary>

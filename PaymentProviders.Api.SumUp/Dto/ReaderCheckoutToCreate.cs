@@ -3,6 +3,9 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
+/// <summary>
+/// Payment details for a Reader Checkout.
+/// </summary>
 public class ReaderCheckoutToCreate
 {
 	/// <summary>
