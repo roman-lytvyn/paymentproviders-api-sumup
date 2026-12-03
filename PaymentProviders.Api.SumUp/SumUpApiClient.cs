@@ -12,13 +12,6 @@ namespace PaymentProviders.Api.SumUp
 	{
 		public SumUpApiClient(SumUpApiSettings settings, IApiLogger? logger = null, HttpMessageHandler? innerHandler = null)
 		{
-			if (settings.Proxy != null)
-			{
-				if (innerHandler != null)
-					throw new ArgumentException("Set the proxy on your own handler instead of the settings.", nameof(innerHandler));
-				innerHandler = new HttpClientHandler { Proxy = settings.Proxy };
-			}
-
 			var logHandler = logger != null ? new HttpLoggingHandler(logger, innerHandler) : innerHandler;
 			var authHandler = new BearerAuthHeaderHandler(settings.ApiToken, logHandler);
 			
