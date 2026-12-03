@@ -3,9 +3,13 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
+/// <summary>
+/// Optional affiliate metadata associated with the checkout's payment.
+/// Provide both `app_id` and `key` when including this object.
+/// </summary>
 public class AffiliateMetadata
 {
-	//// <summary>
+	/// <summary>
 	/// Application ID of the affiliate.
 	/// It is a unique identifier for the application and should be set by the integrator in the Affiliate Keys page.
 	/// Example: "com.example.app"

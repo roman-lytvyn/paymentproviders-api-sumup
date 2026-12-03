@@ -3,6 +3,9 @@
 using System;
 using Newtonsoft.Json;
 
+/// <summary>
+/// Pending invitation for membership.
+/// </summary>
 public class Invite
 {
 	/// <summary>

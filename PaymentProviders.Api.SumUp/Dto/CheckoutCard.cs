@@ -3,6 +3,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.ComponentModel.DataAnnotations;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// __Required when payment type is `card`.__ Details of the payment card.
+	/// </summary>
 	public class CheckoutCard
 	{
 		/// <summary>
@@ -60,7 +63,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		public string Type { get; set; } = null!;
 		
 		/// <summary>
-		/// Possible values: >= 5 characters and <= 5 characters
+		/// Possible values: &gt;= 5 characters and &lt;= 5 characters
 		/// Required five-digit ZIP code. Applicable only to merchant users in the USA.
 		/// </summary>
 		[JsonProperty("zip_code")]

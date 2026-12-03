@@ -4,6 +4,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.Diagnostics;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Transaction entry returned in history listing responses.
+	/// </summary>
 	[DebuggerDisplay("{Type} {ProductSummary} {Amount.ToString(\"0.00\")}{Currency} {Status}")]
 	public class TransactionHistory
 	{

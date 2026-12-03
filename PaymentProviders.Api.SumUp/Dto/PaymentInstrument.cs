@@ -3,6 +3,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Details of a saved payment instrument.
+	/// </summary>
 	public class PaymentInstrument
 	{
 		/// <summary>

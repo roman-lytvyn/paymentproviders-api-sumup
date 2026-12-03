@@ -2,6 +2,9 @@
 
 using Newtonsoft.Json;
 
+/// <summary>
+/// Allows you to update user data of managed users.
+/// </summary>
 public class MemberToUpdateUser
 {
 	/// <summary>

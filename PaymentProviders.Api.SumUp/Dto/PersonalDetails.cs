@@ -5,6 +5,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using Newtonsoft.Json;
 	using Newtonsoft.Json.Converters;
 
+	/// <summary>
+	/// Personal details for the customer.
+	/// </summary>
 	[DebuggerDisplay("{FirstName} {LastName}")]
 	public class PersonalDetails
 	{

@@ -2,6 +2,9 @@
 
 using Newtonsoft.Json;
 
+/// <summary>
+/// Information about the underlying physical device.
+/// </summary>
 public class ReaderDevice
 {
 	/// <summary>

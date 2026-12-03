@@ -2,6 +2,9 @@
 
 using Newtonsoft.Json;
 
+/// <summary>
+/// Classic identifiers of the user.
+/// </summary>
 public class Classic
 {
 	/// <summary>

@@ -20,12 +20,21 @@ public class ReaderCheckoutDetails
 	[JsonProperty("card_type")]
 	public string? CardType { get; set; }
 
+	/// <summary>
+	/// Unique identifier for the checkout
+	/// </summary>
 	[JsonProperty("checkout_id")]
 	public string CheckoutId { get; set; } = null!;
 
+	/// <summary>
+	/// Client transaction identifier associated with the checkout
+	/// </summary>
 	[JsonProperty("client_transaction_id")]
 	public string ClientTransactionId { get; set; } = null!;
 
+	/// <summary>
+	/// Checkout creation timestamp
+	/// </summary>
 	[JsonProperty("created_at")]
 	public DateTime CreatedAt { get; set; }
 
@@ -53,9 +62,15 @@ public class ReaderCheckoutDetails
 	[JsonProperty("payment_type")]
 	public string? PaymentType { get; set; }
 
+	/// <summary>
+	/// Reader firmware version
+	/// </summary>
 	[JsonProperty("reader_firmware_version")]
 	public string? ReaderFirmwareVersion { get; set; }
 
+	/// <summary>
+	/// Device serial number
+	/// </summary>
 	[JsonProperty("reader_serial_number")]
 	public string? ReaderSerialNumber { get; set; }
 
@@ -72,6 +87,9 @@ public class ReaderCheckoutDetails
 	[JsonProperty("total_amount")]
 	public ReaderAmount? TotalAmount { get; set; }
 
+	/// <summary>
+	/// Checkout last update timestamp
+	/// </summary>
 	[JsonProperty("updated_at")]
 	public DateTime UpdatedAt { get; set; }
 

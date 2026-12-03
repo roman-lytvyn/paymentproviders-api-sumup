@@ -3,6 +3,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 	using System.Diagnostics;
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Product details associated with a transaction.
+	/// </summary>
 	[DebuggerDisplay("{Name} {Quantity} {TotalWithVat}")]
 	public class Product
 	{
@@ -60,6 +63,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 		[JsonProperty("vat_rate")]
 		public double VatRate { get; set; }
 
+		/// <summary>
+		/// Product description.
+		/// </summary>
 		[JsonProperty("description")]
 		public string? Description { get; set; }
 	}

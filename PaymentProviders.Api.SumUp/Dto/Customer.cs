@@ -2,6 +2,9 @@ namespace PaymentProviders.Api.SumUp.Dto
 {
 	using Newtonsoft.Json;
 
+	/// <summary>
+	/// Saved payer details identified by the `customer_id` supplied by your integration. A customer can have saved payment instruments for subsequent payments.
+	/// </summary>
 	public class Customer
 	{
 		/// <summary>
