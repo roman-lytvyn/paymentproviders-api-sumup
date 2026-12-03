@@ -169,14 +169,14 @@ var sumUp = new SumUpApiClient(new SumUpApiSettings { ApiToken = apiKey }, new C
 
 ## Running the tests
 
-Unit tests need no SumUp account and run in the pipeline on every push:
+Unit tests need no SumUp account:
 
 ```shell
 dotnet test PaymentProviders.Api.SumUp.UnitTests
 ```
 
-Integration tests call a SumUp sandbox and run on every merge into `main`; the coverage badge counts both. They move
-money and create and delete data, so they are skipped unless the sandbox is configured:
+Integration tests call a SumUp sandbox. They move money and create and delete data, so they are skipped unless the
+sandbox is configured:
 
 | Variable | Meaning |
 |---|---|
