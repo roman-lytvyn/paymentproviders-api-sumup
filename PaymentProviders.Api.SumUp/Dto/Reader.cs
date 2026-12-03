@@ -26,7 +26,7 @@ public class Reader
 	/// Example: "rdr_3MSAFM23CK82VSTT4BN6RWSQ65"
 	/// </summary>
 	[JsonProperty("id")]
-	public ReaderDevice Id   { get; set; }
+	public string Id { get; set; } = null!;
 
 	/// <summary>
 	/// Set of user-defined key-value pairs attached to the object.

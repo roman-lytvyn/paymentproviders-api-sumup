@@ -95,3 +95,24 @@ var myCustomLogger = new MyCustomLogger();
 var sumUpApi = new SumUpApiClient(apiSettings, myCustomLogger);
 ```
  
+
+## Running the tests
+
+The offline tests need nothing and run in the pipeline:
+
+```
+dotnet test --filter "TestCategory=Offline"
+```
+
+The integration tests call the SumUp sandbox and are skipped when no credentials are set:
+
+| Variable | Meaning |
+|---|---|
+| `SUMUP_API_KEY` | API key of a SumUp sandbox merchant (or put it into `key.txt` next to the test binaries) |
+| `SUMUP_MERCHANT_CODE` | merchant code of that sandbox merchant |
+| `SUMUP_SANDBOX` | set to `true` to confirm the key is a sandbox key; tests that move money or create and delete data only run then |
+| `SUMUP_READER_PAIRING_CODE` | optional pairing code of a sandbox card reader, for the reader pairing test |
+
+```
+dotnet test --filter "TestCategory=Integration"
+```
