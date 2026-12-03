@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System;
+	using System.Collections.Generic;
 	using System.ComponentModel.DataAnnotations;
 	using System.Threading.Tasks;
 	using Dto;
@@ -36,12 +37,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: "d180031bfe9bac36c336e5746637810272546865e9c9586012f462a56f3fe9af"
 		/// </param>
 		[Post("/token")]
-		Task<IApiResponse<Token>> CreateTokenAsync(
-			[Required][AliasAs("client_id")] string clientId,
-			[Required][AliasAs("client_secret")] string clientSecret,
-			[Required][AliasAs("grant_type")] string grantType,
-			[AliasAs("code")] string code = null,
-			[AliasAs("refresh_token")] string refreshToken = null);
+		Task<IApiResponse<Token>> CreateTokenAsync([Body(BodySerializationMethod.UrlEncoded)] Dictionary<string, string> form);
 		
 		/// <summary>
 		/// Authorize the user and obtain an authorization code.
@@ -321,7 +317,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="password">Password</param>
 		[Post("/v0.1/me/accounts")]
 		[Obsolete("Deprecated")]
-		Task<IApiResponse<SubAccount>> CreateSubAccountAsync(string username, string password);
+		Task<IApiResponse<SubAccount>> CreateSubAccountAsync([Body] SubAccountCredentials credentials);
 		
 		/// <summary>
 		/// Deactivate a subaccount
@@ -339,7 +335,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="operatorCode">Operator code</param>
 		[Obsolete("Deprecated")]
 		[Put("/v0.1/me/accounts/{operatorCode}")]
-		Task<IApiResponse<SubAccount>> UpdateSubAccountAsync([Required]string operatorCode, string username, string password);
+		Task<IApiResponse<SubAccount>> UpdateSubAccountAsync([Required]string operatorCode, [Body] SubAccountCredentials credentials);
 
 		/// <summary>
 		/// Returns paginated list of API keys.
