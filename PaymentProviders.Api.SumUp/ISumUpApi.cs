@@ -255,7 +255,7 @@ namespace PaymentProviders.Api.SumUp
 		///     If you do not specify a value, the system performs a full refund of the transaction.
 		/// </param>
 		[Post("/v0.1/me/refund/{transactionId}")]
-		Task<IApiResponse> RefundTransactionAsync(string transactionId, double amount);
+		Task<IApiResponse> RefundTransactionAsync(string transactionId, [Body] Dictionary<string, double> body);
 		
 		/// <summary>
 		/// Retrieves receipt specific data for a transaction.

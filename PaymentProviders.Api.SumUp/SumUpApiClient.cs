@@ -169,7 +169,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <inheritdoc />
 		[Obsolete("The /v0.1/me/refund endpoint is replaced by a merchant-scoped one. Use RefundPaymentAsync instead.")]
 		public async Task<SumUpApiResponse> RefundTransactionAsync(string transactionId, double amount)
-			=> await ToSumUpResponseAsync(await _api.RefundTransactionAsync(transactionId, amount));
+			=> await ToSumUpResponseAsync(await _api.RefundTransactionAsync(transactionId, new Dictionary<string, double> { ["amount"] = amount }));
 
 		/// <inheritdoc />
 		[Obsolete("Not part of the current SumUp API description. Use ListTransactionsHistoryAsync instead.")]
