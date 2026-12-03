@@ -1,4 +1,4 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
@@ -8,7 +8,6 @@ public class PaymentInstrumentTests : TestsBase
 	[Test]
 	public async Task PaymentInstrument_CanBeCreatedListedAndDeactivated()
 	{
-		RequireSandbox();
 		var customerId = $"sandbox-{Guid.NewGuid():N}";
 		var created = await Api.CreateCustomerAsync(new Customer { CustomerId = customerId });
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));

@@ -1,10 +1,9 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
 /// <summary>Offline tests: the requests the client sends for checkout and payment-method operations.</summary>
-[Category("Offline")]
-public class CheckoutOfflineTests
+public class CheckoutTests
 {
 	[Test]
 	public async Task ListCheckouts_SendsTheReference()

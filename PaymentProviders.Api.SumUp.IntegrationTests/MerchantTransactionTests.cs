@@ -1,5 +1,5 @@
 #pragma warning disable CS0618 // The deprecated operations are still part of the client and are tested too.
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
@@ -120,7 +120,6 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task RefundPayment_RefundsAPaidCheckout()
 	{
-		RequireSandbox();
 		var transactionId = await PayCheckoutAsync();
 
 		var refund = await Api.RefundPaymentAsync(MerchantCode, transactionId);
@@ -130,7 +129,6 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task PartialRefundPayment_RefundsPartOfAPaidCheckout()
 	{
-		RequireSandbox();
 		var transactionId = await PayCheckoutAsync(amount: 3);
 
 		var refund = await Api.RefundPaymentAsync(MerchantCode, transactionId, new RefundRequest { Amount = 100 });
@@ -140,7 +138,6 @@ public class MerchantTransactionTests : TestsBase
 	[Test]
 	public async Task RefundTransaction_RefundsAPaidCheckoutThroughTheLegacyRoute()
 	{
-		RequireSandbox();
 		var transactionId = await PayCheckoutAsync(amount: 2);
 
 		var refund = await Api.RefundTransactionAsync(transactionId, 1);

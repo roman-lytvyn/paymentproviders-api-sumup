@@ -1,5 +1,6 @@
 stages:
   - build
+  - report
   - deploy
 
 variables:
@@ -8,7 +9,8 @@ variables:
   NUGET_PACKAGES: $CI_PROJECT_DIR/.nuget/packages
   GIT_DEPTH: 1
   PROJECT: PaymentProviders.Api.SumUp/PaymentProviders.Api.SumUp.csproj
-  TEST_PROJECT: PaymentProviders.Api.SumUp.Tests/PaymentProviders.Api.SumUp.Tests.csproj
+  UNIT_TESTS: PaymentProviders.Api.SumUp.UnitTests/PaymentProviders.Api.SumUp.UnitTests.csproj
+  INTEGRATION_TESTS: PaymentProviders.Api.SumUp.IntegrationTests/PaymentProviders.Api.SumUp.IntegrationTests.csproj
 
 default:
   image: mcr.microsoft.com/dotnet/sdk:10.0
@@ -59,10 +61,13 @@ build:
     paths:
       - nupkgs/*.nupkg
 
-# Runs the offline tests (those that need no SumUp token) and reports code
-# coverage, which GitLab shows on merge requests and in the coverage badge.
+# ── Tests ────────────────────────────────────────────────────────────────────
+# Unit tests need no SumUp account and run on every push and merge request.
+# Integration tests call the SumUp sandbox and run on main, i.e. on every merge.
+# The coverage job merges whatever ran into the one figure GitLab shows on
+# merge requests and in the coverage badge.
 
-test:
+unit-tests:
   stage: build
   rules:
     - if: $CI_PIPELINE_SOURCE == "trigger" && $RELEASE_DEPLOY == "true"
@@ -70,15 +75,47 @@ test:
     - if: $CI_COMMIT_BRANCH
   <<: *dotnet-cache
   script:
-    - dotnet restore "$TEST_PROJECT"
-    - dotnet test "$TEST_PROJECT" --configuration Release --no-restore --filter "TestCategory=Offline" --collect:"XPlat Code Coverage" --results-directory TestResults
+    - dotnet test "$UNIT_TESTS" --configuration Release --collect:"XPlat Code Coverage" --results-directory TestResults/unit
+  artifacts:
+    paths:
+      - TestResults/
+
+integration-tests:
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  # The tests share one sandbox account, so pipelines take turns.
+  resource_group: sumup-sandbox
+  <<: *dotnet-cache
+  script:
+    - |
+      # Without credentials every test would be skipped and the job would still pass.
+      if [ -z "$SUMUP_API_KEY" ] || [ -z "$SUMUP_MERCHANT_CODE" ] || [ "$SUMUP_SANDBOX" != "true" ]; then
+        echo "Set the SUMUP_API_KEY, SUMUP_MERCHANT_CODE and SUMUP_SANDBOX CI/CD variables"
+        exit 1
+      fi
+    - dotnet test "$INTEGRATION_TESTS" --configuration Release --logger "console;verbosity=normal" --collect:"XPlat Code Coverage" --results-directory TestResults/integration
+  artifacts:
+    paths:
+      - TestResults/
+
+coverage:
+  stage: report
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $RELEASE_DEPLOY == "true"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+  needs:
+    - unit-tests
+    - job: integration-tests
+      optional: true
+  script:
     - dotnet tool install --global dotnet-reportgenerator-globaltool
     - export PATH="$PATH:$HOME/.dotnet/tools"
     - reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetdir:coverage -reporttypes:"TextSummary;Cobertura"
     - cat coverage/Summary.txt
   coverage: '/Line coverage: \d+(?:\.\d+)?%/'
   artifacts:
-    when: always
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -124,7 +161,7 @@ publish:
     - if: $CI_PIPELINE_SOURCE == "trigger" && $RELEASE_DEPLOY == "true"
   needs:
     - release-version
-    - test
+    - unit-tests
   variables:
     GIT_DEPTH: 0
   environment:

@@ -1,4 +1,4 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using System.Net;
 using Dto;

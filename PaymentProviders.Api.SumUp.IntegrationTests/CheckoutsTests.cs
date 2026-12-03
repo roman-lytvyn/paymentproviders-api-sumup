@@ -1,4 +1,4 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using System.Net;
 using Dto;
@@ -14,7 +14,7 @@ public class CheckoutsTests : TestsBase
 			Amount = 1.89,
 			Currency = "GBP",
 			CheckoutReference = Guid.NewGuid().ToString(),
-			MerchantCode = SandboxConfig.MerchantCode ?? "MXXXXXXX"
+			MerchantCode = SandboxConfig.MerchantCode!
 		});
 		
 		Assert.That(checkout.IsSuccessStatusCode, Is.False);
@@ -115,7 +115,6 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_process_checkout_Then_return_ok_response_with_updated_checkout_details()
 	{
-		RequireSandbox();
 		var api = SumUpApiClient.Create(ApiKey);
 		var checkout = CreateCheckout();
 		var checkoutResponse = await api.CreateCheckoutAsync(checkout);
@@ -150,7 +149,7 @@ public class CheckoutsTests : TestsBase
 			Amount = 1.89,
 			Currency = "GBP",
 			CheckoutReference = Guid.NewGuid().ToString(),
-			MerchantCode = SandboxConfig.MerchantCode ?? "MXXXXXXX"
+			MerchantCode = SandboxConfig.MerchantCode!
 		};
 		return checkout;
 	}

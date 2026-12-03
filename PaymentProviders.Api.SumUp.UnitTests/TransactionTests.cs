@@ -1,11 +1,10 @@
 #pragma warning disable CS0618 // The deprecated operations are still part of the client and are tested too.
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
 /// <summary>Offline tests: the requests the client sends for transaction, receipt, refund, payout and sale operations.</summary>
-[Category("Offline")]
-public class TransactionOfflineTests
+public class TransactionTests
 {
 	private static readonly DateTime Start = new(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 	private static readonly DateTime End = new(2024, 1, 31, 0, 0, 0, DateTimeKind.Utc);

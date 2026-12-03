@@ -1,11 +1,10 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using System.Net;
 using Dto;
 
 /// <summary>How the client builds requests and reads error answers, checked without calling SumUp.</summary>
-[Category("Offline")]
-public class ClientBehaviourOfflineTests
+public class ClientBehaviourTests
 {
 	[Test]
 	public async Task EveryRequest_CarriesAUserAgent()

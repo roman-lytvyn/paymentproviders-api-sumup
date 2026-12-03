@@ -1,11 +1,10 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
 using PaymentProviders.Api.SumUp.Dto;
 
-[Category("Offline")]
 public class EventTests
 {
 	private const string Secret = "whsec_test";

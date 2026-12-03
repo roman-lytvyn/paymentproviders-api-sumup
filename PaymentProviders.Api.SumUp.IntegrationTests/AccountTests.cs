@@ -1,4 +1,4 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
 
@@ -67,7 +67,6 @@ public class AccountTests : TestsBase
 	[Test]
 	public async Task SubAccount_CanBeCreatedUpdatedAndDeactivated()
 	{
-		RequireSandbox();
 		var username = $"sandbox-operator-{Guid.NewGuid():N}@example.com";
 
 		var created = await Api.CreateSubAccountAsync(username, "Sandbox-pass-1!");
@@ -137,8 +136,6 @@ public class AccountTests : TestsBase
 	[Test]
 	public async Task Role_CanBeCreatedReadUpdatedAndDeleted()
 	{
-		RequireSandbox();
-
 		var created = await Api.CreateRoleAsync(MerchantCode, new RoleToCreate
 		{
 			Name = $"sandbox-role-{Guid.NewGuid():N}"[..24],
@@ -168,7 +165,6 @@ public class AccountTests : TestsBase
 	[Test]
 	public async Task CreateMerchantToken_ReturnsAToken()
 	{
-		RequireSandbox();
 		var result = await Api.CreateMerchantTokenAsync(MerchantCode, new MerchantTokenRequest { Actions = ["checkout"] });
 		Assert.That(result.IsSuccessStatusCode, Is.True);
 		Assert.That(result.Content?.AccessToken, Is.Not.Empty);

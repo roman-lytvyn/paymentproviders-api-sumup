@@ -1,12 +1,11 @@
 #pragma warning disable CS0618 // The deprecated operations are still part of the client and are tested too.
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.UnitTests;
 
 using System.Text;
 using PaymentProviders.Api.SumUp.Dto;
 
 /// <summary>Offline tests: the requests the client sends for API key, collection, file and member operations.</summary>
-[Category("Offline")]
-public class MerchantAdminOfflineTests
+public class MerchantAdminTests
 {
 	private static readonly HttpMethod Patch = new("PATCH");
 

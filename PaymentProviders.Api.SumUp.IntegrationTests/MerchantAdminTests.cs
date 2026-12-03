@@ -1,5 +1,5 @@
 #pragma warning disable CS0618 // The deprecated operations are still part of the client and are tested too.
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using System.Text;
 using PaymentProviders.Api.SumUp.Dto;
@@ -19,7 +19,6 @@ public class MerchantAdminTests : TestsBase
 	[Test]
 	public async Task ApiKey_CanBeCreatedReadUpdatedAndRevoked()
 	{
-		RequireSandbox();
 		var created = await Api.CreateApiKeysAsync(MerchantCode, new ApiKeyToCreate { Name = $"sandbox-{Guid.NewGuid():N}"[..20], Scopes = ["payments"] });
 		SkipIfAccountDoesNotAllow(created, System.Net.HttpStatusCode.Forbidden, "The API key has no access to API key management.");
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
@@ -51,7 +50,6 @@ public class MerchantAdminTests : TestsBase
 	[Test]
 	public async Task UpdateCollection_ReturnsAnAnswerFromTheApi()
 	{
-		RequireSandbox();
 		var result = await Api.UpdateCollectionAsync(MerchantCode, "does-not-exist", new Collection { Status = "active" });
 		Assert.That((int)result.StatusCode, Is.LessThan(500));
 	}
@@ -59,7 +57,6 @@ public class MerchantAdminTests : TestsBase
 	[Test]
 	public async Task UploadFile_ReturnsAnAnswerFromTheApi()
 	{
-		RequireSandbox();
 		using var file = new MemoryStream(Encoding.UTF8.GetBytes("sandbox file"));
 		var result = await Api.UploadFileAsync(MerchantCode, file, "sandbox.txt", "text/plain");
 		Assert.That((int)result.StatusCode, Is.LessThan(500));
@@ -90,7 +87,6 @@ public class MerchantAdminTests : TestsBase
 	[Test]
 	public async Task Member_CanBeAddedUpdatedAndDeleted()
 	{
-		RequireSandbox();
 		var email = $"sandbox-member-{Guid.NewGuid():N}@example.com";
 		var added = await Api.AddMemberToMerchantAsync(MerchantCode, new MemberToCreate { Email = email, Roles = ["role_employee"] });
 		SkipIfAccountDoesNotAllow(added, System.Net.HttpStatusCode.Forbidden, "The account may not add members.");

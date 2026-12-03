@@ -1,4 +1,4 @@
-namespace PaymentProviders.Api.SumUp.Tests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 /// <summary>
 /// Settings of the SumUp sandbox account the integration tests run against. The values come from environment
@@ -6,8 +6,8 @@ namespace PaymentProviders.Api.SumUp.Tests;
 /// <list type="bullet">
 /// <item><c>SUMUP_API_KEY</c> - API key (or access token) of the sandbox merchant.</item>
 /// <item><c>SUMUP_MERCHANT_CODE</c> - merchant code of the sandbox merchant.</item>
-/// <item><c>SUMUP_SANDBOX=true</c> - confirms that the key belongs to a sandbox account; operations that move money
-/// or delete data run only with this confirmation.</item>
+/// <item><c>SUMUP_SANDBOX=true</c> - confirms that the key belongs to a sandbox account; the tests run only with this
+/// confirmation.</item>
 /// </list>
 /// </summary>
 public static class SandboxConfig
