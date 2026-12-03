@@ -119,16 +119,18 @@ using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
 var checkout = await sumUp.Checkouts.GetAsync(checkoutId, timeout.Token);
 ```
 
-The request timeout is a setting. The third argument of the constructor takes your own
-`HttpMessageHandler`, for example for a proxy:
+The request timeout and a proxy are settings:
 
 ```csharp
 var sumUp = new SumUpApiClient(new SumUpApiSettings
 {
     ApiToken = apiKey,
-    Timeout = TimeSpan.FromSeconds(30)
-}, innerHandler: new HttpClientHandler { Proxy = proxy });
+    Timeout = TimeSpan.FromSeconds(30),
+    Proxy = new WebProxy("http://proxy.example.com:8080")
+});
 ```
+
+For anything else about HTTP, the third argument of the constructor takes your own `HttpMessageHandler`.
 
 ## Resources
 
