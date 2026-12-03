@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -32,11 +33,11 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="codeVerifier">PKCE code verifier matching the challenge of the authorization address.</param>
 		Task<SumUpApiResponse<Token>> CreateTokenAsync([Required] string clientId, [Required] string clientSecret,
 			[Required] string grantType, string? code = null, string? refreshToken = null, string? redirectUri = null,
-			string? codeVerifier = null);
+			string? codeVerifier = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Creates a short-lived merchant token for the given actions.
 		/// </summary>
-		Task<SumUpApiResponse<Token>> CreateMerchantTokenAsync([Required] string merchantCode, MerchantTokenRequest request);
+		Task<SumUpApiResponse<Token>> CreateMerchantTokenAsync([Required] string merchantCode, MerchantTokenRequest request, CancellationToken cancellationToken = default);
 	}
 }

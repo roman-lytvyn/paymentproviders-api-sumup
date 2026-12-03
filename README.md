@@ -109,6 +109,28 @@ if (!response.IsSuccessStatusCode)
 }
 ```
 
+## Cancellation and client settings
+
+Every call takes an optional `CancellationToken`:
+
+```csharp
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var checkout = await sumUp.Checkouts.GetAsync(checkoutId, timeout.Token);
+```
+
+The API address and the request timeout are settings. The third argument of the constructor takes your own
+`HttpMessageHandler`, for example for a proxy:
+
+```csharp
+var sumUp = new SumUpApiClient(new SumUpApiSettings
+{
+    ApiToken = apiKey,
+    Timeout = TimeSpan.FromSeconds(30),
+    BaseAddress = new Uri("https://api.sumup.com") // the default
+}, innerHandler: new HttpClientHandler { Proxy = proxy });
+```
+
 ## Resources
 
 Depend on, or mock, only the part you use: `sumUp.Checkouts` is an `ICheckoutsService`, and so on.

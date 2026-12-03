@@ -3,6 +3,7 @@ namespace PaymentProviders.Api.SumUp
 	using System;
 	using System.Collections.Generic;
 	using System.Linq;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -30,14 +31,14 @@ namespace PaymentProviders.Api.SumUp
 				query.Add(("code_challenge_method", "S256"));
 			}
 
-			return new Uri(_transport.BaseAddress, "authorize?") +
+			return _transport.BaseAddress.AbsoluteUri.TrimEnd('/') + "/authorize?" +
 				string.Join("&", query.Select(p => $"{p.Name}={Uri.EscapeDataString(p.Value)}"));
 		}
 
 		/// <inheritdoc />
 		public Task<SumUpApiResponse<Token>> CreateTokenAsync(string clientId, string clientSecret,
 			string grantType, string? code = null, string? refreshToken = null, string? redirectUri = null,
-			string? codeVerifier = null)
+			string? codeVerifier = null, CancellationToken cancellationToken = default)
 		{
 			var form = new Dictionary<string, string>
 			{
@@ -53,11 +54,11 @@ namespace PaymentProviders.Api.SumUp
 				form["redirect_uri"] = redirectUri;
 			if (codeVerifier != null)
 				form["code_verifier"] = codeVerifier;
-			return _transport.SendAsync(_transport.Api.CreateTokenAsync(form));
+			return _transport.SendAsync(_transport.Api.CreateTokenAsync(form, cancellationToken));
 		}
 
 		/// <inheritdoc />
-		public Task<SumUpApiResponse<Token>> CreateMerchantTokenAsync(string merchantCode, MerchantTokenRequest request)
-			=> _transport.SendAsync(_transport.Api.CreateMerchantTokenAsync(merchantCode, request));
+		public Task<SumUpApiResponse<Token>> CreateMerchantTokenAsync(string merchantCode, MerchantTokenRequest request, CancellationToken cancellationToken = default)
+			=> _transport.SendAsync(_transport.Api.CreateMerchantTokenAsync(merchantCode, request, cancellationToken));
 	}
 }

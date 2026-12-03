@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.IO;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -19,6 +20,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="contentType"></param>
 		[Obsolete("Not part of the current SumUp API description.")]
 		Task<SumUpApiResponse> UploadAsync(string merchantCode, Stream file, string fileName,
-			string? contentType = null);
+			string? contentType = null, CancellationToken cancellationToken = default);
 	}
 }

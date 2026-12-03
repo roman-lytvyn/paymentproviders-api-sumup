@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -21,7 +22,7 @@ namespace PaymentProviders.Api.SumUp
 		Task<IApiResponse<Payout[]>> ListMerchantPayoutsAsync([Required] string merchantCode,
 			[AliasAs("start_date")][Query(Format = "yyyy-MM-dd")] DateTime startDate,
 			[AliasAs("end_date")][Query(Format = "yyyy-MM-dd")] DateTime endDate,
-			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists ordered payouts for the merchant account.
@@ -36,6 +37,6 @@ namespace PaymentProviders.Api.SumUp
 		Task<IApiResponse<Payout[]>> ListPayoutsAsync(
 			[AliasAs("start_date")] [Query(Format = "yyyy-MM-dd")] [Required] DateTime startDate,
 			[AliasAs("end_date")] [Query(Format = "yyyy-MM-dd")] [Required] DateTime endDate,
-			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null, CancellationToken cancellationToken = default);
 	}
 }

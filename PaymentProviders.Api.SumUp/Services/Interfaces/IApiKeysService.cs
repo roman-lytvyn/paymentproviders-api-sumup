@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -17,7 +18,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="offset"></param>
 		/// <param name="limit"></param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse<ApiKeys>> ListAsync([Required]string merchantCode, int offset, int limit);
+		Task<SumUpApiResponse<ApiKeys>> ListAsync([Required]string merchantCode, int offset, int limit, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Creates a new API key for the user.
@@ -27,7 +28,7 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		/// <param name="apiKey"></param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse<ApiKey>> CreateAsync([Required]string merchantCode, ApiKeyToCreate apiKey);
+		Task<SumUpApiResponse<ApiKey>> CreateAsync([Required]string merchantCode, ApiKeyToCreate apiKey, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Gets an API key.
@@ -39,7 +40,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: sup_pk_1tpmgSzNUHMkxZD1Kz2hdQorZAav6AcZ9
 		/// </param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse<ApiKey>> GetAsync([Required]string merchantCode, [Required]string keyId);
+		Task<SumUpApiResponse<ApiKey>> GetAsync([Required]string merchantCode, [Required]string keyId, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Updates an API key.
@@ -52,7 +53,7 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		/// <param name="apiKey"></param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse> UpdateAsync([Required]string merchantCode, [Required]string keyId, ApiKey apiKey);
+		Task<SumUpApiResponse> UpdateAsync([Required]string merchantCode, [Required]string keyId, ApiKey apiKey, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Revokes an API key.
@@ -64,6 +65,6 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: sup_pk_1tpmgSzNUHMkxZD1Kz2hdQorZAav6AcZ9
 		/// </param>
 		[Obsolete("Not part of the current SumUp API description.")]
-		Task<SumUpApiResponse> RevokeAsync([Required]string merchantCode, [Required]string keyId);
+		Task<SumUpApiResponse> RevokeAsync([Required]string merchantCode, [Required]string keyId, CancellationToken cancellationToken = default);
 	}
 }

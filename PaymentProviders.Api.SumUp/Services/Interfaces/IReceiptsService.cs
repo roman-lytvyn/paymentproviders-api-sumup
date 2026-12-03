@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -16,6 +17,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="transactionEventId">Includes a specific transaction event, such as a refund, on the receipt.</param>
 		Task<SumUpApiResponse<Receipt>> GetAsync([Required] string transactionId,
 			[Required] string merchantCode,
-			long? transactionEventId = null);
+			long? transactionEventId = null, CancellationToken cancellationToken = default);
 	}
 }

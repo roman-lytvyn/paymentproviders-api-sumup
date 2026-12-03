@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -20,7 +21,7 @@ namespace PaymentProviders.Api.SumUp
 		Task<SumUpApiResponse<Payout[]>> ListAsync([Required] string merchantCode,
 			DateTime startDate,
 			DateTime endDate,
-			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists ordered payouts for the merchant account.
@@ -32,6 +33,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="order">Possible values: [desc, asc]</param>
 		[Obsolete("The /v0.1/me/financials/payouts endpoint is replaced by a merchant-scoped one. Use client.Payouts.ListAsync instead.")]
 		Task<SumUpApiResponse<Payout[]>> ListLegacyAsync([Required] DateTime startDate, [Required] DateTime endDate,
-			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null, CancellationToken cancellationToken = default);
 	}
 }

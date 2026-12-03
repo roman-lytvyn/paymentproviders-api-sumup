@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -14,7 +15,7 @@ namespace PaymentProviders.Api.SumUp
 		/// Example: MC0X0ABC
 		/// </param>
 		[Get("/v0.1/merchants/{merchantCode}/collections")]
-		Task<IApiResponse<dynamic>> ListCollectionsAsync([Required] string merchantCode);
+		Task<IApiResponse<dynamic>> ListCollectionsAsync([Required] string merchantCode, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Updates a Collection.
@@ -27,6 +28,6 @@ namespace PaymentProviders.Api.SumUp
 		/// </param>
 		/// <param name="collection"></param>
 		[Patch("/v0.1/merchants/{merchantCode}/collections/{id}")]
-		Task<IApiResponse> UpdateCollectionAsync([Required] string merchantCode, [Required] string id, Collection collection);
+		Task<IApiResponse> UpdateCollectionAsync([Required] string merchantCode, [Required] string id, Collection collection, CancellationToken cancellationToken = default);
 	}
 }

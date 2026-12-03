@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -13,7 +14,7 @@ namespace PaymentProviders.Api.SumUp
 		/// </summary>
 		[Obsolete("Deprecated")]
 		[Get("/v0.1/me/accounts")]
-		Task<IApiResponse<SubAccount[]>> ListSubAccountsAsync();
+		Task<IApiResponse<SubAccount[]>> ListSubAccountsAsync(CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Create a subaccount
@@ -22,7 +23,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="password">Password</param>
 		[Post("/v0.1/me/accounts")]
 		[Obsolete("Deprecated")]
-		Task<IApiResponse<SubAccount>> CreateSubAccountAsync([Body] SubAccountCredentials credentials);
+		Task<IApiResponse<SubAccount>> CreateSubAccountAsync([Body] SubAccountCredentials credentials, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Update a subaccount
@@ -32,7 +33,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="operatorCode">Operator code</param>
 		[Obsolete("Deprecated")]
 		[Put("/v0.1/me/accounts/{operatorCode}")]
-		Task<IApiResponse<SubAccount>> UpdateSubAccountAsync([Required]string operatorCode, [Body] SubAccountCredentials credentials);
+		Task<IApiResponse<SubAccount>> UpdateSubAccountAsync([Required]string operatorCode, [Body] SubAccountCredentials credentials, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Deactivate a subaccount
@@ -40,6 +41,6 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="operatorCode">Operator code</param>
 		[Obsolete("Deprecated")]
 		[Delete("/v0.1/me/accounts/{operatorCode}")]
-		Task<IApiResponse<SubAccount>> DeactivateSubAccountAsync([Required]string operatorCode);
+		Task<IApiResponse<SubAccount>> DeactivateSubAccountAsync([Required]string operatorCode, CancellationToken cancellationToken = default);
 	}
 }

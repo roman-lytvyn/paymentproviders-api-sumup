@@ -2,6 +2,7 @@ namespace PaymentProviders.Api.SumUp
 {
 	using System;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -21,7 +22,7 @@ namespace PaymentProviders.Api.SumUp
 			string? id = null,
 			string? transactionCode = null,
 			string? foreignTransactionId = null,
-			string? clientTransactionId = null);
+			string? clientTransactionId = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists the transaction history of the merchant, with optional filters.
@@ -54,7 +55,7 @@ namespace PaymentProviders.Api.SumUp
 			DateTime? newestTime = null,
 			string? newestRef = null,
 			DateTime? oldestTime = null,
-			string? oldestRef = null);
+			string? oldestRef = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Refunds a transaction identified by its SumUp transaction ID, in full or partially.
@@ -62,7 +63,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="merchantCode">The SumUp merchant code.</param>
 		/// <param name="transactionId">Unique identifier of the transaction.</param>
 		/// <param name="request">Optional amount for a partial refund. Pass null for a full refund.</param>
-		Task<SumUpApiResponse> RefundAsync([Required] string merchantCode, [Required] string transactionId, RefundRequest? request = null);
+		Task<SumUpApiResponse> RefundAsync([Required] string merchantCode, [Required] string transactionId, RefundRequest? request = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Retrieves the full details of an identified transaction.
@@ -76,7 +77,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="clientTransactionId"></param>
 		[Obsolete("The /v0.1/me/transactions endpoint is replaced by a merchant-scoped one. Use client.Transactions.GetAsync instead.")]
 		Task<SumUpApiResponse<Transaction>> GetLegacyAsync(string? id = null, string? internalId = null,
-			string? transactionCode = null, string? foreignTransactionId = null, string? clientTransactionId = null);
+			string? transactionCode = null, string? foreignTransactionId = null, string? clientTransactionId = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists detailed history of all transactions associated with the merchant account.
@@ -111,7 +112,7 @@ namespace PaymentProviders.Api.SumUp
 			int? limit = null, string[]? users = null, string[]? statuses = null, string[]? types = null,
 			string? transactionCode = null, string[]? paymentTypes = null, DateTime? changesSince = null,
 			DateTime? newestTime = null, string? newestRef = null, DateTime? oldestTime = null,
-			string? oldestRef = null);
+			string? oldestRef = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists a less detailed history of all transactions associated with the merchant account.
@@ -123,7 +124,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="order">Possible values: [desc, asc]</param>
 		[Obsolete("Not part of the current SumUp API description. Use client.Transactions.ListAsync instead.")]
 		Task<SumUpApiResponse<FinancialTransaction[]>> ListFinancialAsync([Required] DateTime startDate,
-			[Required] DateTime endDate, ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+			[Required] DateTime endDate, ExportFormat? format = null, int? limit = null, SortOrder? order = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Refunds an identified transaction either in full or partially.
@@ -134,6 +135,6 @@ namespace PaymentProviders.Api.SumUp
 		///     If you do not specify a value, the system performs a full refund of the transaction.
 		/// </param>
 		[Obsolete("The /v0.1/me/refund endpoint is replaced by a merchant-scoped one. Use client.Transactions.RefundAsync instead.")]
-		Task<SumUpApiResponse> RefundLegacyAsync(string transactionId, double amount);
+		Task<SumUpApiResponse> RefundLegacyAsync(string transactionId, double amount, CancellationToken cancellationToken = default);
 	}
 }

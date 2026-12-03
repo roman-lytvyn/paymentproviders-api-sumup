@@ -1,5 +1,6 @@
 namespace PaymentProviders.Api.SumUp
 {
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 
@@ -11,15 +12,15 @@ namespace PaymentProviders.Api.SumUp
 		internal SalesService(SumUpTransport transport) => _transport = transport;
 
 		/// <inheritdoc />
-		public Task<SumUpApiResponse<SalePage>> ListAsync(string merchantCode, string? paginationToken = null, int? paginationLimit = null)
-			=> _transport.SendAsync(_transport.Api.ListSalesAsync(merchantCode, paginationToken, paginationLimit));
+		public Task<SumUpApiResponse<SalePage>> ListAsync(string merchantCode, string? paginationToken = null, int? paginationLimit = null, CancellationToken cancellationToken = default)
+			=> _transport.SendAsync(_transport.Api.ListSalesAsync(merchantCode, paginationToken, paginationLimit, cancellationToken));
 
 		/// <inheritdoc />
-		public Task<SumUpApiResponse<Sale>> GetAsync(string merchantCode, string saleId)
-			=> _transport.SendAsync(_transport.Api.GetSaleAsync(merchantCode, saleId));
+		public Task<SumUpApiResponse<Sale>> GetAsync(string merchantCode, string saleId, CancellationToken cancellationToken = default)
+			=> _transport.SendAsync(_transport.Api.GetSaleAsync(merchantCode, saleId, cancellationToken));
 
 		/// <inheritdoc />
-		public Task<SumUpApiResponse<SaleSearchResponse>> SearchAsync(string merchantCode, SaleSearchRequest request)
-			=> _transport.SendAsync(_transport.Api.SearchSalesAsync(merchantCode, request));
+		public Task<SumUpApiResponse<SaleSearchResponse>> SearchAsync(string merchantCode, SaleSearchRequest request, CancellationToken cancellationToken = default)
+			=> _transport.SendAsync(_transport.Api.SearchSalesAsync(merchantCode, request, cancellationToken));
 	}
 }

@@ -3,6 +3,7 @@ namespace PaymentProviders.Api.SumUp
 	using System;
 	using System.Collections.Generic;
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -23,7 +24,7 @@ namespace PaymentProviders.Api.SumUp
 			string? id = null,
 			[AliasAs("transaction_code")] string? transactionCode = null,
 			[AliasAs("foreign_transaction_id")] string? foreignTransactionId = null,
-			[AliasAs("client_transaction_id")] string? clientTransactionId = null);
+			[AliasAs("client_transaction_id")] string? clientTransactionId = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists the transaction history of the merchant, with optional filters.
@@ -57,7 +58,7 @@ namespace PaymentProviders.Api.SumUp
 			[AliasAs("newest_time")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? newestTime = null,
 			[AliasAs("newest_ref")] string? newestRef = null,
 			[AliasAs("oldest_time")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? oldestTime = null,
-			[AliasAs("oldest_ref")] string? oldestRef = null);
+			[AliasAs("oldest_ref")] string? oldestRef = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Refunds a transaction identified by its SumUp transaction ID, in full or partially.
@@ -66,7 +67,7 @@ namespace PaymentProviders.Api.SumUp
 		/// <param name="transactionId">Unique identifier of the transaction.</param>
 		/// <param name="request">Optional amount for a partial refund. Pass null for a full refund.</param>
 		[Post("/v1.0/merchants/{merchantCode}/payments/{transactionId}/refunds")]
-		Task<IApiResponse> RefundPaymentAsync([Required] string merchantCode, [Required] string transactionId, [Body] RefundRequest? request = null);
+		Task<IApiResponse> RefundPaymentAsync([Required] string merchantCode, [Required] string transactionId, [Body] RefundRequest? request = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Retrieves the full details of an identified transaction.
@@ -84,7 +85,7 @@ namespace PaymentProviders.Api.SumUp
 			[AliasAs("internal_id")] string? internalId = null,
 			[AliasAs("transaction_code")] string? transactionCode = null,
 			[AliasAs("foreign_transaction_id")] string? foreignTransactionId = null,
-			[AliasAs("client_transaction_id")] string? clientTransactionId = null);
+			[AliasAs("client_transaction_id")] string? clientTransactionId = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists detailed history of all transactions associated with the merchant account.
@@ -128,7 +129,7 @@ namespace PaymentProviders.Api.SumUp
 			[AliasAs("newest_time")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? newestTime = null,
 			[AliasAs("newest_ref")] string? newestRef = null,
 			[AliasAs("oldest_time")][Query(Format = "yyyy-MM-ddTHH:mm:ss")] DateTime? oldestTime = null,
-			[AliasAs("oldest_ref")] string? oldestRef = null);
+			[AliasAs("oldest_ref")] string? oldestRef = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Lists a less detailed history of all transactions associated with the merchant account.
@@ -143,7 +144,7 @@ namespace PaymentProviders.Api.SumUp
 		Task<IApiResponse<FinancialTransaction[]>> ListFinancialTransactionsAsync(
 			[AliasAs("start_date")] [Query(Format = "yyyy-MM-dd")] [Required] DateTime startDate,
 			[AliasAs("end_date")] [Query(Format = "yyyy-MM-dd")] [Required] DateTime endDate,
-			ExportFormat? format = null, int? limit = null, SortOrder? order = null);
+			ExportFormat? format = null, int? limit = null, SortOrder? order = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Refunds an identified transaction either in full or partially.
@@ -154,6 +155,6 @@ namespace PaymentProviders.Api.SumUp
 		///     If you do not specify a value, the system performs a full refund of the transaction.
 		/// </param>
 		[Post("/v0.1/me/refund/{transactionId}")]
-		Task<IApiResponse> RefundTransactionAsync(string transactionId, [Body] Dictionary<string, double> body);
+		Task<IApiResponse> RefundTransactionAsync(string transactionId, [Body] Dictionary<string, double> body, CancellationToken cancellationToken = default);
 	}
 }

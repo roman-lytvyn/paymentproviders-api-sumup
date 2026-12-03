@@ -1,6 +1,7 @@
 namespace PaymentProviders.Api.SumUp
 {
 	using System.ComponentModel.DataAnnotations;
+	using System.Threading;
 	using System.Threading.Tasks;
 	using Dto;
 	using Refit;
@@ -16,6 +17,6 @@ namespace PaymentProviders.Api.SumUp
 		[Get("/v1.1/receipts/{transactionId}")]
 		Task<IApiResponse<Receipt>> GetReceiptAsync([Required] string transactionId,
 			[Required][AliasAs("mid")][Query] string merchantCode,
-			[AliasAs("tx_event_id")][Query] long? transactionEventId = null);
+			[AliasAs("tx_event_id")][Query] long? transactionEventId = null, CancellationToken cancellationToken = default);
 	}
 }

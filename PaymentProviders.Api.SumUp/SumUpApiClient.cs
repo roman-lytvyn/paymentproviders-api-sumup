@@ -17,8 +17,10 @@ namespace PaymentProviders.Api.SumUp
 			
 			var httpClient = new HttpClient(authHandler)
 			{
-				BaseAddress = new Uri("https://api.sumup.com")
+				BaseAddress = new Uri(settings.BaseAddress.AbsoluteUri.TrimEnd('/'))
 			};
+			if (settings.Timeout != null)
+				httpClient.Timeout = settings.Timeout.Value;
 			// SumUp rejects requests without a User-Agent (the sales operations answer 412).
 			httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(
 				"PaymentProviders.Api.SumUp", typeof(SumUpApiClient).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"));
