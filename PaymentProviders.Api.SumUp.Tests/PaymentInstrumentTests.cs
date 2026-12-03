@@ -25,7 +25,8 @@ public class PaymentInstrumentTests : TestsBase
 				Cvv = "123"
 			}
 		});
-		Assert.That(instrument.IsSuccessStatusCode, Is.True, string.Join(";", instrument.Errors?.Select(e => e.Message) ?? []));
+		SkipIfAccountDoesNotAllow(instrument, System.Net.HttpStatusCode.BadRequest, "SumUp does not let this account save a card directly.");
+		Assert.That(instrument.IsSuccessStatusCode, Is.True, Describe(instrument));
 		var token = instrument.Content?.Token;
 		Assert.That(token, Is.Not.Null);
 

@@ -4,9 +4,11 @@ namespace PaymentProviders.Api.SumUp
 	using System.Collections.Generic;
 	using System.IO;
 	using System.Net.Http;
+	using System.Net.Http.Headers;
 	using System.Threading.Tasks;
 	using Core;
 	using Dto;
+	using Newtonsoft.Json;
 	using Newtonsoft.Json.Linq;
 	using Refit;
 
@@ -23,10 +25,17 @@ namespace PaymentProviders.Api.SumUp
 			{
 				BaseAddress = new Uri("https://api.sumup.com")
 			};
+			// SumUp rejects requests without a User-Agent (the sales operations answer 412).
+			httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(
+				"PaymentProviders.Api.SumUp", typeof(SumUpApiClient).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"));
+
+			// Unset properties are left out of the body: SumUp rejects an explicit null where it expects an object.
+			var jsonSettings = JsonConvert.DefaultSettings?.Invoke() ?? new JsonSerializerSettings();
+			jsonSettings.NullValueHandling = NullValueHandling.Ignore;
 
 			var refitSettings = new RefitSettings
 			{
-				ContentSerializer = new NewtonsoftJsonContentSerializer()
+				ContentSerializer = new NewtonsoftJsonContentSerializer(jsonSettings)
 			};
 
 			_api = RestService.For<ISumUpApi>(httpClient, refitSettings);
@@ -395,52 +404,45 @@ namespace PaymentProviders.Api.SumUp
 		/// <inheritdoc />
 		public async Task<SumUpApiResponse<ReaderCheckoutDetailsResponse>> GetReaderCheckoutAsync(string merchantCode, string id, string checkoutId)
 			=> await ToSumUpResponseAsync(await _api.GetReaderCheckoutAsync(merchantCode, id, checkoutId));
-		private async Task<SumUpApiResponse> ToSumUpResponseAsync(IApiResponse response)
-		{
-			SumUpApiError[]? errors = null;
-			if (response.Error != null)
-			{
-				var error = await response.Error.GetContentAsAsync<SumUpApiError>();
-				if (error != null)
-				{
-					errors = [error];
-				}
-			}
-				
-			return new SumUpApiResponse
+		private Task<SumUpApiResponse> ToSumUpResponseAsync(IApiResponse response)
+			=> Task.FromResult(new SumUpApiResponse
 			{
 				IsSuccessStatusCode = response.IsSuccessStatusCode,
 				StatusCode = response.StatusCode,
-				Errors = errors
-			};
-		}
+				Errors = ReadErrors(response.Error)
+			});
 
-		private async Task<SumUpApiResponse<T>> ToSumUpResponseAsync<T>(IApiResponse<T> response) where T : class
-		{
-			SumUpApiError[]? errors = null;
-			if (response.Error != null)
-			{
-				try
-				{
-					var error = await response.Error.GetContentAsAsync<SumUpApiError>();
-					if (error != null)
-					{
-						errors = [error];	
-					}
-				}
-				catch
-				{
-					errors = await response.Error.GetContentAsAsync<SumUpApiError[]>();
-				}	
-			}
-			
-			return new SumUpApiResponse<T>
+		private Task<SumUpApiResponse<T>> ToSumUpResponseAsync<T>(IApiResponse<T> response) where T : class
+			=> Task.FromResult(new SumUpApiResponse<T>
 			{
 				Content = response.Content,
 				IsSuccessStatusCode = response.IsSuccessStatusCode,
 				StatusCode = response.StatusCode,
-				Errors = errors
-			};
+				Errors = ReadErrors(response.Error)
+			});
+
+		/// <summary>
+		/// Reads the error body, which is one error object, an array of them, or (e.g. an HTML page) not JSON at all;
+		/// the last case is returned as one error whose message is the body.
+		/// </summary>
+		private static SumUpApiError[]? ReadErrors(ApiException? exception)
+		{
+			var content = exception?.Content;
+			if (string.IsNullOrWhiteSpace(content))
+				return null;
+
+			try
+			{
+				if (content!.TrimStart().StartsWith("["))
+					return JsonConvert.DeserializeObject<SumUpApiError[]>(content);
+
+				var error = JsonConvert.DeserializeObject<SumUpApiError>(content);
+				return error == null ? null : [error];
+			}
+			catch (JsonException)
+			{
+				return [new SumUpApiError { Message = content }];
+			}
 		}
 	}
 }

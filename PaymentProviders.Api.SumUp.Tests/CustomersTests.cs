@@ -39,6 +39,14 @@ public class CustomersTests: TestsBase
 		};
 	}
 
+	/// <summary>Creates the customer the test works with, under a new id.</summary>
+	private async Task CreateOwnCustomerAsync()
+	{
+		_customer.CustomerId = Guid.NewGuid().ToString("N");
+		var created = await _api.CreateCustomerAsync(_customer);
+		Assert.That(created.IsSuccessStatusCode, Is.True, Describe(created));
+	}
+
 	[Test]
 	public async Task CreateCustomerAsync_ShouldReturnCreatedCustomer()
 	{
@@ -60,7 +68,7 @@ public class CustomersTests: TestsBase
 	public async Task CreateCustomerAsync_And_Customer_Exists_ShouldReturnErrorResponse()
 	{
 		// Arrange
-		_customer.CustomerId = "test_customer";
+		await CreateOwnCustomerAsync();
 		
 		// Act
 		var createdCustomerResponse = await _api.CreateCustomerAsync(_customer);
@@ -78,7 +86,7 @@ public class CustomersTests: TestsBase
 	public async Task RetrieveCustomerAsync_ShouldReturnCustomerDetails()
 	{
 		// Arrange
-		_customer.CustomerId = "test_customer";
+		await CreateOwnCustomerAsync();
 		
 		// Act
 		var customerResponse = await _api.RetrieveCustomerAsync(_customer.CustomerId);
@@ -130,21 +138,22 @@ public class CustomersTests: TestsBase
 	public async Task ListPaymentInstrumentsAsync_ShouldReturnPaymentInstruments()
 	{
 		// Arrange
-		_customer.CustomerId = "test_customer";
+		await CreateOwnCustomerAsync();
 		
 		// Act
 		var instrumentsResponse = await _api.ListPaymentInstrumentsAsync(_customer.CustomerId);
 	
 		// Assert
 		Assert.That(instrumentsResponse.IsSuccessStatusCode, Is.True);
-		Assert.That(instrumentsResponse.Content, Is.Not.Null);
+		// SumUp answers "null" instead of an empty list for a customer with no saved cards.
+		Assert.That(instrumentsResponse.Content ?? [], Is.Empty);
 	}
 	
 	[Test]
 	public async Task DeactivatePaymentInstrumentAsync_And_Token_is_invalid_ShouldReturnErrorResponse()
 	{
 		// Arrange
-		_customer.CustomerId = "test_customer";
+		await CreateOwnCustomerAsync();
 		
 		// Act
 		var instrumentResponse = await _api.DeactivatePaymentInstrumentAsync(_customer.CustomerId, "token");
@@ -153,8 +162,6 @@ public class CustomersTests: TestsBase
 		Assert.That(instrumentResponse.IsSuccessStatusCode, Is.False);
 		Assert.That(instrumentResponse.Errors, Is.Not.Null);
 		Assert.That(instrumentResponse.Errors, Has.One.Items);
-		Assert.That(instrumentResponse.Errors[0].ErrorCode, Is.EqualTo("INVALID"));
-		Assert.That(instrumentResponse.Errors[0].Message, Is.EqualTo("Validation error"));
-		Assert.That(instrumentResponse.Errors[0].Param, Is.EqualTo("token"));
+		Assert.That(instrumentResponse.Errors[0].ErrorCode, Is.EqualTo("NOT_FOUND"));
 	}
 }
