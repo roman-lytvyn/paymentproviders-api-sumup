@@ -103,7 +103,7 @@ public class CheckoutsTests : TestsBase
 		Assert.That(checkoutResponse.Content, Is.Not.Null);
 		Assert.That(checkoutResponse.Errors, Is.Null);
 
-		var deactivatedCheckoutResponse = await api.Checkouts.DeactivateAsync(checkoutResponse.Content.Id);
+		var deactivatedCheckoutResponse = await api.Checkouts.DeactivateAsync(checkoutResponse.Content.Id!);
 		
 		Assert.That(deactivatedCheckoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(deactivatedCheckoutResponse.Content, Is.Not.Null);
@@ -118,7 +118,7 @@ public class CheckoutsTests : TestsBase
 		var api = SumUpApiClient.Create(ApiKey);
 		var checkout = CreateCheckout();
 		var checkoutResponse = await api.Checkouts.CreateAsync(checkout);
-		var processed = await api.Checkouts.ProcessAsync(checkoutResponse.Content.Id, new CheckoutToProcess
+		var processed = await api.Checkouts.ProcessAsync(checkoutResponse.Content!.Id!, new CheckoutToProcess
 		{
 			Installments = 1,
 			PaymentType = "card",
@@ -132,7 +132,7 @@ public class CheckoutsTests : TestsBase
 			}
 		});
 		SkipIfAttemptsExceeded(processed);
-		var processedCheckoutResponse = await api.Checkouts.GetAsync(checkoutResponse.Content.Id);
+		var processedCheckoutResponse = await api.Checkouts.GetAsync(checkoutResponse.Content.Id!);
 		
 		Assert.That(processedCheckoutResponse.IsSuccessStatusCode, Is.True);
 		Assert.That(processedCheckoutResponse.Content, Is.Not.Null);

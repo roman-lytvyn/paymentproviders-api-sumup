@@ -12,7 +12,7 @@ public class User
 	/// Classic identifiers of the user.
 	/// </summary>
 	[JsonProperty("classic")]
-	public Classic Classic { get; set; }
+	public Classic? Classic { get; set; }
 	
 	/// <summary>
 	/// Time when the user has been disabled (only for virtual users).
@@ -25,14 +25,14 @@ public class User
 	/// Example: "example@sumup.com"
 	/// </summary>
 	[JsonProperty("email")]
-	public string Email { get; set; }
+	public string? Email { get; set; }
 	
 	/// <summary>
 	/// Unique identifier for the user.
 	/// Example: "44ca0f5b-813b-46e1-aee7-e6242010662e"
 	/// </summary>
 	[JsonProperty("id")]
-	public string Id { get; set; }
+	public string? Id { get; set; }
 	
 	/// <summary>
 	/// Indicates if MFA is enabled for the user.
@@ -46,14 +46,14 @@ public class User
 	/// Example: "Test User"
 	/// </summary>
 	[JsonProperty("nickname")]
-	public string Nickname { get; set; }
+	public string? Nickname { get; set; }
 
 	/// <summary>
 	/// User's profile picture URL.
 	/// Example: "https://usercontent.sumup.com/44ca0f5b-813b-46e1-aee7-e6242010662e.png"
 	/// </summary>
 	[JsonProperty("picture")]
-	public string Picture { get; set; }
+	public string? Picture { get; set; }
 
 	/// <summary>
 	/// True if the user is a virtual user.

@@ -10,14 +10,14 @@ public class ReaderToCreate
 	/// Example: {}
 	/// </summary>
 	[JsonProperty("metadata")]
-	public Dictionary<string, dynamic> Metadata { get; set; }
+	public Dictionary<string, dynamic>? Metadata { get; set; }
 	
 	/// <summary>
 	/// Custom human-readable, user-defined name for easier identification of the reader.
 	/// Example: "Frontdesk"
 	/// </summary>
 	[JsonProperty("name")]
-	public string Name { get; set; }
+	public string Name { get; set; } = null!;
 	
 	/// <summary>
 	/// The pairing code is a 8 or 9 character alphanumeric string that is displayed on a SumUp Device after initiating the pairing.
@@ -25,5 +25,5 @@ public class ReaderToCreate
 	/// Example: "4WLFDSBF"
 	/// </summary>
 	[JsonProperty("pairing_code")]
-	public string PairingCode { get; set; }
+	public string PairingCode { get; set; } = null!;
 }

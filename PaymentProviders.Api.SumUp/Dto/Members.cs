@@ -12,7 +12,7 @@ public class Members
 	/// List of merchant member objects.
 	/// </summary>
 	[JsonProperty("items")]
-	public List<Member> Items { get; set; }
+	public List<Member> Items { get; set; } = new();
 
 	/// <summary>
 	/// Total count of merchant members.

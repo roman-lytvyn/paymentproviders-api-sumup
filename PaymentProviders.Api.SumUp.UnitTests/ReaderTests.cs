@@ -15,7 +15,7 @@ public class ReaderTests
 		Assert.That(h.Request!.Method, Is.EqualTo(HttpMethod.Get));
 		Assert.That(h.Path, Is.EqualTo("/v0.1/merchants/MC1/readers"));
 		Assert.That(result.Content!.Items[0].Id, Is.EqualTo("rdr_1"));
-		Assert.That(result.Content.Items[0].Device.Model, Is.EqualTo("solo"));
+		Assert.That(result.Content.Items[0].Device!.Model, Is.EqualTo("solo"));
 	}
 
 	[Test]

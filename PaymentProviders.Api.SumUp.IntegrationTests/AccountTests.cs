@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // The deprecated methods stay tested while the client offers them.
 namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
@@ -174,6 +175,6 @@ public class AccountTests : TestsBase
 	{
 		var result = await Api.Authorization.CreateTokenAsync("not-a-client", "not-a-secret", "refresh_token", refreshToken: "not-a-token");
 		Assert.That(result.IsSuccessStatusCode, Is.False);
-		Assert.That((int)result.StatusCode, Is.InRange(400, 499));
+		Assert.That((int)result.StatusCode!, Is.InRange(400, 499));
 	}
 }

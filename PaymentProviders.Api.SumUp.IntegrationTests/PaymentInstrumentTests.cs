@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // The deprecated methods stay tested while the client offers them.
 namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;

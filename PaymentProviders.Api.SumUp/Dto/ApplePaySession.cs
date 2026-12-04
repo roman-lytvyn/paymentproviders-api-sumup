@@ -42,5 +42,7 @@ public class ApplePaySession
 
 	// Fields Apple adds later survive a round trip through Newtonsoft.
 	[JsonExtensionData]
+#pragma warning disable CS0169 // Only the serializer reads and writes it.
 	private IDictionary<string, JToken>? _other;
+#pragma warning restore CS0169
 }

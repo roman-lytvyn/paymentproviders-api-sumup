@@ -12,7 +12,7 @@ public class ReaderDevice
 	/// Example: "U1DT3NA00-CN"
 	/// </summary>
 	[JsonProperty("identifier")]
-	public string Identifier { get; set; }
+	public string? Identifier { get; set; }
 
 	/// <summary>
 	/// Options: solo virtual-solo
@@ -20,5 +20,5 @@ public class ReaderDevice
 	/// Example: "solo"
 	/// </summary>
 	[JsonProperty("model")]
-	public string Model { get; set; }
+	public string? Model { get; set; }
 }

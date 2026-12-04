@@ -83,7 +83,7 @@ public class ReaderTests : TestsBase
 	{
 		var id = await FirstReaderIdAsync();
 		var result = await Api.Readers.UpdateSettingsAsync(MerchantCode, id, new ReaderSettingsToUpdate { MenuLock = new ReaderMenuLock { Enabled = false } });
-		Assert.That((int)result.StatusCode, Is.LessThan(500));
+		Assert.That((int)result.StatusCode!, Is.LessThan(500));
 	}
 
 	[Test]
@@ -96,7 +96,7 @@ public class ReaderTests : TestsBase
 		Assert.That(started.IsSuccessStatusCode, Is.True, string.Join(";", started.Errors?.Select(e => e.Message) ?? []));
 
 		var terminated = await Api.Readers.TerminateCheckoutAsync(MerchantCode, id);
-		Assert.That((int)terminated.StatusCode, Is.LessThan(500));
+		Assert.That((int)terminated.StatusCode!, Is.LessThan(500));
 	}
 
 	[Test]
@@ -104,7 +104,7 @@ public class ReaderTests : TestsBase
 	{
 		var id = await FirstReaderIdAsync();
 		var result = await Api.Readers.GetCheckoutAsync(MerchantCode, id, Guid.NewGuid().ToString());
-		Assert.That((int)result.StatusCode, Is.InRange(400, 499));
+		Assert.That((int)result.StatusCode!, Is.InRange(400, 499));
 	}
 
 	[Test]
@@ -116,6 +116,6 @@ public class ReaderTests : TestsBase
 			ClientTransactionId = Guid.NewGuid().ToString(),
 			TotalAmount = new ReaderAmount { Currency = await MerchantCurrencyAsync(), Value = 100 }
 		});
-		Assert.That((int)result.StatusCode, Is.LessThan(500));
+		Assert.That((int)result.StatusCode!, Is.LessThan(500));
 	}
 }
