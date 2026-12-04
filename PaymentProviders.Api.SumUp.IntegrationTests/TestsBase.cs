@@ -35,7 +35,7 @@ public abstract class TestsBase
 
 	/// <summary>The status and error messages of a response, for assertion messages.</summary>
 	protected static string Describe(SumUpApiResponse response)
-		=> $"{(int)response.StatusCode}: {string.Join(";", response.Errors?.Select(e => e.Message) ?? [])}";
+		=> $"{(int)response.StatusCode!}: {string.Join(";", response.Errors?.Select(e => e.Message) ?? [])}";
 
 	/// <summary>Skips the test when SumUp refuses the operation because of what the account is allowed to do.</summary>
 	protected static void SkipIfAccountDoesNotAllow(SumUpApiResponse response, HttpStatusCode refusal, string reason)

@@ -88,7 +88,7 @@ public class GapTests
 
 		var result = await h.Client().Readers.GetAsync("MC1", "r1");
 
-		long till = result.Content!.Metadata["till"];
+		long till = result.Content!.Metadata!["till"];
 		Assert.That(till, Is.EqualTo(3));
 		Assert.That(result.Content.ServiceAccountId, Is.EqualTo("s1"));
 	}

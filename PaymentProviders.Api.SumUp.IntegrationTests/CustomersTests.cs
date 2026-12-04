@@ -105,7 +105,7 @@ public class CustomersTests: TestsBase
 		// Arrange
 		_customer.CustomerId = Guid.NewGuid().ToString("N");
 		var customerToUpdate = (await _api.Customers.CreateAsync(_customer)).Content;
-		customerToUpdate.PersonalDetails = new PersonalDetails
+		customerToUpdate!.PersonalDetails = new PersonalDetails
 		{
 			FirstName = "Jam",
 			LastName = "Han",

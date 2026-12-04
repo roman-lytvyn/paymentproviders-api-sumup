@@ -98,12 +98,12 @@ public class MerchantAdminTests : TestsBase
 
 		try
 		{
-			var updated = await Api.Members.UpdateAsync(MerchantCode, id, new MemberToUpdate { Roles = ["role_manager"] });
+			var updated = await Api.Members.UpdateAsync(MerchantCode, id!, new MemberToUpdate { Roles = ["role_manager"] });
 			Assert.That(updated.IsSuccessStatusCode, Is.True);
 		}
 		finally
 		{
-			var deleted = await Api.Members.DeleteAsync(MerchantCode, id);
+			var deleted = await Api.Members.DeleteAsync(MerchantCode, id!);
 			Assert.That(deleted.IsSuccessStatusCode, Is.True);
 		}
 	}

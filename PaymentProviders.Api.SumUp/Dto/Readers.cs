@@ -9,7 +9,7 @@ public class Readers
 	/// List of available readers.
 	/// </summary>
 	[JsonProperty("items")]
-	public List<Reader> Items { get; set; }
+	public List<Reader> Items { get; set; } = new();
 
 	/// <summary>
 	/// Total count of readers.

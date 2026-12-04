@@ -8,7 +8,7 @@ public class TotalAmount
 	/// Currency ISO 4217 code (e.g., EUR, USD).
 	/// </summary>
 	[JsonProperty("currency")]
-	public string Currency { get; set; }
+	public string Currency { get; set; } = null!;
 
 	/// <summary>
 	/// The minor units of the currency.

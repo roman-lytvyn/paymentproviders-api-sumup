@@ -13,7 +13,7 @@ public class ReaderCheckoutToCreate
 	/// It is an optional field that allow for integrators to track the source of the transaction.
 	/// </summary>
 	[JsonProperty("affiliate")]
-	public AffiliateMetadata Affiliate { get; set; }
+	public AffiliateMetadata? Affiliate { get; set; }
 
 	/// <summary>
 	/// Options: credit debit
@@ -21,13 +21,13 @@ public class ReaderCheckoutToCreate
 	/// Example: "credit"
 	/// </summary>
 	[JsonProperty("card_type")]
-	public string CardType { get; set; }
+	public string? CardType { get; set; }
 
 	/// <summary>
 	/// Description of the checkout to be shown in the Merchant Sales
 	/// </summary>
 	[JsonProperty("description")]
-	public string Description { get; set; }
+	public string? Description { get; set; }
 
 	/// <summary>
 	/// Number of installments for the transaction.
@@ -42,7 +42,7 @@ public class ReaderCheckoutToCreate
 	/// Example: "https://www.example.com"
 	/// </summary>
 	[JsonProperty("return_url")]
-	public string ReturnUrl { get; set; }
+	public string? ReturnUrl { get; set; }
 
 	/// <summary>
 	/// List of tipping rates to be displayed to the cardholder.
@@ -50,7 +50,7 @@ public class ReaderCheckoutToCreate
 	/// The list should be sorted in ascending order.
 	/// </summary>
 	[JsonProperty("tip_rates")]
-	public List<decimal> TipRates { get; set; }
+	public List<decimal>? TipRates { get; set; }
 
 	/// <summary>
 	/// Amount of the transaction.
@@ -58,13 +58,13 @@ public class ReaderCheckoutToCreate
 	/// For example, EUR 1.00 is represented as value 100 with minor unit of 2.
 	/// </summary>
 	[JsonProperty("total_amount")]
-	public TotalAmount TotalAmount { get; set; }
+	public TotalAmount TotalAmount { get; set; } = null!;
 
 	/// <summary>
 	/// Options: card pix
 	/// </summary>
 	[JsonProperty("payment_type")]
-	public string PaymentType { get; set; }
+	public string? PaymentType { get; set; }
 
 	/// <summary>
 	/// Seconds the cardholder has to choose a tip.
@@ -76,5 +76,5 @@ public class ReaderCheckoutToCreate
 	/// Fiscal data for the Greek tax authority (AADE).
 	/// </summary>
 	[JsonProperty("aade")]
-	public ReaderCheckoutAade Aade { get; set; }
+	public ReaderCheckoutAade? Aade { get; set; }
 }

@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // The deprecated methods stay tested while the client offers them.
 namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
@@ -74,7 +75,7 @@ public class CheckoutExtraTests : TestsBase
 		// the test proves the route and body are accepted by the API (no 404/405/5xx).
 		if (session.StatusCode == System.Net.HttpStatusCode.InternalServerError)
 			Assert.Ignore("SumUp fails with a server error for a merchant without an Apple Pay domain.");
-		Assert.That((int)session.StatusCode, Is.LessThan(500));
+		Assert.That((int)session.StatusCode!, Is.LessThan(500));
 		Assert.That(session.StatusCode, Is.Not.EqualTo(System.Net.HttpStatusCode.NotFound));
 		Assert.That(session.StatusCode, Is.Not.EqualTo(System.Net.HttpStatusCode.MethodNotAllowed));
 	}

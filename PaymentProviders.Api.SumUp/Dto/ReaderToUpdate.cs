@@ -10,12 +10,12 @@ public class ReaderToUpdate
 	/// Example: {}
 	/// </summary>
 	[JsonProperty("metadata")]
-	public Dictionary<string, dynamic> Metadata { get; set; }
+	public Dictionary<string, dynamic>? Metadata { get; set; }
 	
 	/// <summary>
 	/// Custom human-readable, user-defined name for easier identification of the reader.
 	/// Example: "Frontdesk"
 	/// </summary>
 	[JsonProperty("name")]
-	public string Name { get; set; }
+	public string? Name { get; set; }
 }

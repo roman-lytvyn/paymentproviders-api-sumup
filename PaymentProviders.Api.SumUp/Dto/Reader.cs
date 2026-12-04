@@ -20,7 +20,7 @@ public class Reader
 	/// Information about the underlying physical device.
 	/// </summary>
 	[JsonProperty("device")]
-	public ReaderDevice Device { get; set; }
+	public ReaderDevice? Device { get; set; }
 	
 	/// <summary>
 	/// Unique identifier of the object.
@@ -36,14 +36,14 @@ public class Reader
 	/// Example: {}
 	/// </summary>
 	[JsonProperty("metadata")]
-	public Dictionary<string, dynamic> Metadata { get; set; }
+	public Dictionary<string, dynamic>? Metadata { get; set; }
 
 	/// <summary>
 	/// Custom human-readable, user-defined name for easier identification of the reader.
 	/// Example: "Frontdesk"
 	/// </summary>
 	[JsonProperty("name")]
-	public string Name { get; set; }
+	public string? Name { get; set; }
 
 	/// <summary>
 	/// The status of the reader object gives information about the current state of the reader.
@@ -55,7 +55,7 @@ public class Reader
 	/// Example: "paired"
 	/// </summary>
 	[JsonProperty("status")]
-	public string Status { get; set; }
+	public string? Status { get; set; }
 
 	/// <summary>
 	/// Reader last-modification timestamp.
@@ -68,5 +68,5 @@ public class Reader
 	/// Service account SumUp manages for a paired reader.
 	/// </summary>
 	[JsonProperty("service_account_id")]
-	public string ServiceAccountId { get; set; }
+	public string? ServiceAccountId { get; set; }
 }
