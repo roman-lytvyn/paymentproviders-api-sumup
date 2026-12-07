@@ -1,4 +1,4 @@
-﻿namespace PaymentProviders.Api.SumUp.IntegrationTests;
+namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using System.Threading.Tasks;
 using DeepEqual.Syntax;
@@ -15,7 +15,7 @@ public class CustomersTests: TestsBase
 	[SetUp]
 	public void SetUp()
 	{
-		_api = SumUpApiClient.Create(ApiKey);
+		_api = CreateClient(ApiKey);
 		_customer = new Customer
 		{
 			CustomerId = "test_customer",

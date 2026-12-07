@@ -139,9 +139,8 @@ public class AccountTests : TestsBase
 		var created = await Api.Roles.CreateAsync(MerchantCode, new RoleToCreate
 		{
 			Name = $"sandbox-role-{Guid.NewGuid():N}"[..24],
-			Permissions = []
+			Permissions = ["full_transaction_history_view"]
 		});
-		SkipIfAccountDoesNotAllow(created, System.Net.HttpStatusCode.BadRequest, "The account may not create custom roles.");
 		Assert.That(created.IsSuccessStatusCode, Is.True, string.Join(";", created.Errors?.Select(e => e.Message) ?? []));
 		var id = created.Content?.Id;
 		Assert.That(id, Is.Not.Null);

@@ -78,13 +78,13 @@ public class RequestShapeTests
 	}
 
 	[Test]
-	public async Task RefundPayment_FullRefundSendsNoBody()
+	public async Task RefundPayment_FullRefundSendsAnEmptyObject()
 	{
 		var handler = new StubHandler("{}", HttpStatusCode.Created);
 		await Create(handler).Transactions.RefundAsync("MC1", "tx-1");
 
 		Assert.That(handler.Request!.RequestUri!.AbsolutePath, Is.EqualTo("/v1.0/merchants/MC1/payments/tx-1/refunds"));
-		Assert.That(string.IsNullOrEmpty(handler.Body) || handler.Body == "null", Is.True);
+		Assert.That(handler.Body, Is.EqualTo("{}"));
 	}
 
 	[Test]

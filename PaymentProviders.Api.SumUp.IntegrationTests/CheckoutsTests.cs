@@ -8,7 +8,7 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_create_checkout_and_api_key_is_invalid_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
-		var api = SumUpApiClient.Create("invalid api key");
+		var api = CreateClient("invalid api key");
 		var checkout = await api.Checkouts.CreateAsync(new Checkout
 		{
 			Amount = 1.89,
@@ -27,7 +27,7 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_create_checkout_and_api_key_is_missing_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
-		var api = SumUpApiClient.Create("");
+		var api = CreateClient("");
 		
 		var checkout = await api.Checkouts.CreateAsync(CreateCheckout());
 		
@@ -41,7 +41,7 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_create_checkout_Then_return_ok_response_and_checkout_details()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		var checkout = CreateCheckout();
 		var checkoutResponse = await api.Checkouts.CreateAsync(checkout);
 		
@@ -57,7 +57,7 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_retrieve_checkout_by_id_Then_return_ok_response_and_checkout_details()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		var checkout = CreateCheckout();
 		var created = await api.Checkouts.CreateAsync(checkout);
 		Assert.That(created.IsSuccessStatusCode, Is.True, Describe(created));
@@ -76,7 +76,7 @@ public class CheckoutsTests : TestsBase
 	{
 		var expectedCheckout = CreateCheckout();
 		
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		var created = await api.Checkouts.CreateAsync(expectedCheckout);
 		Assert.That(created.IsSuccessStatusCode, Is.True, Describe(created));
 		var checkoutResponse = await api.Checkouts.ListAsync(expectedCheckout.CheckoutReference);
@@ -96,7 +96,7 @@ public class CheckoutsTests : TestsBase
 	{
 		var expectedCheckout = CreateCheckout();
 		
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		var checkoutResponse = await api.Checkouts.CreateAsync(expectedCheckout);
 		
 		Assert.That(checkoutResponse.IsSuccessStatusCode, Is.True);
@@ -115,7 +115,7 @@ public class CheckoutsTests : TestsBase
 	[Test]
 	public async Task When_process_checkout_Then_return_ok_response_with_updated_checkout_details()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		var checkout = CreateCheckout();
 		var checkoutResponse = await api.Checkouts.CreateAsync(checkout);
 		var processed = await api.Checkouts.ProcessAsync(checkoutResponse.Content!.Id!, new CheckoutToProcess

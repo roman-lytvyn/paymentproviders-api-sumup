@@ -86,6 +86,8 @@ integration-tests:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   # The tests share one sandbox account, so pipelines take turns.
   resource_group: sumup-sandbox
+  variables:
+    ENDPOINT_REPORT: $CI_PROJECT_DIR/TestResults/endpoints.txt
   <<: *dotnet-cache
   script:
     - |
@@ -95,7 +97,15 @@ integration-tests:
         exit 1
       fi
     - dotnet test "$INTEGRATION_TESTS" --configuration Release --logger "console;verbosity=normal" --collect:"XPlat Code Coverage" --results-directory TestResults/integration
+    - |
+      # Every endpoint of the client needs a successful sandbox call or a recorded reason (SandboxLimits.cs).
+      cat "$ENDPOINT_REPORT"
+      if grep -Eq "^(MISSING|STALE) " "$ENDPOINT_REPORT"; then
+        echo "Endpoints without a result or with an outdated reason, see the lines starting with MISSING or STALE"
+        exit 1
+      fi
   artifacts:
+    when: always
     paths:
       - TestResults/
 

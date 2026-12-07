@@ -31,7 +31,7 @@ namespace PaymentProviders.Api.SumUp
 
 		/// <inheritdoc />
 		public Task<SumUpApiResponse> RefundAsync(string merchantCode, string transactionId, RefundRequest? request = null, CancellationToken cancellationToken = default)
-			=> _transport.SendAsync(_transport.Api.RefundPaymentAsync(merchantCode, transactionId, request, cancellationToken));
+			=> _transport.SendAsync(_transport.Api.RefundPaymentAsync(merchantCode, transactionId, request ?? new RefundRequest(), cancellationToken));
 
 		/// <inheritdoc />
 		[Obsolete("The /v0.1/me/transactions endpoint is replaced by a merchant-scoped one. Use client.Transactions.GetAsync instead.")]

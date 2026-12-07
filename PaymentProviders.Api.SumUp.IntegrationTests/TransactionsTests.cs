@@ -9,7 +9,7 @@ public class TransactionsTests : TestsBase
 	[Test]
 	public async Task When_getting_financial_list_of_transactions_and_api_key_is_invalid_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
-		var api = SumUpApiClient.Create("invalid api key");
+		var api = CreateClient("invalid api key");
 		var transactions = await api.Transactions.ListFinancialAsync(new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
 		
 		Assert.That(transactions.IsSuccessStatusCode, Is.False);
@@ -22,7 +22,7 @@ public class TransactionsTests : TestsBase
 	[Test]
 	public async Task When_getting_financial_list_of_transactions_and_api_key_is_missing_Then_return_unauthorized_response_with_specified_error_code_and_message()
 	{
-		var api = SumUpApiClient.Create("");
+		var api = CreateClient("");
 		
 		var transactions = await api.Transactions.ListFinancialAsync(
 			new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
@@ -37,7 +37,7 @@ public class TransactionsTests : TestsBase
 	[Test]
 	public async Task When_getting_financial_list_of_transactions_Then_return_ok_response_and_list_of_transactions()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		
 		var transactions = await api.Transactions.ListFinancialAsync(
 			new DateTime(2023, 6, 6), new DateTime(2023, 6, 8));
@@ -50,7 +50,7 @@ public class TransactionsTests : TestsBase
 	[Test]
 	public async Task When_getting_transaction_by_transaction_code_Then_return_ok_response_with_transaction_data()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		
 		var transaction = await api.Transactions.GetLegacyAsync(transactionCode: "TDZQ9KGV96");
 		
@@ -61,7 +61,7 @@ public class TransactionsTests : TestsBase
 	[Test]
 	public async Task When_getting_transaction_by_id_Then_return_ok_response_with_transaction_data()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		
 		var transaction = await api.Transactions.GetLegacyAsync(id: "1ee046ec-2021-6e99-9d1b-7e02bfdaf839");
 		
@@ -72,7 +72,7 @@ public class TransactionsTests : TestsBase
 	[Test]
 	public async Task When_getting_list_of_transactions_Then_return_ok_response_and_list_of_transactions()
 	{
-		var api = SumUpApiClient.Create(ApiKey);
+		var api = CreateClient(ApiKey);
 		
 		var transactions = await api.Transactions.ListLegacyAsync(
 			changesSince: new DateTime(2023, 6, 6, 15, 59, 59), limit: 10);
