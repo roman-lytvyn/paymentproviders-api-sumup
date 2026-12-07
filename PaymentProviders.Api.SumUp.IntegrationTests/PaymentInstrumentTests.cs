@@ -1,4 +1,4 @@
-#pragma warning disable CS0618 // The deprecated methods stay tested while the client offers them.
+﻿#pragma warning disable CS0618 // The deprecated methods stay tested while the client offers them.
 namespace PaymentProviders.Api.SumUp.IntegrationTests;
 
 using PaymentProviders.Api.SumUp.Dto;
@@ -36,5 +36,49 @@ public class PaymentInstrumentTests : TestsBase
 
 		var deactivated = await Api.Customers.DeactivatePaymentInstrumentAsync(customerId, token!);
 		Assert.That(deactivated.IsSuccessStatusCode, Is.True);
+	}
+
+	[Test]
+	public async Task CardSavedByACheckout_CanBeListedAndDeactivated()
+	{
+		var customerId = $"sandbox-{Guid.NewGuid():N}";
+		var customer = await Api.Customers.CreateAsync(new Customer { CustomerId = customerId });
+		Assert.That(customer.IsSuccessStatusCode, Is.True, Describe(customer));
+
+		var checkout = await Api.Checkouts.CreateAsync(new Checkout
+		{
+			Amount = 3,
+			Currency = await MerchantCurrencyAsync(),
+			CheckoutReference = Guid.NewGuid().ToString(),
+			MerchantCode = MerchantCode,
+			CustomerId = customerId,
+			Purpose = "SETUP_RECURRING_PAYMENT"
+		});
+		Assert.That(checkout.IsSuccessStatusCode, Is.True, Describe(checkout));
+
+		var processed = await Api.Checkouts.ProcessAsync(checkout.Content!.Id!, new CheckoutToProcess
+		{
+			PaymentType = "card",
+			CustomerId = customerId,
+			Mandate = new CheckoutMandate { Type = "recurrent", UserAgent = "sandbox-tests", UserIp = "203.0.113.1" },
+			Card = new CheckoutCard
+			{
+				Name = "Jane Doe",
+				Number = "4111111111111111",
+				ExpiryMonth = DateTime.Now.AddYears(1).ToString("MM"),
+				ExpiryYear = DateTime.Now.AddYears(1).ToString("yyyy"),
+				Cvv = "123"
+			}
+		});
+		SkipIfAttemptsExceeded(processed);
+		Assert.That(processed.IsSuccessStatusCode, Is.True, Describe(processed));
+
+		var listed = await Api.Customers.ListPaymentInstrumentsAsync(customerId);
+		Assert.That(listed.IsSuccessStatusCode, Is.True, Describe(listed));
+		var token = listed.Content?.FirstOrDefault()?.Token;
+		Assert.That(token, Is.Not.Null, "SumUp saved no card.");
+
+		var deactivated = await Api.Customers.DeactivatePaymentInstrumentAsync(customerId, token!);
+		Assert.That(deactivated.IsSuccessStatusCode, Is.True, Describe(deactivated));
 	}
 }

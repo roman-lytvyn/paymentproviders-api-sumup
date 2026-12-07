@@ -23,7 +23,11 @@ public abstract class TestsBase
 	protected static string MerchantCode => SandboxConfig.MerchantCode!;
 
 	/// <summary>A client authenticated with the sandbox API key.</summary>
-	protected ISumUpApiClient Api => SumUpApiClient.Create(ApiKey);
+	protected ISumUpApiClient Api => CreateClient(ApiKey);
+
+	/// <summary>A client with the given token whose requests are counted in the endpoint report.</summary>
+	protected static ISumUpApiClient CreateClient(string apiToken)
+		=> new SumUpApiClient(new SumUpApiSettings { ApiToken = apiToken }, innerHandler: new EndpointRecorder());
 
 	/// <summary>The currency of the sandbox merchant; SumUp rejects checkouts in any other one.</summary>
 	protected async Task<string> MerchantCurrencyAsync()
@@ -47,7 +51,10 @@ public abstract class TestsBase
 	/// <summary>Skips the test when SumUp no longer accepts further payment attempts from this account for now.</summary>
 	protected static void SkipIfAttemptsExceeded(SumUpApiResponse response)
 	{
-		if (response.Errors?.Any(e => e.ErrorCode == "CHECKOUT_ATTEMPTS_EXCEEDED" || e.Message == "Checkout attempts exceeded") == true)
-			Assert.Ignore("The sandbox account has used up its payment attempts for now; run the test again later.");
+		if (response.Errors?.Any(e => e.ErrorCode == "CHECKOUT_ATTEMPTS_EXCEEDED" || e.Message == "Checkout attempts exceeded") != true)
+			return;
+
+		EndpointReport.PaymentsThrottled = true;
+		Assert.Ignore("The sandbox account has used up its payment attempts for now; run the test again later.");
 	}
 }
