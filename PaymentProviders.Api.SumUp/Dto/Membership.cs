@@ -25,6 +25,7 @@ public class Membership
 	/// * `merchant` - merchant account(s)
 	/// * `organization` - organization(s)
 	/// </summary>
+	/// <seealso cref="SumUpMembershipResourceTypes"/>
 	[JsonProperty("type")]
 	public string? Type { get; set; }
 
@@ -59,6 +60,7 @@ public class Membership
 	public MembershipInvite? Invite { get; set; }
 
 	/// <summary>One of accepted, pending, expired, disabled, unknown.</summary>
+	/// <seealso cref="SumUpMembershipStatuses"/>
 	[JsonProperty("status")]
 	public string? Status { get; set; }
 
@@ -109,6 +111,7 @@ public class MembershipResource
 	/// * `merchant` - merchant account(s)
 	/// * `organization` - organization(s)
 	/// </summary>
+	/// <seealso cref="SumUpMembershipResourceTypes"/>
 	[JsonProperty("type")]
 	public string? Type { get; set; }
 

@@ -54,6 +54,7 @@ public class Reader
 	/// expired - The pairing is expired and no longer usable with the account. The resource needs to be recreated.
 	/// Example: "paired"
 	/// </summary>
+	/// <seealso cref="SumUpReaderStatuses"/>
 	[JsonProperty("status")]
 	public string? Status { get; set; }
 

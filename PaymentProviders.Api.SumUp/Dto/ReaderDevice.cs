@@ -15,10 +15,10 @@ public class ReaderDevice
 	public string? Identifier { get; set; }
 
 	/// <summary>
-	/// Options: solo virtual-solo
 	/// Identifier of the model of the device.
 	/// Example: "solo"
 	/// </summary>
+	/// <seealso cref="SumUpReaderModels"/>
 	[JsonProperty("model")]
 	public string? Model { get; set; }
 }

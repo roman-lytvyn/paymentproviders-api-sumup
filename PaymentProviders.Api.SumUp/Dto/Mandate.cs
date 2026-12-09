@@ -18,12 +18,14 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// <summary>
 		/// Mandate status
 		/// </summary>
+		/// <seealso cref="SumUpMandateStatuses"/>
 		[JsonProperty("status")]
 		public string? Status { get; set; }
 
 		/// <summary>
 		/// Indicates the mandate type
 		/// </summary>
+		/// <seealso cref="SumUpMandateTypes"/>
 		[JsonProperty("type")]
 		public string? Type { get; set; }
 	}

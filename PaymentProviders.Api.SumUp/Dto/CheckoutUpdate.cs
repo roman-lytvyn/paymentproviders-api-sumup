@@ -17,6 +17,7 @@ public class CheckoutUpdate
 	/// <summary>
 	/// Updated three-letter ISO 4217 currency code.
 	/// </summary>
+	/// <seealso cref="SumUpCurrencies"/>
 	[JsonProperty("currency", NullValueHandling = NullValueHandling.Ignore)]
 	public string? Currency { get; set; }
 

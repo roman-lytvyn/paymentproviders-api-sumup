@@ -17,6 +17,7 @@ public class ReaderCheckoutDetails
 	/// <summary>
 	/// Type of the card: credit or debit. Null when no card type was specified.
 	/// </summary>
+	/// <seealso cref="SumUpCardFundingTypes"/>
 	[JsonProperty("card_type")]
 	public string? CardType { get; set; }
 
@@ -77,6 +78,7 @@ public class ReaderCheckoutDetails
 	/// <summary>
 	/// Current status of the checkout. Possible values: [pending, successful, failed, cancelled]
 	/// </summary>
+	/// <seealso cref="SumUpReaderCheckoutStatuses"/>
 	[JsonProperty("status")]
 	public string? Status { get; set; }
 
