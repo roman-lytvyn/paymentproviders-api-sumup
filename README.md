@@ -2,7 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fsumup?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fsumup?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
-[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fpayments%2Fapi%2Fsumup%2F-%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/sumup/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Fsumup%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/sumup/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/sumup/-/blob/main/LICENSE)
@@ -69,7 +69,7 @@ if (checkout.IsSuccessStatusCode)
 ```csharp
 var checkout = await sumUp.Checkouts.GetAsync(checkoutId);
 
-if (checkout.Content?.Status == "PAID")
+if (checkout.Content?.Status == SumUpCheckoutStatuses.Paid)
     Console.WriteLine($"Paid, transaction {checkout.Content.TransactionCode}");
 ```
 
@@ -194,7 +194,7 @@ app.MapPost("/sumup/events", async (HttpRequest request) =>
     if (sumUpEvent?.Type == SumUpEventTypes.CheckoutPaid)
     {
         var checkout = await sumUp.Checkouts.GetAsync(sumUpEvent.Object!.Id!);
-        // fulfil the order when checkout.Content?.Status is "PAID"
+        // fulfil the order when checkout.Content?.Status is SumUpCheckoutStatuses.Paid
     }
 
     return Results.Ok();
