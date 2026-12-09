@@ -14,10 +14,7 @@ limited=$(grep -c -E '^(REFUSED|NOT-RUN) ' "$report" || true)
 label="endpoints $total"
 value="$ok passing | $limited sandbox-limited"
 
-# Green from 80 % passing or sandbox-limited, yellow from 50 %, red below.
-share=0
-[ "$total" -gt 0 ] && share=$(( (ok + limited) * 100 / total ))
-if [ "$share" -ge 80 ]; then color="#4c1"; elif [ "$share" -ge 50 ]; then color="#dfb317"; else color="#e05d44"; fi
+color="#8957e5"
 
 lw=$(( ${#label} * 7 + 10 ))
 vw=$(( ${#value} * 7 + 10 ))
