@@ -2,7 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fsumup?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fsumup?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/sumup/-/pipelines)
-[![endpoints](https://git.lytvyn.org/payments/api/sumup/-/jobs/artifacts/main/raw/TestResults/endpoints.svg?job=integration-tests)](https://git.lytvyn.org/payments/api/sumup/-/blob/main/PaymentProviders.Api.SumUp.IntegrationTests/SandboxLimits.cs)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fpayments%2Fapi%2Fsumup%2F-%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/sumup/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.SumUp)](https://www.nuget.org/packages/PaymentProviders.Api.SumUp)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/sumup/-/blob/main/LICENSE)

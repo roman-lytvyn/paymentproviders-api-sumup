@@ -101,7 +101,7 @@ integration-tests:
       # Every endpoint of the client needs a successful sandbox call or a recorded reason (SandboxLimits.cs).
       cat "$ENDPOINT_REPORT"
       # The badge in the README is served from this artifact of the latest successful run on main.
-      sh devops/endpoint-badge.sh "$ENDPOINT_REPORT" TestResults/endpoints.svg
+      sh devops/endpoint-badge.sh "$ENDPOINT_REPORT" TestResults/endpoints.json
       if grep -Eq "^(MISSING|STALE) " "$ENDPOINT_REPORT"; then
         echo "Endpoints without a result or with an outdated reason, see the lines starting with MISSING or STALE"
         exit 1
