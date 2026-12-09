@@ -6,7 +6,7 @@
         <Title>.Net Client for SumUp Payment Provider</Title>
         <Authors>Roman Lytvyn</Authors>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <Copyright>Roman Lytvyn @ 2023</Copyright>
+        <Copyright>Roman Lytvyn @ 2026</Copyright>
         <PackageProjectUrl>https://git.lytvyn.org/payments/api/sumup</PackageProjectUrl>
         <RepositoryUrl>https://git.lytvyn.org/payments/api/sumup</RepositoryUrl>
         <RepositoryType>GitLab</RepositoryType>
