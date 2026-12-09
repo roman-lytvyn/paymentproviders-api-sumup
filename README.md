@@ -69,7 +69,7 @@ if (checkout.IsSuccessStatusCode)
 ```csharp
 var checkout = await sumUp.Checkouts.GetAsync(checkoutId);
 
-if (checkout.Content?.Status == "PAID")
+if (checkout.Content?.Status == SumUpCheckoutStatuses.Paid)
     Console.WriteLine($"Paid, transaction {checkout.Content.TransactionCode}");
 ```
 
@@ -194,7 +194,7 @@ app.MapPost("/sumup/events", async (HttpRequest request) =>
     if (sumUpEvent?.Type == SumUpEventTypes.CheckoutPaid)
     {
         var checkout = await sumUp.Checkouts.GetAsync(sumUpEvent.Object!.Id!);
-        // fulfil the order when checkout.Content?.Status is "PAID"
+        // fulfil the order when checkout.Content?.Status is SumUpCheckoutStatuses.Paid
     }
 
     return Results.Ok();
