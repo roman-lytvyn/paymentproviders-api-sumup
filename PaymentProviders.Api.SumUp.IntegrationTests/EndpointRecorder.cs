@@ -7,7 +7,7 @@ public sealed class EndpointRecorder : DelegatingHandler
 {
 	public static ConcurrentQueue<(string Method, string Path, int Status)> Calls { get; } = new();
 
-	public EndpointRecorder() : base(new HttpClientHandler())
+	public EndpointRecorder() : base(new PacedHandler(new HttpClientHandler()))
 	{
 	}
 
