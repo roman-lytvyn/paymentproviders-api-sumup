@@ -14,8 +14,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Issuing card network of the payment card.
-		/// Possible values: [AMEX, CUP, DINERS, DISCOVER, ELO, ELV, HIPERCARD, JCB, MAESTRO, MASTERCARD, VISA, VISA_ELECTRON, VISA_VPAY, UNKNOWN]
 		/// </summary>
+		/// <seealso cref="SumUpCardTypes"/>
 		[JsonProperty("type")]
 		public string? Type { get; set; }
 		

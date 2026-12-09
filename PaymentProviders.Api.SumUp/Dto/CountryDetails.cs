@@ -9,6 +9,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// <summary>
 		/// Currency ISO 4217 code
 		/// </summary>
+		/// <seealso cref="SumUpCurrencies"/>
 		[JsonProperty("currency")]
 		public string? Currency { get; set; }
 

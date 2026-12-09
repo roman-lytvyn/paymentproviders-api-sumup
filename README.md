@@ -32,7 +32,7 @@ var sumUp = SumUpApiClient.Create(apiKey);
 var checkout = await sumUp.Checkouts.CreateAsync(new Checkout
 {
     Amount = 12.50,
-    Currency = "EUR",
+    Currency = SumUpCurrencies.Eur,
     MerchantCode = merchantCode,
     CheckoutReference = Guid.NewGuid().ToString(),
     Description = "Order #42"
@@ -42,6 +42,9 @@ if (checkout.IsSuccessStatusCode)
     Console.WriteLine($"Checkout {checkout.Content!.Id} is {checkout.Content.Status}");
 ```
 
+Fixed values such as currencies, countries, statuses and payment types are available as constants
+(`SumUpCurrencies`, `SumUpCountries`, `SumUpCheckoutStatuses`, `SumUpEventTypes`, ...), so you do not have to type them by hand.
+
 ## Common tasks
 
 ### Let SumUp host the payment page
@@ -50,7 +53,7 @@ if (checkout.IsSuccessStatusCode)
 var checkout = await sumUp.Checkouts.CreateAsync(new Checkout
 {
     Amount = 12.50,
-    Currency = "EUR",
+    Currency = SumUpCurrencies.Eur,
     MerchantCode = merchantCode,
     CheckoutReference = Guid.NewGuid().ToString(),
     HostedCheckout = new HostedCheckout { Enabled = true }

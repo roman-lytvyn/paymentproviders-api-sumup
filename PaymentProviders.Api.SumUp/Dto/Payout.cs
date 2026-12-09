@@ -21,6 +21,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// <summary>
 		/// Three-letter ISO 4217 currency code of the payout.
 		/// </summary>
+		/// <seealso cref="SumUpCurrencies"/>
 		[JsonProperty("currency")]
 		public string? Currency { get; set; }
 
@@ -49,8 +50,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 		public string? Reference { get; set; }
 
 		/// <summary>
-		/// Possible values: [SUCCESSFUL, FAILED]
 		/// </summary>
+		/// <seealso cref="SumUpPayoutStatuses"/>
 		[JsonProperty("status")]
 		public string? Status { get; set; }
 
@@ -61,8 +62,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 		public string? TransactionCode { get; set; }
 
 		/// <summary>
-		/// Possible values: [PAYOUT, CHARGE_BACK_DEDUCTION, REFUND_DEDUCTION, DD_RETURN_DEDUCTION, BALANCE_DEDUCTION]
 		/// </summary>
+		/// <seealso cref="SumUpPayoutTypes"/>
 		[JsonProperty("type")]
 		public string? Type { get; set; }
 	}

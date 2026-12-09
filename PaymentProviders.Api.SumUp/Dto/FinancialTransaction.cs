@@ -10,6 +10,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		[JsonProperty("amount")]
 		public double Amount { get; set; }
 
+		/// <seealso cref="SumUpCurrencies"/>
 		[JsonProperty("currency")]
 		public string? Currency { get; set; }
 
@@ -25,6 +26,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		[JsonProperty("transaction_code")]
 		public string? TransactionCode { get; set; }
 
+		/// <seealso cref="SumUpTransactionHistoryTypes"/>
 		[JsonProperty("type")]
 		public string? Type { get; set; }
 	}

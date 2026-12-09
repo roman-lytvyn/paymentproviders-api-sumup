@@ -35,8 +35,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 		public CheckoutMandate? Mandate { get; set; }
 
 		/// <summary>
-		/// Possible values: [card, boleto, ideal, blik, bancontact, google_pay, apple_pay]
 		/// </summary>
+		/// <seealso cref="SumUpCheckoutPaymentTypes"/>
 		[JsonProperty("payment_type")]
 		public string? PaymentType { get; set; }
 

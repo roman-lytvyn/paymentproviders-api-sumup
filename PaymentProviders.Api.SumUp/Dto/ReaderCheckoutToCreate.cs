@@ -16,10 +16,10 @@ public class ReaderCheckoutToCreate
 	public AffiliateMetadata? Affiliate { get; set; }
 
 	/// <summary>
-	/// Options: credit debit
 	/// The card type of the card used for the transaction. Is is required only for some countries (e.g: Brazil).
 	/// Example: "credit"
 	/// </summary>
+	/// <seealso cref="SumUpCardFundingTypes"/>
 	[JsonProperty("card_type")]
 	public string? CardType { get; set; }
 

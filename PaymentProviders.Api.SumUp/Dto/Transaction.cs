@@ -19,8 +19,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Three-letter ISO4217 code of the currency for the amount. Currently supported currency values are enumerated above.
-		/// Possible values: [BGN, BRL, CHF, CLP, CZK, DKK, EUR, GBP, HRK, HUF, NOK, PLN, RON, SEK, USD]
 		/// </summary>
+		/// <seealso cref="SumUpCurrencies"/>
 		[JsonProperty("currency")]
 		public string? Currency { get; set; }
 
@@ -39,15 +39,15 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Payment type used for the transaction.
-		/// Possible values: [ECOM, RECURRING, BOLETO]
 		/// </summary>
+		/// <seealso cref="SumUpPaymentTypes"/>
 		[JsonProperty("payment_type")]
 		public string? PaymentType { get; set; }
 
 		/// <summary>
 		/// Current status of the transaction.
-		/// Possible values: [SUCCESSFUL, CANCELLED, FAILED, PENDING]
 		/// </summary>
+		/// <seealso cref="SumUpTransactionStatuses"/>
 		[JsonProperty("status")]
 		public string? Status { get; set; }
 
@@ -71,8 +71,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Entry mode of the payment details.
-		/// Possible values: [CUSTOMER_ENTRY, BOLETO]
 		/// </summary>
+		/// <seealso cref="SumUpCheckoutEntryModes"/>
 		[JsonProperty("entry_mode")]
 		public string? EntryMode { get; set; }
 
@@ -102,8 +102,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Payout plan of the registered user at the time when the transaction was made.
-		/// Possible values: [SINGLE_PAYMENT, TRUE_INSTALLMENT, ACCELERATED_INSTALLMENT]
 		/// </summary>
+		/// <seealso cref="SumUpPayoutPlans"/>
 		[JsonProperty("payout_plan")]
 		public string? PayoutPlan { get; set; }
 
@@ -177,8 +177,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Payout type for the transaction.
-		/// Possible values: [BANK_ACCOUNT, BALANCE, PREPAID_CARD] 
 		/// </summary>
+		/// <seealso cref="SumUpPayoutMethods"/>
 		[JsonProperty("payout_type")]
 		public string? PayoutType { get; set; }
 
@@ -190,15 +190,15 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Simple name of the payment type.
-		/// Possible values: [MOTO, CASH, CC_SIGNATURE, ELV, CC_CUSTOMER_ENTERED, MANUAL_ENTRY, EMV]
 		/// </summary>
+		/// <seealso cref="SumUpSimplePaymentTypes"/>
 		[JsonProperty("simple_payment_type")]
 		public string? SimplePaymentType { get; set; }
 
 		/// <summary>
 		/// Status generated from the processing status and the latest transaction state.
-		/// Possible values: [SUCCESSFUL, PAID_OUT, CANCEL_FAILED, CANCELLED, CHARGEBACK, FAILED, REFUND_FAILED, REFUNDED, NON_COLLECTION]
 		/// </summary>
+		/// <seealso cref="SumUpSimpleTransactionStatuses"/>
 		[JsonProperty("simple_status")]
 		public string? SimpleStatus { get; set; }
 
@@ -228,8 +228,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Verification method used for the transaction.
-		/// Possible values: [none, signature, offline pin, online pin, offline pin + signature, confirmation code verified]
 		/// </summary>
+		/// <seealso cref="SumUpVerificationMethods"/>
 		[JsonProperty("verification_method")]
 		public string? VerificationMethod { get; set; }
 
@@ -259,8 +259,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Whether the transaction was processed as credit or debit.
-		/// Possible values: [CREDIT, DEBIT]
 		/// </summary>
+		/// <seealso cref="SumUpProcessingTypes"/>
 		[JsonProperty("process_as")]
 		public string? ProcessAs { get; set; }
 

@@ -26,6 +26,7 @@ public class MerchantDetails
 	public MerchantCompany? Company { get; set; }
 
 	/// <summary>Two-letter ISO country code of the merchant.</summary>
+	/// <seealso cref="SumUpCountries"/>
 	[JsonProperty("country")]
 	public string? Country { get; set; }
 
@@ -42,6 +43,7 @@ public class MerchantDetails
 	public string? Alias { get; set; }
 
 	/// <summary>Default currency (ISO 4217).</summary>
+	/// <seealso cref="SumUpCurrencies"/>
 	[JsonProperty("default_currency")]
 	public string? DefaultCurrency { get; set; }
 
@@ -150,6 +152,7 @@ public class MerchantAddress
 	public string? PostCode { get; set; }
 
 	/// <summary>Two-letter ISO country code.</summary>
+	/// <seealso cref="SumUpCountries"/>
 	[JsonProperty("country")]
 	public string? Country { get; set; }
 

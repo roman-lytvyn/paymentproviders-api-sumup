@@ -35,6 +35,7 @@ public class SumUpEventObject
 	public string? Id { get; set; }
 
 	/// <summary>Kind of the resource, for example <c>checkout</c>, <c>sale</c>, <c>member</c>, <c>reader</c> or <c>role</c>.</summary>
+	/// <seealso cref="SumUpEventObjectTypes"/>
 	[JsonProperty("type")]
 	public string? Type { get; set; }
 
@@ -70,6 +71,7 @@ public static class SumUpEventTypes
 public class ClassicCheckoutNotification
 {
 	/// <summary>Currently always <c>CHECKOUT_STATUS_CHANGED</c>. SumUp may add types; ignore unknown ones.</summary>
+	/// <seealso cref="SumUpEventTypes"/>
 	[JsonProperty("event_type")]
 	public string? EventType { get; set; }
 

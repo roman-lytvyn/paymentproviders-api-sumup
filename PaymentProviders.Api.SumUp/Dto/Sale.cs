@@ -56,6 +56,7 @@ public class Sale
 	public SaleTotals? Price { get; set; }
 
 	/// <summary>One of NO_TAX, GROSS, NET.</summary>
+	/// <seealso cref="SumUpTaxModes"/>
 	[JsonProperty("tax_mode")]
 	public string? TaxMode { get; set; }
 
@@ -143,6 +144,7 @@ public class SaleTotals
 public class SaleSource
 {
 	/// <summary>POS, ONLINE_PAYMENTS, KIOSK, ONLINE_STORE, SOLO, ...</summary>
+	/// <seealso cref="SumUpSaleChannels"/>
 	[JsonProperty("channel")]
 	public string? Channel { get; set; }
 
@@ -222,6 +224,7 @@ public class SaleItem
 	public SaleUnitOfMeasure? UnitOfMeasure { get; set; }
 
 	/// <summary>IN_HOUSE or TAKE_AWAY.</summary>
+	/// <seealso cref="SumUpSaleServiceTypes"/>
 	[JsonProperty("service_type")]
 	public string? ServiceType { get; set; }
 
@@ -625,6 +628,7 @@ public class SalePayment
 	/// `apple_pay`, `google_pay`, `whatsapp_pay`, and `gift_card`.
 	/// Additional values may be returned as new payment methods become available.
 	/// </summary>
+	/// <seealso cref="SumUpSalePaymentMethods"/>
 	[JsonProperty("method")]
 	public string? Method { get; set; }
 
@@ -640,6 +644,7 @@ public class SalePayment
 	/// Values use lowercase snake_case. Known values are `purchase` for a normal purchase
 	/// and `unreferenced_refund` for negative sales such as deposit returns.
 	/// </summary>
+	/// <seealso cref="SumUpSalePaymentTypes"/>
 	[JsonProperty("type")]
 	public string? Type { get; set; }
 
@@ -651,6 +656,7 @@ public class SalePayment
 	public long Amount { get; set; }
 
 	/// <summary>FAILED, SUCCESSFUL or CANCELED.</summary>
+	/// <seealso cref="SumUpSalePaymentStatuses"/>
 	[JsonProperty("status")]
 	public string? Status { get; set; }
 
@@ -661,6 +667,7 @@ public class SalePayment
 	/// `sumup_pay`, `twint`, and `iris`.
 	/// Additional values may be returned as new alternative payment methods become available.
 	/// </summary>
+	/// <seealso cref="SumUpSaleApmTypes"/>
 	[JsonProperty("apm_type")]
 	public string? ApmType { get; set; }
 
@@ -699,10 +706,12 @@ public class SalePaymentCard
 	/// **VALUES**: [amex, cup, diners, discover, elo, elv, hipercard, jcb, maestro, mastercard, visa, visa_electron,
 	/// visa_vpay, vr, eftpos, conecs, swile, girocard, interac, sumup, bancomat].
 	/// </summary>
+	/// <seealso cref="SumUpSaleCardBrands"/>
 	[JsonProperty("brand")]
 	public string? Brand { get; set; }
 
 	/// <summary>credit, debit or unknown.</summary>
+	/// <seealso cref="SumUpCardFundingTypes"/>
 	[JsonProperty("type")]
 	public string? Type { get; set; }
 
@@ -755,10 +764,12 @@ public class SaleSearchRequest
 	public List<string>? SaleStatuses { get; set; }
 
 	/// <summary>PAID or CHARGED_BACK.</summary>
+	/// <seealso cref="SumUpSalePaymentFilterStatuses"/>
 	[JsonProperty("payment_statuses", NullValueHandling = NullValueHandling.Ignore)]
 	public List<string>? PaymentStatuses { get; set; }
 
 	/// <summary>POS, ONLINE_PAYMENTS, KIOSK, ONLINE_STORE, SOLO, ORDER_AND_PAY, INVOICE, BOOKINGS, ORDER_AGGREGATOR, SUBSCRIPTIONS, UNKNOWN.</summary>
+	/// <seealso cref="SumUpSaleChannels"/>
 	[JsonProperty("sales_channels", NullValueHandling = NullValueHandling.Ignore)]
 	public List<string>? SalesChannels { get; set; }
 
@@ -823,6 +834,7 @@ public class SaleSearchItem
 	/// <summary>
 	/// Checkout tax mode for the sale. Same values as `Sale.tax_mode`.
 	/// </summary>
+	/// <seealso cref="SumUpTaxModes"/>
 	[JsonProperty("tax_mode")]
 	public string? TaxMode { get; set; }
 

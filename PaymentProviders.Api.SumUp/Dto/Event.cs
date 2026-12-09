@@ -48,8 +48,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Status of the transaction event.
-		/// Possible values: [PENDING, SCHEDULED, FAILED, REFUNDED, SUCCESSFUL, PAID_OUT]
 		/// </summary>
+		/// <seealso cref="SumUpTransactionEventStatuses"/>
 		[JsonProperty("status")]
 		public string? Status { get; set; }
 
@@ -67,8 +67,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Type of the transaction event.
-		/// Possible values: [PAYOUT, CHARGE_BACK, REFUND, PAYOUT_DEDUCTION]
 		/// </summary>
+		/// <seealso cref="SumUpTransactionEventTypes"/>
 		[JsonProperty("type")]
 		public string? Type { get; set; }
 

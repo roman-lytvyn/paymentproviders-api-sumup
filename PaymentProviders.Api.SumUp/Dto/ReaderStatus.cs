@@ -38,8 +38,8 @@ public class ReaderStatus
 
 	/// <summary>
 	/// Type of connection used by the device.
-	/// Possible values: [btle, edge, gprs, lte, umts, usb, Wi-Fi]
 	/// </summary>
+	/// <seealso cref="SumUpReaderConnectionTypes"/>
 	[JsonProperty("connection_type")]
 	public string? ConnectionType { get; set; }
 
@@ -57,15 +57,15 @@ public class ReaderStatus
 
 	/// <summary>
 	/// Latest state of the device.
-	/// Possible values: [IDLE, SELECTING_TIP, WAITING_FOR_CARD, WAITING_FOR_PIN, WAITING_FOR_SIGNATURE, UPDATING_FIRMWARE]
 	/// </summary>
+	/// <seealso cref="SumUpReaderStates"/>
 	[JsonProperty("state")]
 	public string? State { get; set; }
 
 	/// <summary>
 	/// Status of the device.
-	/// Possible values: [ONLINE, OFFLINE]
 	/// </summary>
+	/// <seealso cref="SumUpReaderConnectionStatuses"/>
 	[JsonProperty("status")]
 	public string Status { get; set; } = null!;
 }

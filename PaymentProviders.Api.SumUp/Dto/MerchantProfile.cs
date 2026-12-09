@@ -35,6 +35,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// <summary>
 		/// Merchant country isocode (for internal usage only)
 		/// </summary>
+		/// <seealso cref="SumUpCountries"/>
 		[JsonProperty("country")]
 		public string? Country { get; set; }
 

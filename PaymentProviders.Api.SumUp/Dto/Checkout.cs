@@ -27,9 +27,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Three-letter ISO4217 code of the currency for the amount.
-		/// Currently supported currency values are enumerated above.
-		/// Possible values: [BGN, BRL, CHF, CLP, CZK, DKK, EUR, GBP, HRK, HUF, NOK, PLN, RON, SEK, USD]
 		/// </summary>
+		/// <seealso cref="SumUpCurrencies"/>
 		[JsonProperty("currency")]
 		[Required]
 		public string Currency { get; set; } = null!;
@@ -82,6 +81,7 @@ namespace PaymentProviders.Api.SumUp.Dto
 		/// <summary>
 		/// Alternative payment method name
 		/// </summary>
+		/// <seealso cref="SumUpCheckoutPaymentTypes"/>
 		[JsonProperty("payment_type")]
 		public string? PaymentType { get; set; }
         
@@ -93,8 +93,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 		
 		/// <summary>
 		/// Purpose of the checkout.
-		/// Options: CHECKOUT SETUP_RECURRING_PAYMENT
 		/// </summary>
+		/// <seealso cref="SumUpCheckoutPurposes"/>
 		[JsonProperty("purpose")]
 		public string? Purpose { get; set; }
 		
@@ -115,8 +115,8 @@ namespace PaymentProviders.Api.SumUp.Dto
 
 		/// <summary>
 		/// Current status of the checkout.
-		/// Possible values: [PENDING, FAILED, PAID]
 		/// </summary>
+		/// <seealso cref="SumUpCheckoutStatuses"/>
 		[JsonProperty("status")]
 		public string? Status { get; set; }
 
